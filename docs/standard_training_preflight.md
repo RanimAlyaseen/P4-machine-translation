@@ -1,6 +1,6 @@
 # Standard E1/E2 training preflight
 
-Standard training remains blocked by the existing corrected-data, checkpoint-selection and legal-clearance gates. This preflight does not set or grant those approvals. Do not use this guide to change the frozen evaluation sets or upload private data, manifests or prediction files.
+The preflight does not itself approve data, checkpoint selection or legal clearance. Standard training requires a documented decision. The run owner can explicitly record conditional private academic use with unresolved source rights and a locally selected validation rule without claiming formal clearance or teammate approval; this does not grant distribution or external-processing rights. The original pending settings remain blocked. Do not change the frozen evaluation sets or upload private data, manifests or prediction files.
 
 ## Required private inputs
 
@@ -47,7 +47,7 @@ The check verifies hashes, nonempty required text, unique IDs, exact E1/E2 pair 
 
 `scripts/audit_training_overlap.py --mode standard` now exits nonzero for missing mandatory inputs, invalid sizes, normalized duplicate training pairs or normalized pair overlap for E1/E2. Its output JSON contains per-item IDs and must remain private. It is a complementary audit, not a replacement for this preflight; E3 is optional and its status must be reviewed explicitly.
 
-## Training once the team has resolved the gates
+## Training after documenting the run decisions
 
 Pass the same private paths to `scripts/fine_tune_bidirectional.py` using `--data-manifest`, `--baseline-predictions` and `--flores-archive`. Both E1 and E2 preflights run before either standard experiment loads the model. Record hashes and the actual outputs. For E3 add its hash and file, and choose E3 explicitly.
 

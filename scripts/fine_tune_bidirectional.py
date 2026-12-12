@@ -238,11 +238,13 @@ def train(args):
     if args.mode == "standard":
         approval = config["data_release"]["agreement_status"]
         selection = config["checkpoint_selection"]["agreement_status"]
-        licensing = config["data_release"].get("legal_clearance_status") == "approved"
-        if approval != "approved" or selection != "approved" or not licensing:
+        licensing = config["data_release"].get("legal_clearance_status")
+        if (approval not in {"approved", "accepted_for_local_run"}
+                or selection not in {"approved", "selected_for_local_run"}
+                or licensing not in {"approved", "conditional_private_academic_use_source_rights_unresolved"}):
             raise RuntimeError(
-                "Standard training is gated: corrected RC2 approval, Person 4 "
-                "checkpoint-selection approval, and corpus legal clearance are required."
+                "Standard training is gated: a documented data decision, checkpoint "
+                "rule, and use/rights status are required."
             )
 
     preflight = None

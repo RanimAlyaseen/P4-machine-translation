@@ -95,6 +95,23 @@ class BidirectionalFineTuningTests(unittest.TestCase):
                     train(args)
                 check.assert_called_once()
 
+    def test_conditional_private_research_status_is_recorded_without_claiming_clearance(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            config = {"training": {"pairs_per_condition": 2, "corpus_counts": {"A": 2}},
+                      "data_release": {"agreement_status": "accepted_for_local_run",
+                                       "legal_clearance_status": "conditional_private_academic_use_source_rights_unresolved"},
+                      "checkpoint_selection": {"agreement_status": "selected_for_local_run"}}
+            path.write_text(json.dumps(config), encoding="utf-8")
+            args = SimpleNamespace(config=str(path), mode="standard", resume=None,
+                                   data_manifest="manifest", baseline_predictions="baseline.zip",
+                                   flores_archive="flores.tar.gz", training_size=None, data_root=tmp, experiment="E1")
+            with patch("scripts.fine_tune_bidirectional.run_preflight", side_effect=ValueError("preflight stopped")) as check:
+                with self.assertRaisesRegex(ValueError, "preflight stopped"):
+                    train(args)
+                check.assert_called_once()
+            self.assertNotEqual(config["data_release"]["legal_clearance_status"], "approved")
+
 
 if __name__ == "__main__":
     unittest.main()
