@@ -27,12 +27,37 @@ def load_rows(path):
     return rows
 
 
+def generation_limit_flags(sequences, max_new_tokens, eos_token_id, pad_token_id):
+    """Flag outputs reaching the token budget, excluding batch padding.
+
+    NLLB's encoder-decoder sequences begin with one decoder-start token. The
+    first EOS after that token ends the output, including if EOS is forced at
+    the budget boundary. A hit is diagnostic, not proof of truncation.
+    """
+    if max_new_tokens < 1 or eos_token_id is None:
+        raise ValueError("A positive generation limit and EOS token ID are required")
+    eos_ids = set(eos_token_id if isinstance(eos_token_id, (list, tuple, set)) else [eos_token_id])
+    flags = []
+    for sequence in sequences:
+        tokens = list(sequence.tolist() if hasattr(sequence, "tolist") else sequence)
+        generated = tokens[1:]
+        eos_positions = [i for i, token in enumerate(generated) if token in eos_ids]
+        if eos_positions:
+            count = eos_positions[0] + 1
+        else:
+            while generated and pad_token_id is not None and generated[-1] == pad_token_id:
+                generated.pop()
+            count = len(generated)
+        flags.append(count >= max_new_tokens)
+    return flags
+
+
 def generate_batch(model, tokenizer, sources, device, tgt_lang, max_input,
                    max_new_tokens, num_beams):
     tokenizer.tgt_lang = tgt_lang
     forced_bos = tokenizer.convert_tokens_to_ids(tgt_lang)
     full = tokenizer(sources, truncation=False, padding=False)
-    truncated = sum(len(ids) > max_input for ids in full["input_ids"])
+    truncated = [len(ids) > max_input for ids in full["input_ids"]]
     encoded = tokenizer(
         sources, return_tensors="pt", truncation=True,
         max_length=max_input, padding=True,
@@ -50,8 +75,37 @@ def generate_batch(model, tokenizer, sources, device, tgt_lang, max_input,
         )
     elapsed_ms = (time.perf_counter() - started) * 1000.0
     decoded = tokenizer.batch_decode(generated, skip_special_tokens=True)
-    limit_hits = sum(len(sequence) >= max_new_tokens + 1 for sequence in generated)
+    eos = model.generation_config.eos_token_id
+    if eos is None:
+        eos = tokenizer.eos_token_id
+    limit_hits = generation_limit_flags(generated, max_new_tokens, eos, tokenizer.pad_token_id)
     return decoded, truncated, limit_hits, elapsed_ms
+
+
+def generate_with_retry(model, tokenizer, sources, device, tgt_lang, max_input,
+                        max_new_tokens, num_beams):
+    """Keep flags aligned to source rows, including individual retry failures."""
+    try:
+        outputs, truncated, limits, elapsed = generate_batch(
+            model, tokenizer, sources, device, tgt_lang, max_input, max_new_tokens, num_beams)
+        if not (len(outputs) == len(truncated) == len(limits) == len(sources)):
+            raise ValueError("Generation returned inconsistent batch lengths")
+        return outputs, truncated, limits, elapsed, [], 0
+    except Exception as batch_error:
+        outputs, truncated, limits, errors = [], [], [], []
+        elapsed = 0.0
+        for index, source in enumerate(sources):
+            try:
+                one, trunc, cap, duration = generate_batch(
+                    model, tokenizer, [source], device, tgt_lang, max_input, max_new_tokens, num_beams)
+                if len(one) != 1 or len(trunc) != 1 or len(cap) != 1:
+                    raise ValueError("Retry returned inconsistent batch lengths")
+                outputs.append(one[0]); truncated.append(trunc[0]); limits.append(cap[0])
+                elapsed += duration
+            except Exception as item_error:
+                outputs.append(None); truncated.append(None); limits.append(None)
+                errors.append((index, repr(batch_error), repr(item_error)))
+        return outputs, truncated, limits, elapsed, errors, 1
 
 
 def main():
@@ -135,7 +189,10 @@ def main():
                 "expected_ids": [row["sample_id"] for row in rows],
                 "completed_ids": [],
                 "input_truncation_count": 0,
+                "input_truncated_ids": [],
                 "generation_limit_hit_count": 0,
+                "generation_limit_hit_ids": [],
+                "generation_limit_definition": "Generated token budget reached, including EOS at the boundary; diagnostic, not proof of truncation.",
                 "empty_output_ids": [],
                 "failed_ids": [],
                 "retries": 0,
@@ -144,34 +201,16 @@ def main():
             for start in range(0, len(rows), args.batch_size):
                 batch = rows[start:start + args.batch_size]
                 sources = [row["target"] if direction == "ko_fa" else row["source"] for row in batch]
-                try:
-                    predictions, truncated, limit_hits, elapsed = generate_batch(
-                        model, tokenizer, sources, device, tgt_lang, max_input,
-                        max_new_tokens, num_beams,
-                    )
-                except Exception as batch_error:
-                    report["retries"] += 1
-                    predictions = []
-                    truncated = limit_hits = elapsed = 0
-                    for row, source in zip(batch, sources):
-                        try:
-                            one, one_truncated, one_hits, one_elapsed = generate_batch(
-                                model, tokenizer, [source], device, tgt_lang, max_input,
-                                max_new_tokens, num_beams,
-                            )
-                            predictions.extend(one)
-                            truncated += one_truncated
-                            limit_hits += one_hits
-                            elapsed += one_elapsed
-                        except Exception as item_error:
-                            report["failed_ids"].append({
-                                "sample_id": row["sample_id"],
-                                "batch_error": repr(batch_error),
-                                "retry_error": repr(item_error),
-                            })
-                            predictions.append(None)
-                report["input_truncation_count"] += truncated
-                report["generation_limit_hit_count"] += limit_hits
+                predictions, truncated, limit_hits, elapsed, errors, retries = generate_with_retry(
+                    model, tokenizer, sources, device, tgt_lang, max_input, max_new_tokens, num_beams)
+                report["retries"] += retries
+                for index, batch_error, retry_error in errors:
+                    report["failed_ids"].append({"sample_id": batch[index]["sample_id"],
+                                                 "batch_error": batch_error, "retry_error": retry_error})
+                report["input_truncated_ids"].extend(row["sample_id"] for row, flag in zip(batch, truncated) if flag)
+                report["generation_limit_hit_ids"].extend(row["sample_id"] for row, flag in zip(batch, limit_hits) if flag)
+                report["input_truncation_count"] += sum(flag is True for flag in truncated)
+                report["generation_limit_hit_count"] += sum(flag is True for flag in limit_hits)
                 report["latency_ms_total"] += elapsed
                 for row, prediction in zip(batch, predictions):
                     all_predictions.append((row, prediction or "", elapsed / max(1, len(batch))))
