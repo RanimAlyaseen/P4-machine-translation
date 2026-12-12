@@ -24,8 +24,10 @@ import transformers
 
 try:
     from .audit_training_overlap import pair_key
+    from .training_preflight import run_preflight
 except ImportError:
     from audit_training_overlap import pair_key
+    from training_preflight import run_preflight
 from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import DataLoader, Dataset
 from transformers import (
@@ -243,6 +245,22 @@ def train(args):
                 "checkpoint-selection approval, and corpus legal clearance are required."
             )
 
+    preflight = None
+    if args.mode == "standard":
+        if args.resume:
+            raise ValueError("Standard resume is disabled until complete state and run fingerprint validation are implemented")
+        if not args.data_manifest or not args.baseline_predictions or not args.flores_archive:
+            raise ValueError("Standard training requires --data-manifest, --baseline-predictions and --flores-archive")
+        if args.training_size is not None and args.training_size != int(train_cfg["pairs_per_condition"]):
+            raise ValueError("Standard training size must match the configured experiment size")
+        preflight = run_preflight(
+            Path(args.data_root) / "processed" / "standard", args.data_manifest,
+            args.baseline_predictions, int(train_cfg["pairs_per_condition"]),
+            train_cfg["corpus_counts"], args.experiment,
+            [repo / "results/baselines/B1_metadata.json", repo / "results/baselines/B2_metadata.json"],
+            args.flores_archive,
+        )
+
     seed = int(config["seed"])
     random.seed(seed)
     np.random.seed(seed)
@@ -428,6 +446,7 @@ def train(args):
         "train_data_sha256": sha256_file(train_path),
         "validation_data_sha256": sha256_file(validation_path),
         "checkpoint_selection": config["checkpoint_selection"],
+        "standard_data_preflight": preflight,
     }
     (output_dir / "training_config.json").write_text(
         json.dumps(run_config, indent=2), encoding="utf-8"
@@ -538,6 +557,9 @@ def main():
     parser.add_argument("--data-root", default="data")
     parser.add_argument("--output-dir", default="models/fine_tuned_lora")
     parser.add_argument("--resume")
+    parser.add_argument("--data-manifest", help="Private, team-reviewed standard data hash manifest")
+    parser.add_argument("--baseline-predictions", help="Private B1/B2 prediction ZIP for ID alignment")
+    parser.add_argument("--flores-archive", help="Original FLORES-200 archive for frozen input verification")
     parser.add_argument("--stop-after-epochs", type=int)
     args = parser.parse_args()
     train(args)

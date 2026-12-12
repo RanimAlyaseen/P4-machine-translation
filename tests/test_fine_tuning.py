@@ -1,8 +1,13 @@
 import unittest
+import json
+import tempfile
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 import torch
 
-from scripts.fine_tune_bidirectional import collate_translation, expand_directions
+from scripts.fine_tune_bidirectional import collate_translation, expand_directions, train
 from scripts.audit_training_overlap import normalize_for_overlap, pair_key
 
 
@@ -58,6 +63,37 @@ class BidirectionalFineTuningTests(unittest.TestCase):
             pair_key({"source": "سلام، دنیا!", "target": "안녕 하세요."}),
             pair_key({"source": "سلام دنیا", "target": "안녕 하세요"}),
         )
+
+    def test_standard_approval_gate_stays_closed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            path.write_text(json.dumps({"training": {}, "data_release": {"agreement_status": "pending", "legal_clearance_status": "pending"}, "checkpoint_selection": {"agreement_status": "pending"}}), encoding="utf-8")
+            with self.assertRaisesRegex(RuntimeError, "Standard training is gated"):
+                train(SimpleNamespace(config=str(path), mode="standard"))
+
+    def test_standard_missing_manifest_and_resume_are_rejected_before_model_load(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            path.write_text(json.dumps({"training": {}, "data_release": {"agreement_status": "approved", "legal_clearance_status": "approved"}, "checkpoint_selection": {"agreement_status": "approved"}}), encoding="utf-8")
+            args = SimpleNamespace(config=str(path), mode="standard", resume=None,
+                                   data_manifest=None, baseline_predictions=None, flores_archive=None)
+            with self.assertRaisesRegex(ValueError, "requires --data-manifest"):
+                train(args)
+            args.resume = "unverified.pt"
+            with self.assertRaisesRegex(ValueError, "resume is disabled"):
+                train(args)
+
+    def test_standard_invokes_preflight_before_loading_model(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "config.json"
+            path.write_text(json.dumps({"training": {"pairs_per_condition": 2, "corpus_counts": {"A": 2}}, "data_release": {"agreement_status": "approved", "legal_clearance_status": "approved"}, "checkpoint_selection": {"agreement_status": "approved"}}), encoding="utf-8")
+            args = SimpleNamespace(config=str(path), mode="standard", resume=None,
+                                   data_manifest="manifest", baseline_predictions="baseline.zip",
+                                   flores_archive="flores.tar.gz", training_size=None, data_root=tmp, experiment="E1")
+            with patch("scripts.fine_tune_bidirectional.run_preflight", side_effect=ValueError("preflight stopped")) as check:
+                with self.assertRaisesRegex(ValueError, "preflight stopped"):
+                    train(args)
+                check.assert_called_once()
 
 
 if __name__ == "__main__":
