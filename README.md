@@ -48,6 +48,8 @@ chrF++ follows the same pattern ([headline table](results/evaluation/headline_fi
 - **Most frequent linguistic errors:** not quantified. Reviewer notes give illustrative examples only (meaning shifts, named entities, omissions, register).
 - **Human and LLM judgment (B1 vs B2 only):** native target-language readers preferred B2 for fa→ko (12/19/3, B1/B2/tie) and B1 for ko→fa (18/14/4). On 17 FLORES pairs per direction, Claude agreed with the human choices on 11/13 (κ = 0.737) and 10/14 (κ = 0.563) eligible items; Jev on 7/13 (κ = 0.124) and 7/14 (κ = 0.155). E1/E2 were not judged by humans or LLMs.
 
+**Experiment records:** all 24 system × direction × test-set runs, with settings, diagnostics, scores, intervals and significance, are in [results/experiment_records](results/experiment_records/README.md).
+
 **About the notebooks:** saved outputs were deliberately cleared from all notebooks, because they would expose restricted sentences and predictions. The executed results are published as aggregate CSVs and figures in [results/evaluation](results/evaluation/README.md).
 
 ## 1. Project Overview
@@ -849,7 +851,8 @@ Provisional, dependent on resources, licensing and pipeline verification.
 - [ ] Complete reviewer/reference checks and linguistic error analysis.
 - [ ] Resolve applicable source-rights, sharing and licensing questions; no public sentence-level data or checkpoint release is authorized.
 - [ ] Train E3 if resources permit; it has not been run and is not required to represent E1/E2 as complete.
-- [ ] Verify the final experiment records, submission and presentation.
+- [x] Complete the experiment records ([results/experiment_records](results/experiment_records/README.md)).
+- [ ] Submit the repository URL and presentation on Blackboard.
 
 Private training histories, checkpoints, test predictions and reviewer files are not included in the public repository. Saleh has reported baseline evaluation progress, but final cross-system results are not claimed here without verified artifacts.
 
