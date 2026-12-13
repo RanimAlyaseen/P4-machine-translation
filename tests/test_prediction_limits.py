@@ -1,10 +1,16 @@
 import unittest
 from unittest.mock import patch
 
-from scripts.predict import generate_with_retry, generation_limit_flags
+from scripts.predict import generate_with_retry, generation_limit_flags, is_empty_translation
 
 
 class GenerationLimitTests(unittest.TestCase):
+    def test_whitespace_only_outputs_are_distinct_from_failed_generation(self):
+        self.assertTrue(is_empty_translation(''))
+        self.assertTrue(is_empty_translation('  \t\n'))
+        self.assertFalse(is_empty_translation(' translation '))
+        self.assertFalse(is_empty_translation(None))
+
     def test_padded_batch_counts_each_sequence_not_batch_width(self):
         # Decoder start is EOS=2; ignore it. The first sequence ends early.
         sequences = [[2, 10, 2, 1, 1], [2, 10, 11, 12, 2]]
