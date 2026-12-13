@@ -1,0 +1,9 @@
+# Scoped local provenance follow-up
+
+The following checks were performed locally against the existing private training and prediction records. They do not expose sentence-level material, checkpoint files or private reviewer IDs.
+
+- The local FLORES-200 archive's SHA-256 matched the release checksum in the project configuration. The local 1,012-row prediction input CSV matched the extracted Persian and Korean devtest files exactly, line by line, with the expected order and unique sample IDs. A second local preflight CSV was byte-identical. The E1/E2 FLORES prediction reports record the same input hash as those local files. This verifies the local prediction input against the local release; the distinct file used as reference by the historical evaluation has not been independently identified and compared.
+- E1 epoch 1 and E2 epoch 3 are the maxima of their recorded unrounded bidirectional mean validation chrF++ scores. All six prediction reports per condition name that condition's `best` checkpoint directory. The five current files in each directory match the later private provenance record. This is consistent with the selected checkpoints but is not proof of the weights loaded during the original inference: inference-time weight hashes were not recorded.
+- The twelve prediction reports' code fingerprints match the recorded E1 and E2 revisions after accounting for line endings. The corresponding `scripts/predict.py` diff changes whether whitespace-only outputs are counted in a diagnostic list; it does not change generation or prediction text. E1's whitespace-only outputs were retained in the evaluation despite the earlier reporting condition.
+
+The numerical evaluation itself remains reconciled within its documented scope. These checks do not establish a full fresh-runtime reproduction, historical inference-time hashes or complete source-rights clearance.
