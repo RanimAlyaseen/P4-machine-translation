@@ -1,6 +1,6 @@
 # Project 4 — experiment-record tables
 
-**Status (13 December 2026):** Final. All test scores, intervals and significance results are filled from [`results/evaluation`](../evaluation/README.md); the quality aggregates still carry Person 4's `PROVISIONAL_PENDING_RECONCILIATION` flag until the final reconciliation. The exact project-brief table template was not found in the course materials, so these tables follow the announcement and the W12 reproducibility checklist.
+**Status (13 December 2026):** Final. All test scores, intervals and significance results are filled from [`results/evaluation`](../evaluation/README.md); Person 4 completed the numerical reconciliation on 13 December 2026 (no discrepancies); the `PROVISIONAL_PENDING_RECONCILIATION` value left in the quality CSV's provenance column predates that check. Prediction provenance remains an open limitation. The exact project-brief table template was not found in the course materials, so these tables follow the announcement and the W12 reproducibility checklist.
 
 ## 1. Task, data and required routes
 
@@ -27,7 +27,7 @@
 
 Baseline run metadata records seed 42, and E1/E2 training used seed 42. The E1/E2 prediction script did not explicitly set an inference seed; beam search used `do_sample=false`, which should not be presented as a guarantee of bitwise determinism. All systems used beam 4, max input 512, max generated tokens 128 per leg, no sampling and length penalty 1.0. Source tags and forced target tags follow the recorded path. Baseline metadata dates: B1 `2026-12-10T19:28:39Z`, B2 `2026-12-10T19:39:25Z`. Its `9ca2aea` entry is the pre-notebook checkout, not the notebook commit; see baseline README for the separately recorded historical notebook hash. E1/E2 training used checkout `2ad3d97`; the private provenance records the later prediction code hashes.
 
-The companion [`model_test_runs.csv`](model_test_runs.csv) contains 24 rows: four systems × two directions × three datasets. It records expected/completed counts, output diagnostics, BLEU, chrF++, LaBSE (prediction–reference mean), the paired 95% interval of each difference from B1 and its Holm-corrected p-value. Baseline and fine-tuned predictions used different precision and hardware (T4 FP16 vs RTX 5070 FP32); differences under about 1 BLEU should be read with this in mind.
+The companion [`model_test_runs.csv`](model_test_runs.csv) contains 24 rows: four systems × two directions × three datasets. It records expected/completed counts, output diagnostics, BLEU, chrF++, LaBSE (prediction–reference mean), the paired 95% interval of each difference from B1 and its Holm-corrected p-value. Baseline and fine-tuned predictions used different precision and hardware (T4 FP16 vs RTX 5070 FP32); the effect of this on quality scores was not isolated.
 
 ## 3. Fine-tuning and checkpoint record
 
@@ -58,7 +58,7 @@ Selection uses the arithmetic mean of directional validation corpus chrF++ with 
 - The historical baseline work included a separate test-set smoke run (24 sentences per split) and some test output was viewed. Do not describe the test sets as completely unobserved; avoid further model tuning on them. The updated baseline notebook has not been independently reproduced unmodified in a fresh Colab T4 runtime.
 - Frozen primary evaluation uses all items. The agreed exclusion of two in-domain items is a separate sensitivity analysis applied to the same items and systems in both directions.
 - Metrics: corpus sacreBLEU (char tokenizer for Korean targets, intl for Persian targets), chrF++, and LaBSE similarity. Paired bootstrap and approximate randomization, 10,000 iterations, 95% intervals, Holm correction across the primary family. Final scores and tests: [`results/evaluation`](../evaluation/README.md) and the summary in the main README.
-- Human calibration: 50 pairs (100 directional items); one native target-language reader per direction chose between B1 and B2; reference status checked via English glosses (74 VALID, 26 UNCERTAIN). LLM judge pilot: Claude and Jev, three rounds (blind, swapped, reference shown) on 17 FLORES pairs per direction. Agreement with humans on the same eligible items: Claude 11/13 (κ = 0.737) and 10/14 (κ = 0.563); Jev 7/13 (κ = 0.124) and 7/14 (κ = 0.155). E1/E2 were not judged.
+- Human calibration: 50 pairs (100 directional items); one native target-language reader per direction chose between B1 and B2; reference status checked by comparing each item's source gloss with the reciprocal (opposite-direction) source gloss, not an independently elicited reference translation (74 VALID, 26 UNCERTAIN and unresolved; 70 items in the primary subset). LLM judge pilot: Claude and Jev, three rounds (blind, swapped, reference shown) on 17 FLORES pairs per direction. Agreement with humans on the same eligible items: Claude 11/13 (κ = 0.737) and 10/14 (κ = 0.563); Jev 7/13 (κ = 0.124) and 7/14 (κ = 0.155). E1/E2 were not judged.
 
 ## 5. Matched speed benchmark (not quality)
 

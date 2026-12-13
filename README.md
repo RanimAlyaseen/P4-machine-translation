@@ -11,7 +11,7 @@
 
 ## Final Results at a Glance
 
-Test sets: in-domain (1,551 pairs, CCMatrix + MultiCCAligned), WikiMatrix (500), FLORES-200 devtest (1,012). NLLB-200 distilled 600M, beam 4. Korean BLEU uses character tokenization and Persian BLEU uses the international tokenizer, so compare scores within a direction only. All values and their confidence intervals are in [results/evaluation](results/evaluation/README.md). They are aggregate results pending Person 4's final reconciliation.
+Test sets: in-domain (1,551 pairs, CCMatrix + MultiCCAligned), WikiMatrix (500), FLORES-200 devtest (1,012). NLLB-200 distilled 600M, beam 4. Korean BLEU uses character tokenization and Persian BLEU uses the international tokenizer, so compare scores within a direction only. The in-domain and WikiMatrix test pairs come from LaBSE-filtered web-mined data; FLORES devtest is a fixed professional benchmark that was not selected with that threshold. All values and their confidence intervals are in [results/evaluation](results/evaluation/README.md). On 13 December 2026 Person 4 reconciled every published value against the evaluation handover: 46 artifacts byte-identical, no numerical discrepancies.
 
 **BLEU**
 
@@ -35,22 +35,31 @@ Test sets: in-domain (1,551 pairs, CCMatrix + MultiCCAligned), WikiMatrix (500),
 | E2 − B1 | ko→fa | +3.24\* | +0.29 | +0.83\* |
 | B2 − B1 | ko→fa | −1.11 | −2.43\* | +1.36\* |
 
-chrF++ follows the same pattern ([headline table](results/evaluation/headline_finetuned_vs_B1.csv)). None of the 12 E2 − E1 tests is significant.
+**Fine-tuned systems vs the English pivot (BLEU; \* = significant after Holm correction)**
 
-**Speed** (matched benchmark, RTX 5070, FP32, batch 4, 864 timed sentences per system): B1 208 ms/sentence, E2 240, E1 285, B2 381. E2 takes about 37% less time than the English pivot.
+| Comparison | Direction | In-domain | WikiMatrix | FLORES |
+|---|---|---:|---:|---:|
+| E1 − B2 | fa→ko | +6.97\* | +6.53\* | −0.65 |
+| E2 − B2 | fa→ko | +7.46\* | +6.44\* | −0.50 |
+| E1 − B2 | ko→fa | +3.78\* | +2.79\* | −0.57 |
+| E2 − B2 | ko→fa | +4.35\* | +2.72\* | −0.53 |
+
+chrF++ gives the same significance pattern in every table above with two exceptions: B2 − B1 in-domain ko→fa is significant for chrF++ (−1.99) but not BLEU, and E2 − B1 WikiMatrix fa→ko is significant for BLEU (+1.61) but not chrF++ (+1.13). The E − B2 rows come from the full 72-hypothesis table ([statistics](results/evaluation/statistics/four_system_primary_statistical_results.csv)). None of the 12 E2 − E1 tests is significant.
+
+**Speed** (matched benchmark, RTX 5070, FP32, batch 4, 864 timed sentences per system): B1 208 ms/sentence, E2 240, E1 285, B2 381. E2 takes 37.2% less time than the English pivot (about 1.59× the throughput). The sources of the E1/E2 timing difference (adapter overhead, run-to-run variability, concurrent activity) were not isolated, so it is not attributed to filtering.
 
 **Answers to the research questions**
 
-- **Direct vs pivot:** direct translation (B1) beats the English pivot (B2) on the web-mined test sets in both directions. On human-translated FLORES, the pivot is equal (fa→ko) or better (ko→fa, +1.36 BLEU). The mined references are English-aligned, which favours direct output, so the answer depends on the reference type.
-- **Can direct fine-tuning approach or exceed the pivot?** On in-domain and WikiMatrix text, yes, clearly: E1/E2 exceed both baselines. On FLORES, fine-tuning adds nothing for fa→ko and about +0.8 BLEU for ko→fa, while the pivot remains best. The gains are mainly domain adaptation to the training distribution, not better translation in general. E2 keeps most of direct translation's speed advantage.
-- **Does semantic filtering help?** No detectable effect at this scale. E2 (LaBSE ≥ 0.70) and E1 differ in selected content as well as filtering, with one seed each.
+- **Direct vs pivot:** B1 scores higher than B2 on the web-mined test sets in both directions; 7 of the 8 comparisons are significant (the exception is in-domain ko→fa BLEU). On FLORES, B2 scores higher: significantly for ko→fa (+1.36 BLEU), not significantly for fa→ko (+0.51), which does not make the two equivalent. The ranking therefore differs between web-mined and human-translated test sets. Why it differs was not tested.
+- **Can direct fine-tuning approach or exceed the pivot?** On in-domain and WikiMatrix text, yes: E1 and E2 score significantly higher than B2 in all 16 comparisons (both directions, BLEU and chrF++). On FLORES, B2 has the higher observed score in every comparison with E1 and E2, but none of these differences survives Holm correction; this is not evidence of equivalence. Over B1, the fine-tuning gains are largest on the test set drawn from the training corpora and small or absent on FLORES, so generalisation beyond the training domain was not shown. E2 takes 37.2% less time than B2.
+- **Does semantic filtering help?** Not established. None of the 12 E2 − E1 tests survives Holm correction. This shows neither a benefit nor equivalence, and E2 (LaBSE ≥ 0.70) and E1 also differ in selected training content, with one seed each.
 - **Threshold effect:** not answered. E3 (≥ 0.80) was not trained.
 - **Most frequent linguistic errors:** not quantified. Reviewer notes give illustrative examples only (meaning shifts, named entities, omissions, register).
-- **Human and LLM judgment (B1 vs B2 only):** native target-language readers preferred B2 for fa→ko (12/19/3, B1/B2/tie) and B1 for ko→fa (18/14/4). On 17 FLORES pairs per direction, Claude agreed with the human choices on 11/13 (κ = 0.737) and 10/14 (κ = 0.563) eligible items; Jev on 7/13 (κ = 0.124) and 7/14 (κ = 0.155). E1/E2 were not judged by humans or LLMs.
+- **Human and LLM judgment (B1 vs B2 only):** native target-language readers preferred B2 for fa→ko (12/19/3, B1/B2/tie) and B1 for ko→fa (18/14/4), on the 70-item primary subset. References were checked by comparing English glosses: each reference gloss is the source gloss from the opposite direction of the same pair, not an independently elicited translation. 74 items were VALID; the 26 UNCERTAIN classifications remain unresolved. On 17 FLORES pairs per direction, Claude agreed with the human choices on 11/13 (κ = 0.737) and 10/14 (κ = 0.563) eligible items; Jev on 7/13 (κ = 0.124) and 7/14 (κ = 0.155). E1/E2 were not judged by humans or LLMs.
 
 **Experiment records:** all 24 system × direction × test-set runs, with settings, diagnostics, scores, intervals and significance, are in [results/experiment_records](results/experiment_records/README.md).
 
-**About the notebooks:** saved outputs were deliberately cleared from all notebooks, because they would expose restricted sentences and predictions. The executed results are published as aggregate CSVs and figures in [results/evaluation](results/evaluation/README.md).
+**About the notebooks:** saved outputs were deliberately cleared from the notebooks in `notebooks/`, because they would expose restricted sentences and predictions. One executed, redacted copy of the baseline notebook keeps 67 saved outputs: [`results/baselines/05_Baseline_Models_executed_redacted.ipynb`](results/baselines/05_Baseline_Models_executed_redacted.ipynb). The executed results are published as aggregate CSVs and figures in [results/evaluation](results/evaluation/README.md).
 
 ## 1. Project Overview
 
