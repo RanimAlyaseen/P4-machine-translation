@@ -7,31 +7,31 @@ Use `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `READY FOR REVIEW`, or `VERIFIED`. 
 | Item | Status | Evidence / next action |
 | --- | --- | --- |
 | Course rules | IN PROGRESS | Recording audit and professor-reported screenshot; inspect source if ambiguous |
-| Sample proposal | IN PROGRESS | Saleh reports seed 42, stratified 25/8/17; team approval and original selection script not verified |
-| Four form alignment | VERIFIED for supplied snapshot | 50 pairs, 100 directional IDs, source/reference reversal, matching B1/B2 candidate texts; six identical directional A/B pairs. Recheck new files. |
+| Fixed calibration sample | VERIFIED for supplied packet structure | 50 unique pairs, split 25/8/17, 100 directional rows; sample-selection procedure and separate team approval were not independently audited |
+| Reviewer packet alignment | VERIFIED for supplied ZIP snapshot | All reviewer IDs/fields align with coordinator forms; 50 glosses and 50 judgments per reviewer; six identical A/B rows retained. Candidate-to-model mapping was not rechecked. |
 | Human/LLM sharing permissions | BLOCKED | Confirm by dataset, output type and channel |
-| Reviewers and qualifications | IN PROGRESS | Confirm both readers' availability, consent and relevant proficiency without collecting identifying data |
-| English glosses and reference status | NOT STARTED | Columns were blank in the snapshot |
-| Human A/B responses | NOT STARTED | Do not distribute until conditions are met |
+| Reviewer availability and consent | BLOCKED | Not confirmed. Confirm through the approved channel; record only anonymous role, consent and broad relevant proficiency if offered |
+| English glosses and reference status | NOT STARTED | All gloss/reference response fields are blank in the supplied packets |
+| Human A/B responses | NOT STARTED | Do not distribute until permission, reviewer availability and consent are confirmed |
 | B1/B2 automatic diagnostics | IN PROGRESS | Separate selected generation-limit candidates from sampled comparisons |
-| E1/E2 linguistic comparison | BLOCKED | Raneem's fine-tuned predictions and final ID checks pending |
+| E1/E2 linguistic comparison | BLOCKED | Public run record says training/predictions are complete and Saleh has them; private access, permission and ID alignment remain pending |
 | AI judging / kappa | BLOCKED | Saleh owns; permissions, human decisions and method finalization pending |
 | Presentation and release | NOT STARTED | Permissions and evidence-bound conclusions needed |
 
 ## Ready-to-execute checklist
 
 - [ ] Confirm the professor's requirements and team role switch; primary direction, use case and class registration verified by team.
-- [ ] Obtain private source/target forms, manifest and current sample-selection record from Saleh. The hidden mapping remains with him unless needed by an authorized custodian for an integrity audit.
-- [ ] Verify hashes, 50 distinct pairs, directions, per-split counts, duplicate IDs, mapping and candidate alignment. Use the audit command in [private_file_checks.md](private_file_checks.md); protect its inputs and outputs.
+- [x] Receive the current private coordinator ZIP and separate Persian/Korean reviewer ZIPs. The hidden B1/B2 mapping remains with Saleh; it is not in reviewer packets.
+- [x] Run the aggregate-only packet audit: 50 unique pairs, 25/8/17 split counts, 100 directional rows, reviewer ID/field parity, six identical A/B rows retained, reviewer response columns blank and coordinator reference fields blank. This does not verify sampling methodology, baseline model mapping, rights or translation quality. Keep inputs private.
 - [ ] Verify terms and actual authorization for private reviewer sharing and separately for each AI provider and public example. Record uncertainties, licenses, links and limits.
-- [ ] Fix the chosen sample once agreed; record exclusions made before selection and any prior exposure. Do not silently replace items.
+- [ ] Preserve the supplied fixed sample as-is; ask Saleh to confirm provenance/exclusion details and any prior exposure before reporting sampling validity. Do not resample or replace items.
 - [ ] Confirm Persian–English and Korean–English reviewer availability and proficiency with consent; no identifying details requested in data files.
 - [ ] Have reviewers independently provide English meanings without AI/MT; compare glosses, document rationale and uncertainty. Do not use generated pivot English as a gold gloss.
 - [ ] Obtain independently blinded target-language A/B/TIE/REVIEW decisions, retain six identical-output cases and all originally selected rows. Log incomplete and uncertain cases.
 - [ ] Return original-structure source and target forms and IDs to Saleh privately; agree reference validity and exclusions. Never disclose model identities to reviewers.
 - [ ] Saleh documents the exact three-round judging, predeclared selected comparison round, swap mapping, review/tie handling, denominators, confusion matrices, percent agreement and per-direction Cohen's kappa; sample size and undefined results are visible. AI-only alternative is labeled unvalidated by humans.
 - [ ] Produce a separate MQM-inspired error analysis with taxonomy, sample design, uncertainty and domain/direction-specific denominators. Distinguish targeted diagnostic examples from the sampled set and source/reference evidence from fluency.
-- [ ] Add E1/E2 only if predictions are ready and aligned. Do not reinterpret B1/B2 human judgments as if they evaluated E2.
+- [ ] E1/E2 predictions are reported complete; request approved private access and align IDs before any additional comparison. Do not reinterpret B1/B2 human judgments as if they evaluated E1/E2.
 - [ ] Prepare concise contribution and limitations for presentation; obtain permissions for any example. Verify aggregate claims against the actual results and signed-off run metadata.
 
 ## Issue review log template

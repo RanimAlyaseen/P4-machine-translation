@@ -1,6 +1,6 @@
 # Person 5: initial baseline error analysis
 
-This is a starting diagnostic screen for the submitted NLLB-200 B1 direct and B2 English-pivot predictions. Human evaluation, linguistic error categories, and E1/E2 comparisons remain outstanding. See issue #20. The private source sentences, references, predictions, candidate IDs and reviewer mapping are not included.
+This is a starting diagnostic screen for the submitted NLLB-200 B1 direct and B2 English-pivot predictions. Human evaluation and linguistic error categories remain outstanding. E1/E2 training/predictions are complete according to the public RC3 run record, but Person 5 has not received authorized private outputs or checked their IDs for analysis. See issue #20. The private source sentences, references, predictions, candidate IDs and reviewer mapping are not included.
 
 ## Scope and result
 
@@ -31,7 +31,7 @@ The aggregate CSV contains only model, stage and counts. The manifest records in
 - Agree with Person 4 on the existing 50-item sample, blind A/B mapping and authorized sharing. Do not substitute diagnostic items after observing their outputs or disclose identities to reviewers. Keep this targeted screen separate from the calibration sample; if there is overlap, document prior exposure and coordinate its handling without silently changing the sample.
 - Have the appropriate readers check references and independently evaluate blinded candidates using the professor's approved procedure. Record uncertain or defective references, reviewer decisions and limitations privately; preserve anonymity. Person 4 handles the LLM judging and agreement analysis.
 - Inspect a documented, appropriately sampled set for linguistic error categories and keep selected illustrative cases separate from any estimate of frequency. Do not infer correctness from fluency or from repetition alone. Assess reference uncertainty and the English gloss when applicable.
-- Add E1/E2 comparisons only after their predictions are available and independently aligned with the agreed test IDs. Report unavailable work as pending, not complete.
+- Add E1/E2 comparisons only after obtaining approved private access and independently aligning their completed predictions with the agreed test IDs. Until then, report the analysis as pending.
 - Clear corpus and output sharing permissions before sending text to reviewers or external tools; keep private candidate examples, reviewer information and model mapping out of the public repository.
 
 ## Calibration file integrity check
