@@ -9,6 +9,47 @@
 
 [Submission readiness audit (13 December 2026)](docs/SUBMISSION_READINESS_2026-12-13.md)
 
+## Final Results at a Glance
+
+Test sets: in-domain (1,551 pairs, CCMatrix + MultiCCAligned), WikiMatrix (500), FLORES-200 devtest (1,012). NLLB-200 distilled 600M, beam 4. Korean BLEU uses character tokenization and Persian BLEU uses the international tokenizer, so compare scores within a direction only. All values and their confidence intervals are in [results/evaluation](results/evaluation/README.md). They are aggregate results pending Person 4's final reconciliation.
+
+**BLEU**
+
+| Direction | Test set | B1 direct | B2 pivot | E1 LoRA | E2 LoRA + filter |
+|---|---|---:|---:|---:|---:|
+| fa→ko | In-domain | 35.44 | 33.94 | 40.91 | **41.41** |
+| fa→ko | WikiMatrix | 39.85 | 35.02 | **41.55** | 41.46 |
+| fa→ko | FLORES | 31.38 | **31.89** | 31.24 | 31.39 |
+| ko→fa | In-domain | 20.71 | 19.61 | 23.39 | **23.96** |
+| ko→fa | WikiMatrix | 15.98 | 13.55 | **16.33** | 16.26 |
+| ko→fa | FLORES | 11.79 | **13.14** | 12.57 | 12.62 |
+
+**Differences from B1 (BLEU; \* = significant after Holm correction; paired bootstrap and approximate randomization, 10,000 iterations)**
+
+| Comparison | Direction | In-domain | WikiMatrix | FLORES |
+|---|---|---:|---:|---:|
+| E1 − B1 | fa→ko | +5.47\* | +1.69 | −0.13 |
+| E2 − B1 | fa→ko | +5.96\* | +1.61\* | +0.01 |
+| B2 − B1 | fa→ko | −1.50\* | −4.83\* | +0.51 |
+| E1 − B1 | ko→fa | +2.68\* | +0.36 | +0.78\* |
+| E2 − B1 | ko→fa | +3.24\* | +0.29 | +0.83\* |
+| B2 − B1 | ko→fa | −1.11 | −2.43\* | +1.36\* |
+
+chrF++ follows the same pattern ([headline table](results/evaluation/headline_finetuned_vs_B1.csv)). None of the 12 E2 − E1 tests is significant.
+
+**Speed** (matched benchmark, RTX 5070, FP32, batch 4, 864 timed sentences per system): B1 208 ms/sentence, E2 240, E1 285, B2 381. E2 takes about 37% less time than the English pivot.
+
+**Answers to the research questions**
+
+- **Direct vs pivot:** direct translation (B1) beats the English pivot (B2) on the web-mined test sets in both directions. On human-translated FLORES, the pivot is equal (fa→ko) or better (ko→fa, +1.36 BLEU). The mined references are English-aligned, which favours direct output, so the answer depends on the reference type.
+- **Can direct fine-tuning approach or exceed the pivot?** On in-domain and WikiMatrix text, yes, clearly: E1/E2 exceed both baselines. On FLORES, fine-tuning adds nothing for fa→ko and about +0.8 BLEU for ko→fa, while the pivot remains best. The gains are mainly domain adaptation to the training distribution, not better translation in general. E2 keeps most of direct translation's speed advantage.
+- **Does semantic filtering help?** No detectable effect at this scale. E2 (LaBSE ≥ 0.70) and E1 differ in selected content as well as filtering, with one seed each.
+- **Threshold effect:** not answered. E3 (≥ 0.80) was not trained.
+- **Most frequent linguistic errors:** not quantified. Reviewer notes give illustrative examples only (meaning shifts, named entities, omissions, register).
+- **Human and LLM judgment (B1 vs B2 only):** native target-language readers preferred B2 for fa→ko (12/19/3, B1/B2/tie) and B1 for ko→fa (18/14/4). On 17 FLORES pairs per direction, Claude agreed with the human choices on 11/13 (κ = 0.745) and 10/14 (κ = 0.563) eligible items. E1/E2 were not judged by humans or LLMs.
+
+**About the notebooks:** saved outputs were deliberately cleared from all notebooks, because they would expose restricted sentences and predictions. The executed results are published as aggregate CSVs and figures in [results/evaluation](results/evaluation/README.md).
+
 ## 1. Project Overview
 
 This project investigates bidirectional Persian–Korean machine translation using NLLB-200, comparing direct translation, English-pivot translation and quality-aware fine-tuning.
@@ -299,6 +340,8 @@ python scripts/fine_tune_bidirectional.py --experiment E1 --mode smoke --trainin
 E1 and E2 completed three epochs on RC3 and generated predictions for both directions on the three frozen test sets. The selected checkpoints were E1 epoch 1 and E2 epoch 3, based on the equal-weight validation chrF++ rule confirmed by Person 4. E3 was not trained. See the [training run record](docs/rc3_training_run_results.md) and [training/evaluation handoff](docs/rc3_training_evaluation_handoff.md). The local run used documented conditional academic research decisions; formal source-rights and redistribution clearance remain unresolved. The checked-in configuration retains pending defaults for future runs.
 
 ## 12. Preliminary Baseline Results
+
+> **Superseded pilot.** This section reports an early 100-pair FLORES **dev** run on CPU. The final test-set results for all four systems are in [Final Results at a Glance](#final-results-at-a-glance).
 
 100 reproducibly sampled FLORES dev pairs, evaluated in both directions; 400 predictions total. CPU inference, batch size 4, beam size 4, maximum 128 new tokens.
 
