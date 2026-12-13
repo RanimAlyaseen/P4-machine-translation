@@ -1,5 +1,5 @@
 limitation,topic,status,required_action_or_qualification
-L01,Fine-tuned prediction provenance,PARTIAL,Local checkpoint files and selection records reconciled; historical inference-time weights were not hashed.
+L01,Fine-tuned prediction provenance,PARTIAL,Current hashed GPU rerun reproduced all 576 sampled outputs exactly; full output reproduction and historical inference-time weight hashes remain unavailable.
 L02,Inference-time checkpoint hashes,NOT_RECORDED,Do not claim exact inference-time weight verification.
 L03,Timed per-batch sample identifiers,NOT_RECORDED,Disclose incomplete per-batch membership evidence.
 L04,Canonical FLORES reconciliation,PARTIAL,Local prediction input matched all 1012 raw release pairs; the evaluator reference input has not been independently identified and compared.
