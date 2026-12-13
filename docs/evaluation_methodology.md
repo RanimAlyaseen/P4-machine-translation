@@ -72,6 +72,14 @@ in the existing evaluation environment. A fresh installation
 of this exact dependency command has not been independently
 verified.
 
+On 13 December 2026 a separate clean Windows Python 3.11 environment
+installed the repository `requirements.txt`; `pip check` passed and
+`python -m unittest discover -s tests` ran 213 tests with one skipped
+Windows symlink test. The 79 evaluation tests also passed. The environment
+resolved PyTorch 2.15.0+cpu, so this is a CPU install and test check, not a
+fresh CUDA installation, GPU training run, or full experiment reproduction.
+This is distinct from the Python 3.13 evaluation-specific command above.
+
 
 ## Regression tests
 

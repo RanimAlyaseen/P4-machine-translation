@@ -8,6 +8,8 @@ The private reviewer handoff contains four selected examples based on the B1/B2 
 
 The 100 completed target-review rows have no entries in the structured error-category fields. Therefore category frequencies cannot be calculated from those fields. The separate reference clarification forms contain 13 records per direction, but their clarification and status fields remain blank in the inspected handoff. The 26 uncertain directional classifications consequently remain unresolved. One reader assessed each target language, with reference meaning checked through reciprocal English glosses; the limitations are described in [the evaluation record](../results/evaluation/README.md).
 
+A later local transfer check compared the two locally supplied reviewer packets to the coordinator handoff by review ID. All 100 source-gloss rows and 100 target-preference rows matched across their shared fields, including choices and notes. This checks transcription between the local copies; it does not authenticate the original sender, establish who wrote the responses or resolve the reference concerns.
+
 ## Scope and result
 
 Person 2's recovered generation-limit list contains **48 candidate stage events** corresponding to **46 unique model/direction/split/item combinations**; two pivot items appear at both stages. These IDs were reconstructed after the historical run. A match to the original total counts does not establish that each ID was flagged by the original run, nor prove actual truncation for a particular item.
