@@ -16,7 +16,7 @@ Use `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `READY FOR REVIEW`, or `VERIFIED`. 
 | B1/B2 automatic diagnostics | IN PROGRESS | Separate selected generation-limit candidates from sampled comparisons |
 | E1/E2 linguistic comparison | BLOCKED | Public run record says training/predictions are complete and Saleh has them; private access, permission and ID alignment remain pending |
 | AI judging / kappa | BLOCKED | Saleh owns; permissions, human decisions and method finalization pending |
-| Presentation and release | NOT STARTED | Permissions and evidence-bound conclusions needed |
+| Presentation and release | IN PROGRESS | Evidence-bounded outline and claims/limitations checklist prepared in [presentation_notes.md](presentation_notes.md). Final metrics, reviewer results, approved examples and team sign-off remain pending. |
 
 ## Ready-to-execute checklist
 
@@ -32,7 +32,7 @@ Use `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `READY FOR REVIEW`, or `VERIFIED`. 
 - [ ] Saleh documents the exact three-round judging, predeclared selected comparison round, swap mapping, review/tie handling, denominators, confusion matrices, percent agreement and per-direction Cohen's kappa; sample size and undefined results are visible. AI-only alternative is labeled unvalidated by humans.
 - [ ] Produce a separate MQM-inspired error analysis with taxonomy, sample design, uncertainty and domain/direction-specific denominators. Distinguish targeted diagnostic examples from the sampled set and source/reference evidence from fluency.
 - [ ] E1/E2 predictions are reported complete; request approved private access and align IDs before any additional comparison. Do not reinterpret B1/B2 human judgments as if they evaluated E1/E2.
-- [ ] Prepare concise contribution and limitations for presentation; obtain permissions for any example. Verify aggregate claims against the actual results and signed-off run metadata.
+- [x] Prepare a concise, sourced contribution outline and limitations for presentation in [presentation_notes.md](presentation_notes.md). Finalize it only after Saleh signs off final results; obtain permission for any sentence-level example before showing it.
 
 ## Issue review log template
 

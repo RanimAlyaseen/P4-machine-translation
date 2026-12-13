@@ -18,3 +18,13 @@
 6. [MQM error typology](https://themqm.org/error-types-2/typology/) provides a structured reference for error categories. Our concise taxonomy is adapted to scope and should be described as MQM-inspired, not as official MQM scoring.
 
 These papers motivate methods; none establishes Persian–Korean model rankings or endorses our experimental results. For any direct literature comparison, record language direction, domain, model, data, test IDs, reference provenance, metrics, versions and settings; if these differ, discuss context rather than ranking scores as equivalent. Do not claim the pair has never been studied based on an incomplete search.
+
+## Additional sources for the presentation
+
+- [Schwenk et al. (2021), CCMatrix](https://aclanthology.org/2021.acl-long.507/) describes large-scale mining of parallel sentences from web-crawled data using multilingual sentence representations and margin-based filtering. Corpus scale and a similarity score do not certify an individual pair's translation quality or redistribution rights.
+- [El-Kishky et al. (2020), CCAligned](https://aclanthology.org/2020.emnlp-main.480/) describes web-document alignment and cross-lingual linking. Cite it as background on web-mined parallel data; do not assume it is a paper specifically about every OPUS MultiCCAligned release detail. The [OPUS corpus catalog](https://opus.nlpl.eu/corpora) is the release-level pointer for MultiCCAligned.
+- [NLLB Team et al. (2022)](https://arxiv.org/abs/2207.04672) presents the NLLB effort and its human-centered multilingual MT motivation. It does not establish quality for this project's directions, fine-tuning data or test set, and does not clear the model or corpus terms for redistribution.
+- [Papineni et al. (2002), BLEU](https://aclanthology.org/P02-1040/) and [Popović (2015), chrF](https://aclanthology.org/W15-3049/) are metric references. Report the project’s exact implementation/settings and use both as reference-based indicators; neither alone establishes semantic faithfulness or human preference.
+- [Neural Machine Translation between Low-Resource Languages with Synthetic Pivoting (2024)](https://aclanthology.org/2024.lrec-main.1063/) is a motivating example of pivot-based approaches in other low-resource language settings. Its results are not evidence that English pivoting wins or loses for Persian↔Korean.
+
+Use the [FLORES-200 repository](https://github.com/facebookresearch/flores) for the benchmark release pointer and dataset terms. FLORES-101 literature is a predecessor benchmark reference, not the citation for every FLORES-200 release detail. Check the current project's license review separately; none of these citations grants project clearance.
