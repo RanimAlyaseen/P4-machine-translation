@@ -801,7 +801,7 @@ Provisional, dependent on resources, licensing and pipeline verification.
 - [x] Complete B1/B2 baseline predictions in both directions on all three test sets; historical execution and reproduction limitations are documented in the [baseline record](results/baselines/README.md).
 - [x] Train E1/E2 on RC3, select checkpoints on validation, and generate private predictions on the frozen test sets.
 - [x] Complete a matched sampled-input speed benchmark; see [method and limitations](docs/matched_speed_benchmark.md).
-- [x] Prepare and merge an offline cross-group screening test; run the received test locally. The [exchange record](results/cross_group_exchange/README.md) remains in progress pending confirmation of the other group’s run context.
+- [x] Prepare and merge an offline cross-group screening test; run the received test locally. The [exchange record](results/cross_group_exchange/README.md) includes DSU’s confirmed run context; human review of screening flags remains pending.
 - [ ] Complete and verify E1/E2 quality metrics, paired statistical comparisons and the final Holm correction.
 - [ ] Complete and document the three-round LLM judge and human calibration, or disclose the approved fallback and its limitations.
 - [ ] Complete reviewer/reference checks and linguistic error analysis.
