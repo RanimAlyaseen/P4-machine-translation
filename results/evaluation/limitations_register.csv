@@ -20,3 +20,4 @@ L18,Privacy audit scope,LIMITED,Comprehensive anonymization is not established.
 L19,Primary hypothesis family amendment,DOCUMENTED,Do not describe the full analysis as preregistered.
 L20,Historical recovery checksum,QUALIFIED,One nested archive authenticated by parent manifest; independent original receipt unavailable.
 L21,Private notebook default results path,CONFIGURATION_REQUIRED,Historical private notebook requires correct aggregate directory configuration.
+L22,Reader no-AI confirmations,PARTIAL,Both readers confirmed in writing that the A/B choices were made without AI or MT tools; only the Korean reader's statement covers the English glosses. 10 of 50 gloss pairs are word-for-word identical and remain unexplained.

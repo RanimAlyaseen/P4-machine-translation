@@ -49,7 +49,7 @@ Pivot is slower because it decodes twice. E2 takes 37.2% less time than B2 (abou
 
 These counts compare B1 vs B2 only, on a 50-pair sample in both directions (100 directional items, 50 underlying pairs).
 
-- **A/B preferences:** target-language readers judged each pair in their own language against the reference. The Korean reader chose between two Korean candidates (fa→ko); the Persian reader chose between two Persian candidates (ko→fa). No AI was used for the choices. There is one reader per direction, so no inter-annotator agreement is available.
+- **A/B preferences:** target-language readers judged each pair in their own language against the reference. The Korean reader chose between two Korean candidates (fa→ko); the Persian reader chose between two Persian candidates (ko→fa). Both readers confirmed in writing (13 December 2026; statements kept privately) that they made the A/B choices themselves, without AI or machine-translation tools. The Korean reader also confirmed writing the English glosses without such tools; the Persian reader's glosses are not covered by a written statement. There is one reader per direction, so no inter-annotator agreement is available.
 - **Reference check:** each reader glossed their source sentence into English. The reference gloss of an item is the source gloss from the opposite direction of the same pair (reciprocal source gloss), not an independently elicited translation of the reference. Comparing the two marked each item VALID (74) or UNCERTAIN (26; still unresolved). The primary subset contains 70 items after reference validity and substantive-preference eligibility. This check is mediated through English, not a direct Persian–Korean judgment.
 
 | Primary eligible subset | B1 | B2 | TIE |
@@ -72,7 +72,7 @@ On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human�
 | `sensitivity/` | Secondary analysis removing two flagged in-domain references (no significance changes) |
 | `speed/` | Matched-speed conditions, pooled effects, variability and provenance |
 | `figures/` | BLEU, chrF++, LaBSE, CI forest plot, sensitivity and speed figures |
-| `limitations_register.csv` | Open and qualified limitations (L01–L21) |
+| `limitations_register.csv` | Open and qualified limitations (L01–L22) |
 
 ## Limitations
 
