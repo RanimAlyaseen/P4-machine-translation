@@ -1,6 +1,6 @@
 """Train one bidirectional NLLB checkpoint for a selected P4 condition.
 
-Standard runs require the agreed, overlap-corrected RC2 release. Smoke runs
+Standard runs require a verified dataset release and documented decisions. Smoke runs
 use a deterministic small subset and freeze the encoder on CPU.
 """
 

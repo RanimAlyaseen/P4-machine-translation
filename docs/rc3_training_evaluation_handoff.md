@@ -65,7 +65,7 @@ foreach ($p4Experiment in @('E1', 'E2')) {
 }
 ```
 
-Capture console logs privately, including failures. For each experiment preserve `training_config.json`, `training_history.json`, `run_summary.json`, `best_epoch.json`, `checkpoint_manifest.json`, selected adapter/tokenizer under `best/`, software versions, GPU model, actual training duration and peak memory, number of optimizer updates, seed, data hashes and exact commit. `training_history.json` contains validation IDs and must remain private. The current training script logs validation loss and chrF++, not validation BLEU; do not claim a validation BLEU curve exists without producing it separately. Also verify selected checkpoints reload in a fresh process. These are future required outputs, not evidence of a completed run.
+Capture console logs privately, including failures. For each experiment preserve `training_config.json`, `training_history.json`, `run_summary.json`, `best_epoch.json`, `checkpoint_manifest.json`, selected adapter/tokenizer under `best/`, software versions, GPU model, actual training duration and peak memory, number of optimizer updates, seed, data hashes and exact commit. `training_history.json` contains validation IDs and must remain private. The current training script logs validation loss and chrF++, not validation BLEU; do not claim a validation BLEU curve exists without producing it separately. The E1 and E2 selected checkpoints were loaded in fresh prediction processes to produce the test files. Keep these private records for reproducing and auditing the completed runs.
 
 ## Final prediction commands after training
 
