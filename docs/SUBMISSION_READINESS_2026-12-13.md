@@ -2,6 +2,10 @@
 
 This is a point-in-time check, not an independent reproduction of every project result or a claim that the final submission is complete.
 
+**Historical snapshot:** The pending tasks listed below describe the earlier checkout at `4008752`. Several were completed later, including final E1/E2 evaluation, the cross-group exchange and the reviewer handoff. For current results and outstanding qualifications, use the [main README](../README.md) and [final evaluation record](../results/evaluation/README.md).
+
+**Later clean-install check:** On Windows with Python 3.11, the repository's pinned requirements installed into a separate virtual environment, `pip check` passed, and 213 tests ran successfully with one symlink test skipped. The resolved PyTorch build was CPU-only. This does not establish fresh CUDA or full experiment reproducibility; see [evaluation methodology](evaluation_methodology.md).
+
 ## Repository and tests
 
 - Cloned `main` into a separate fresh checkout at `4008752` for inspection. The public repository contains code, documentation, aggregate data and artificial cross-group examples. The restricted RC3 files, model checkpoints and sentence-level model predictions are not part of the tracked paths identified by this audit.

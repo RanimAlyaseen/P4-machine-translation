@@ -14,7 +14,7 @@ L12,Training seed robustness,LIMITED,Fine-tuning uses a single seed.
 L13,Filtering attribution,LIMITED,Matched quantity does not imply identical content.
 L14,Dataset licensing and public sharing,UNRESOLVED,Restrict materials to approved private team use.
 L15,PR review and merge,RESOLVED,PRs #30 and #32 confirmed merged; PR #32 aggregates reconciled by Person 4 on 13 December 2026 with no numerical discrepancies.
-L16,Fresh-install reproducibility,UNVERIFIED,Do not equate tested environment with fresh install.
+L16,Fresh-install reproducibility,PARTIAL,Fresh Windows Python 3.11 requirements install and tests passed with CPU-only PyTorch; GPU training and full experiment reproduction remain unverified.
 L17,Figure binary metadata,SCOPED_SCREENING,Person 4 screened metadata for all 27 PNGs in the audited PR32 snapshot; this is not a complete visual or historical audit.
 L18,Privacy audit scope,LIMITED,No full dataset overlap check complete visual audit historical Git audit or licensing clearance; comprehensive anonymization is not established.
 L19,Primary hypothesis family amendment,DOCUMENTED,Do not describe the full analysis as preregistered.
