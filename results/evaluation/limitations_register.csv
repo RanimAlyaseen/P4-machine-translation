@@ -15,8 +15,8 @@ L13,Filtering attribution,LIMITED,Matched quantity does not imply identical cont
 L14,Dataset licensing and public sharing,UNRESOLVED,Restrict materials to approved private team use.
 L15,PR review and merge,RESOLVED,PRs #30 and #32 confirmed merged; PR #32 aggregates reconciled by Person 4 on 13 December 2026 with no numerical discrepancies.
 L16,Fresh-install reproducibility,UNVERIFIED,Do not equate tested environment with fresh install.
-L17,Figure binary metadata,NOT_REINSPECTED,Prior visual review and exact payload authentication.
-L18,Privacy audit scope,LIMITED,Comprehensive anonymization is not established.
+L17,Figure binary metadata,SCOPED_SCREENING,Person 4 screened metadata for all 27 PNGs in the audited PR32 snapshot; this is not a complete visual or historical audit.
+L18,Privacy audit scope,LIMITED,No full dataset overlap check complete visual audit historical Git audit or licensing clearance; comprehensive anonymization is not established.
 L19,Primary hypothesis family amendment,DOCUMENTED,Do not describe the full analysis as preregistered.
 L20,Historical recovery checksum,QUALIFIED,One nested archive authenticated by parent manifest; independent original receipt unavailable.
 L21,Private notebook default results path,CONFIGURATION_REQUIRED,Historical private notebook requires correct aggregate directory configuration.

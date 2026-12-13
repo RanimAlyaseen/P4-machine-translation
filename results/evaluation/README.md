@@ -28,7 +28,7 @@ chrF++ shows the same pattern: in-domain +5.0 to +5.4 (fa→ko) and +2.2 to +2.5
 ## Direct vs English pivot
 
 - **On web-mined references, B1 already beats B2** (in-domain and WikiMatrix; 7 of the 8 tests are Holm-significant, the exception being in-domain ko→fa BLEU). E1 and E2 also beat B2 there, significantly in all 16 comparisons (E − B2 in-domain BLEU: +6.97 / +7.46 fa→ko, +3.78 / +4.35 ko→fa; WikiMatrix +6.44 to +6.53 fa→ko, +2.72 / +2.79 ko→fa). These comparisons are in `statistics/four_system_primary_statistical_results.csv`; the headline CSV covers E − B1, B2 − B1 and E2 − E1 only.
-- **On FLORES (professional human translations), B2 is the best observed system in both directions:**
+- **On FLORES (professional human translations), B2 has the best observed BLEU and chrF++ in both directions:**
   - fa→ko BLEU: B2 31.89 vs B1 31.38 / E1 31.24 / E2 31.39;
   - ko→fa BLEU: B2 13.14 vs B1 11.79 / E1 12.57 / E2 12.62 (B2 − B1 significant);
   - B2 is higher than E1 and E2 in all eight FLORES comparisons (−0.31 to −0.65), but none survives Holm correction.
@@ -61,7 +61,7 @@ On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human�
 
 **Position consistency (round 1 vs swapped round 2, substantive decisions only; REVIEW is not a preference):** Claude 16/17 (94.1%) fa→ko and 13/17 (76.5%) ko→fa, with all 34 items comparable. Jev 8/16 (50.0%) fa→ko and 7/8 (87.5%) ko→fa, with 24 of 34 items comparable.
 
-**LLM protocol as run:** Claude was used through claude.ai in incognito chats, one fresh chat per round (including a fresh round-3 session); items within a round were judged in batches in the same chat rather than one per session. The interface showed the label "Opus 5.5 High"; the backend model version is not available. The prompt text of those chats was not saved. Jev (`jev-1.13-free` via OpenCode) received one request per item from a runner with simplified, structured instructions rather than the full protocol prompt; independence of provider-side sessions could not be verified.
+**LLM protocol as run:** Claude was used through claude.ai in incognito chats, one fresh chat per round (including a fresh round-3 session); items within a round were judged in batches in the same chat rather than one per session. The interface showed the label "Opus 5.5 High"; the backend model version is not available. The [prompt wording](../../docs/claude_judge_prompt.md) was recorded in private experiment notes; the original chat and backend snapshot are unavailable. Jev (`jev-1.13-free` via OpenCode) received one request per item from a runner with simplified, structured instructions rather than the full protocol prompt; independence of provider-side sessions could not be verified.
 
 ## Other contents
 
@@ -78,10 +78,11 @@ On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human�
 
 - One training seed.
 - No validation score for the untrained model (epoch 0).
-- B1/B2 test predictions were generated FP16 on a T4, and E1/E2 FP32 on an RTX 5070. This is unlikely to explain the in-domain gains, but it matters for the small FLORES differences.
+- B1/B2 test predictions were generated FP16 on a T4, and E1/E2 FP32 on an RTX 5070. The effects of hardware and precision were not independently isolated.
 - Checkpoint weights were not hashed at inference time.
 - The hypothesis family was amended after the baseline results were seen, so the analysis is not preregistered.
 - No Persian orthographic normalization was applied before scoring.
 - The three-round LLM judge has not been applied to E1/E2.
+- WikiMatrix sharing clearance is conditional and source rights remain unresolved. For the Jev/OpenCode run, provider-specific terms and institutional authorization were not independently established; do not describe external-use clearance as complete.
 
 See `limitations_register.csv`.
