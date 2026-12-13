@@ -8,3 +8,9 @@ The following checks were performed locally against the existing private trainin
 - The twelve prediction reports' code fingerprints match the recorded E1 and E2 revisions after accounting for line endings. The corresponding `scripts/predict.py` diff changes whether whitespace-only outputs are counted in a diagnostic list; it does not change generation or prediction text. E1's whitespace-only outputs were retained in the evaluation despite the earlier reporting condition.
 
 The numerical evaluation itself remains reconciled within its documented scope. These checks do not establish a full fresh-runtime reproduction, historical inference-time hashes or complete source-rights clearance.
+
+## Subsequent GPU inference verification
+
+The selected E1 epoch-1 and E2 epoch-3 adapters were loaded in a new process in the existing CUDA environment on the RTX 5070 laptop. Base-model, adapter and tokenizer files were hashed before loading; adapter hashes matched the later saved provenance record, and all hashed model files were unchanged after inference. The run used FP32, batch 4, beam 4, source limit 512 and generation limit 128, matching the original E1/E2 prediction settings.
+
+For each frozen split, 12 complete original four-item batch groups were sampled with seed 42, preserving their membership and order. Both directions and both adapters were checked: 48 outputs per condition, 576 total. Every regenerated output exactly matched its saved prediction by sample ID, including whitespace. Private run records retain file hashes, the sample manifest and per-item comparisons. This establishes current GPU inference reproducibility on those sampled batches. It does not rerun all 12,252 E1/E2 outputs, reproduce training, or retroactively record the original inference-time weight hashes. The verified GPU environment was separate from the clean CPU installation.
