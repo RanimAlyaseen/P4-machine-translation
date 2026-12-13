@@ -113,6 +113,8 @@ E2 takes 37.2% less time than the pivot (about 1.59× the throughput). The E1/E2
   | Claude | 11/13 (κ = 0.737) | 10/14 (κ = 0.563) |
   | Jev | 7/13 (κ = 0.124) | 7/14 (κ = 0.155) |
 
+- **Local judge, all 50 human-labelled pairs per direction:** Qwen2.5-7B-Instruct, run offline so the in-domain pairs never left the machine, with the same three rounds. It agreed with the readers on 8/34 (κ = 0.073) fa→ko and 6/36 (κ = 0.046) ko→fa eligible items, so it fails calibration and is not used as a judge ([details](results/evaluation/README.md#local-judge-on-all-50-pairs)).
+
 - E1 and E2 were not judged by humans or LLMs.
 
 Details, protocol and caveats: [`results/evaluation`](results/evaluation/README.md).
