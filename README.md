@@ -201,7 +201,7 @@ The baseline systems (B1/B2) are run from [`configs/baselines.json`](configs/bas
 
 **Pipeline:** archive checksums → aligned loading → normalization → structural filtering → exact deduplication → protected evaluation indexing → FLORES exact-match decontamination → LaBSE scoring → token-length checks → group-aware split → matched subsets → independent verification.
 
-- **Split sizes:** 15,928 training pool, 1,542 validation, 1,551 in-domain test, 500 WikiMatrix test. E1, E2 and E3 each get 5,000 pairs at the same 60/40 CCMatrix/MultiCCAligned ratio.
+- **Split sizes:** 15,921 training pool (15,928 before the RC3 correction), 1,542 validation, 1,551 in-domain test, 500 WikiMatrix test. E1, E2 and E3 each get 5,000 pairs at the same 60/40 CCMatrix/MultiCCAligned ratio.
 - **Semantic threshold:** LaBSE ≥ 0.70 was calibrated on 997 FLORES dev pairs against random and hard negatives (ROC-AUC 0.9985, F1 97.8%, false-positive rate 1.05%).
 - **Leakage:** all six pairwise split comparisons show zero exact overlap of sample IDs, sources, targets or pairs. The FLORES dev/devtest exact-overlap checks also passed. Near-duplicates and document-level overlap are not checked.
 - **Release history:** RC3 fixed four E1 and two E2 pairs that overlapped evaluation data. The test sets are unchanged from RC2 ([RC3 record](docs/rc3/README.md)).
@@ -233,7 +233,7 @@ The full dataset engineering record is in [`docs/dataset`](docs/dataset/persian_
 | Independent audit of published aggregates | 46 artifacts byte-identical; 48 headline hypotheses, 192 rounding and 336 decision checks passed |
 | Lexical results tables rebuilt from saved predictions ([`assemble_evaluation.py`](docs/evaluation_methodology.md#rebuilding-the-lexical-results-tables)) | 24 metric rows and all 72 hypotheses identical (2,312 values, 0 differences) |
 | FLORES lexical rescoring | All 16 BLEU and chrF++ values reproduced |
-| GPU re-inference of E1/E2 (hashed adapters, FP32, beam 4) | 576 sampled outputs identical to the saved predictions |
+| GPU re-inference of E1/E2 (hashed adapters, FP32, beam 4) | All 12,252 outputs identical to the saved predictions; model hashes unchanged |
 | Smoke dataset across GPU and CPU | 7/7 CSV files byte-identical |
 | Full standard-mode dataset rebuild in a fresh runtime | Not done |
 
