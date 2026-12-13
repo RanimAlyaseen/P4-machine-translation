@@ -109,9 +109,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data-root", default="data")
     parser.add_argument("--mode", choices=("smoke", "standard"), default="smoke")
-    parser.add_argument("--training-size", type=int, default=50)
+    parser.add_argument("--training-size", type=int, help="Defaults to 5000 for standard, 50 for smoke")
     parser.add_argument("--output", default="data/audits/training_overlap_audit.json")
     args = parser.parse_args()
+    if args.training_size is None:
+        args.training_size = 5000 if args.mode == "standard" else 50
     report = audit(args.data_root, args.mode, args.training_size)
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -123,6 +125,20 @@ def main():
             continue
         total = sum(x["overlap_count"] for x in item["evaluation_overlap"].values())
         print(f"{condition}: {item['count']} pairs, {total} train/evaluation overlaps")
+    if args.mode == "standard":
+        missing_eval = any(item.get("status") == "missing" for item in report["evaluation_files"].values())
+        invalid = missing_eval
+        for condition in ("E1", "E2"):
+            item = report["conditions"][condition]
+            if item.get("status") != "audited":
+                invalid = True
+                continue
+            if item["count"] != args.training_size or item["duplicate_normalized_pairs"]:
+                invalid = True
+            if any(check["overlap_count"] for check in item["evaluation_overlap"].values()):
+                invalid = True
+        if invalid:
+            raise SystemExit("Standard overlap audit failed: missing, duplicate, wrong-size or overlapping input")
 
 
 if __name__ == "__main__":
