@@ -1,6 +1,12 @@
 # Person 5: initial baseline error analysis
 
-This is a starting diagnostic screen for the submitted NLLB-200 B1 direct and B2 English-pivot predictions. Update: human B1 vs B2 preferences are now complete (see [results/evaluation](../results/evaluation/README.md)); systematic linguistic error categories remain outstanding. E1/E2 training/predictions are complete according to the public RC3 run record, but Person 5 has not received authorized private outputs or checked their IDs for analysis. See issue #20. The private source sentences, references, predictions, candidate IDs and reviewer mapping are not included.
+This records an initial diagnostic screen for the submitted NLLB-200 B1 direct and B2 English-pivot predictions. Human B1 vs B2 preferences and E1/E2 predictions were subsequently completed (see [results/evaluation](../results/evaluation/README.md)). The diagnostic steps below describe their original scope; systematic linguistic coding remains outstanding. Private source sentences, references, predictions, candidate IDs and reviewer mapping are not included.
+
+## Subsequent qualitative observations
+
+The private reviewer handoff contains four selected examples based on the B1/B2 target-language readers' notes. One Korean candidate was described as changing a place name. The Persian-reader examples describe an omission, a reversal of a relation, and a change in a concept's meaning. These observations are illustrative and depend on the reference and the reader's assessment; they are not independent bilingual verification or a comparison of system-level error rates. The selected examples are not an unbiased sample of all translations. No private text, item identifiers or system mapping is published here.
+
+The 100 completed target-review rows have no entries in the structured error-category fields. Therefore category frequencies cannot be calculated from those fields. The separate reference clarification forms contain 13 records per direction, but their clarification and status fields remain blank in the inspected handoff. The 26 uncertain directional classifications consequently remain unresolved. One reader assessed each target language, with reference meaning checked through reciprocal English glosses; the limitations are described in [the evaluation record](../results/evaluation/README.md).
 
 ## Scope and result
 
