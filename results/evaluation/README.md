@@ -74,7 +74,7 @@ On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human�
 | `sensitivity/` | Secondary analysis removing two flagged in-domain references (no significance changes) |
 | `speed/` | Matched-speed conditions, pooled effects, variability and provenance |
 | `figures/` | BLEU, chrF++, LaBSE, CI forest plot, sensitivity and speed figures |
-| `limitations_register.csv` | Open and qualified limitations (L01–L22) |
+| `limitations_register.csv` | Open and qualified limitations (L01–L23) |
 
 ## Limitations
 
