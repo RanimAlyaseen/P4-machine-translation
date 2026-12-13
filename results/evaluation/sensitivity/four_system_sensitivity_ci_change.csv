@@ -1,0 +1,2 @@
+comparison,direction,split,metric,observed_difference_primary,observed_difference_sensitivity
+E2-E1,fa_ko,in_domain,bleu,0.4957832678541578,0.4826143972760448

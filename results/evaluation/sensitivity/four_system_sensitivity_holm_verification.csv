@@ -1,0 +1,3 @@
+family,family_size,raw_significant,holm_significant,maximum_adjustment_error
+mandatory_bleu,12,12,9,0.0
+mandatory_chrf_pp,12,11,10,0.0

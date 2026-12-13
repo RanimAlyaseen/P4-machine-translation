@@ -1,0 +1,13 @@
+representation,field,conditions_verified,maximum_absolute_error,status
+CSV,sentences_per_repeat,24,0.0,PASS
+CSV,repeats,24,0.0,PASS
+CSV,mean_end_to_end_seconds,24,3.552713678800501e-15,PASS
+CSV,min_end_to_end_seconds,24,3.552713678800501e-15,PASS
+CSV,max_end_to_end_seconds,24,1.7763568394002505e-15,PASS
+CSV,mean_generation_seconds,24,3.552713678800501e-15,PASS
+JSON,sentences_per_repeat,24,0.0,PASS
+JSON,repeats,24,0.0,PASS
+JSON,mean_end_to_end_seconds,24,0.0,PASS
+JSON,min_end_to_end_seconds,24,0.0,PASS
+JSON,max_end_to_end_seconds,24,0.0,PASS
+JSON,mean_generation_seconds,24,0.0,PASS

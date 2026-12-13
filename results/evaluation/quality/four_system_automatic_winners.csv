@@ -1,0 +1,13 @@
+direction,split,metric,highest_scoring_system,highest_score
+fa_ko,in_domain,bleu,E2,41.406070932058824
+fa_ko,in_domain,chrf_pp,E2,35.18892251541892
+fa_ko,cross_domain,bleu,E1,41.54648493932221
+fa_ko,cross_domain,chrf_pp,E1,35.08124830165759
+fa_ko,flores_devtest,bleu,B2,31.89013765507761
+fa_ko,flores_devtest,chrf_pp,B2,26.156439194610915
+ko_fa,in_domain,bleu,E2,23.95544466470573
+ko_fa,in_domain,chrf_pp,E2,44.81110629523129
+ko_fa,cross_domain,bleu,E1,16.334806191248475
+ko_fa,cross_domain,chrf_pp,E1,37.94550795331184
+ko_fa,flores_devtest,bleu,B2,13.144278221518416
+ko_fa,flores_devtest,chrf_pp,B2,37.557006723434576
