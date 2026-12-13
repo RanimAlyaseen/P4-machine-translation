@@ -1,0 +1,15 @@
+{
+  "flores_alignment_checked": 1012,
+  "flores_alignment_mismatches": 0,
+  "iterations": 10000,
+  "seed": 42,
+  "inputs_sha256": {
+    "eng_Latn.devtest": "612e9fbe87997617c0fa8fa8929654a4f49b728d96738112c2b86ef6a1d78d88",
+    "pes_Arab.devtest": "6fb59e586271ec3d6350383b29a6fcbbb368941fdd5675197beeae5f23a5f7ea",
+    "kor_Hang.devtest": "540972696230a56e888f1fbd04b7000135c436351f5e467f99ce67fdccd8df0f",
+    "test_flores_devtest.csv": "02c48dab7102b2526387c4bfd6bcf654d01a8bd546a909a6ca70073a30a4992e",
+    "test_in_domain.csv": "c18deb7dfde67ac8d4c5454479e6960f500523752553c01733da00ccb04d63bc"
+  },
+  "script_sha256": "f3049fec95a55cceb8c8785422316b3226c31add371abfb25eab1fc30a822da0",
+  "evaluate_sha256": "96cc030df7a000be31d46bbe9ce19b627c9b930d324373e957047d5685481faa"
+}

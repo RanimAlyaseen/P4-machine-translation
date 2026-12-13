@@ -32,7 +32,7 @@ chrF++ shows the same pattern: in-domain +5.0 to +5.4 (fa→ko) and +2.2 to +2.5
   - fa→ko BLEU: B2 31.89 vs B1 31.38 / E1 31.24 / E2 31.39;
   - ko→fa BLEU: B2 13.14 vs B1 11.79 / E1 12.57 / E2 12.62 (B2 − B1 significant);
   - B2 is higher than E1 and E2 in all eight FLORES comparisons (−0.31 to −0.65), but none survives Holm correction.
-- The direct-vs-pivot ranking therefore differs between web-mined and human-translated test sets. Non-significant differences do not show equivalence, and the reason for the difference (for example, how the mined references were aligned) was not tested.
+- The direct-vs-pivot ranking therefore differs between web-mined and human-translated test sets. Non-significant differences do not show equivalence, and the planned analysis did not test the reason. A later exploratory test ([pivot_analysis](pivot_analysis/README.md)) finds the pivot's FLORES advantage concentrated in sentences where its English intermediate is closest to the FLORES English original, consistent with FLORES's English origin favouring the pivot.
 
 ## Quality filtering (E2 vs E1)
 
@@ -75,6 +75,7 @@ On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human�
 | `speed/` | Matched-speed conditions, pooled effects, variability and provenance |
 | `figures/` | BLEU, chrF++, LaBSE, CI forest plot, sensitivity and speed figures |
 | `limitations_register.csv` | Open and qualified limitations (L01–L23) |
+| `pivot_analysis/` | Exploratory, post-hoc test of why the pivot scores higher on FLORES |
 
 ## Limitations
 
