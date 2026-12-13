@@ -1,21 +1,59 @@
-# Project 4 — Persian–Korean Machine Translation
+# Persian ↔ Korean Machine Translation
 
-**Course:** COE025 — Natural Language Processing  
-**University:** İstinye University  
-**Presentation:** December 14, 2026  
-**Dataset version:** RC3 corrected release (restricted research use; based on RC2)
+Direct, English-pivot and LoRA fine-tuned neural machine translation between Persian and Korean, built on NLLB-200 and evaluated with significance testing, a speed benchmark and native-reader judgments.
 
-> **Current status (13 December 2026):** RC3 dataset correction and the B1/B2 baseline runs are complete. E1/E2 bidirectional LoRA training and their test predictions are complete; E3 has not been trained. A matched sampled-input speed benchmark is complete. The final four-system evaluation (BLEU, chrF++, LaBSE, paired bootstrap/randomization tests with Holm correction, sensitivity analysis) is complete; aggregate results are in [results/evaluation](results/evaluation/README.md). Fine-tuning gives significant in-domain gains over B1 in both directions, but not on FLORES Persian→Korean; on FLORES the English pivot has the best observed BLEU and chrF++ scores. B1 vs B2 human preferences come from target-language readers (one per direction), with references checked via English glosses. A 17-pair FLORES LLM-judge pilot (Claude, Jev) gives exploratory human–LLM agreement. No human or LLM judge has been applied to E1/E2. See the [RC3 release record](docs/rc3/README.md), [training run record](docs/rc3_training_run_results.md), [baseline record](results/baselines/README.md), and [speed benchmark](docs/matched_speed_benchmark.md). Historical RC2 statistics and the preliminary baseline tables below retain their original scope; they are not the final evaluation.
+**Fine-tuning the direct model on 5,000 Persian–Korean pairs beats the English pivot on web text in both directions, and runs about 1.6× faster. On the professionally translated FLORES benchmark, the pivot still has the higher score.**
 
-[Submission readiness audit (13 December 2026)](docs/SUBMISSION_READINESS_2026-12-13.md)
+| | |
+|---|---|
+| **Base model** | `facebook/nllb-200-distilled-600M` (615M parameters), beam 4 |
+| **Fine-tuning** | LoRA rank 8 on attention q/v, 1.18M trainable parameters (0.19%), one bidirectional adapter per system |
+| **Test sets** | In-domain web text (1,551 pairs), WikiMatrix (500), FLORES-200 devtest (1,012) |
+| **Evaluation** | sacreBLEU, chrF++, LaBSE; paired bootstrap + approximate randomization, Holm-corrected; human A/B; LLM-judge pilot |
+| **Status** | Complete for B1, B2, E1, E2. E3 (stricter filter) was not trained. |
 
-## Final Results at a Glance
+---
 
-Test sets: in-domain (1,551 pairs, CCMatrix + MultiCCAligned), WikiMatrix (500), FLORES-200 devtest (1,012). NLLB-200 distilled 600M, beam 4. Korean BLEU uses character tokenization and Persian BLEU uses the international tokenizer, so compare scores within a direction only. The in-domain and WikiMatrix test pairs come from LaBSE-filtered web-mined data; FLORES devtest is a fixed professional benchmark that was not selected with that threshold. All values and their confidence intervals are in [results/evaluation](results/evaluation/README.md). On 13 December 2026 Person 4 reconciled every published value against the evaluation handover: 46 artifacts byte-identical, no numerical discrepancies.
+## Contents
 
-The primary significance analysis uses two Holm families of 36 hypotheses, one for BLEU and one for chrF++; confidence intervals are pointwise. Published summaries use two decimal places for BLEU and chrF++, and four for LaBSE.
+1. [Why this language pair](#why-this-language-pair)
+2. [Systems](#systems)
+3. [Results](#results)
+4. [Findings](#findings)
+5. [Quick start](#quick-start)
+6. [Data](#data)
+7. [Evaluation method](#evaluation-method)
+8. [Reproducibility](#reproducibility)
+9. [Limitations](#limitations)
+10. [Repository layout](#repository-layout)
+11. [Data access and licensing](#data-access-and-licensing)
+12. [Team](#team)
 
-**BLEU**
+---
+
+## Why this language pair
+
+Persian is spoken in Iran, Afghanistan (as Dari) and Tajikistan (as Tajik); Korean in South and North Korea. The two meet in trade, in study and work abroad, and in media: Korean television dramas have large audiences in Iran. Yet there are few Persian–Korean translators and little directly aligned text, so most translation systems go through English. Each English step can lose information that one language marks and the other needs, such as Korean politeness levels, Persian formal and informal address, or names and numbers.
+
+The project asks one question: **can a small, quality-aware direct fine-tune match or beat English-pivot translation while keeping the speed advantage of translating directly?**
+
+## Systems
+
+| ID | System | How it translates |
+|---|---|---|
+| **B1** | Direct baseline | Pretrained NLLB, Persian ↔ Korean in one step |
+| **B2** | English pivot | Pretrained NLLB, Persian → English → Korean (and back) |
+| **E1** | Direct fine-tune | NLLB + LoRA, 5,000 structurally filtered pairs, no semantic filter |
+| **E2** | Direct fine-tune + filter | NLLB + LoRA, 5,000 pairs with LaBSE similarity ≥ 0.70 |
+| E3 | Stricter filter (≥ 0.80) | Data prepared; not trained |
+
+E1 and E2 share every training setting: learning rate 2e-5, 3 epochs, seed 42, alpha 16, dropout 0.05, base revision `f8d333a0`. Each pair is used in both directions, giving 10,000 directional examples. The checkpoint was selected on validation chrF++, without looking at test data: epoch 1 for E1 and epoch 3 for E2.
+
+## Results
+
+Korean BLEU uses character tokenization and Persian BLEU the international tokenizer, so compare scores **within a direction only**. All values, with 95% confidence intervals, are in [`results/evaluation`](results/evaluation/README.md).
+
+### BLEU
 
 | Direction | Test set | B1 direct | B2 pivot | E1 LoRA | E2 LoRA + filter |
 |---|---|---:|---:|---:|---:|
@@ -26,7 +64,9 @@ The primary significance analysis uses two Holm families of 36 hypotheses, one f
 | ko→fa | WikiMatrix | 15.98 | 13.55 | **16.33** | 16.26 |
 | ko→fa | FLORES | 11.79 | **13.14** | 12.57 | 12.62 |
 
-**Differences from B1 (BLEU; \* = significant after Holm correction; paired bootstrap and approximate randomization, 10,000 iterations)**
+### Differences from the direct baseline (BLEU)
+
+\* = significant after Holm correction (paired bootstrap and approximate randomization, 10,000 iterations, seed 42).
 
 | Comparison | Direction | In-domain | WikiMatrix | FLORES |
 |---|---|---:|---:|---:|
@@ -37,7 +77,7 @@ The primary significance analysis uses two Holm families of 36 hypotheses, one f
 | E2 − B1 | ko→fa | +3.24\* | +0.29 | +0.83\* |
 | B2 − B1 | ko→fa | −1.11 | −2.43\* | +1.36\* |
 
-**Fine-tuned systems vs the English pivot (BLEU; \* = significant after Holm correction)**
+### Fine-tuned systems vs the English pivot (BLEU)
 
 | Comparison | Direction | In-domain | WikiMatrix | FLORES |
 |---|---|---:|---:|---:|
@@ -46,1033 +86,219 @@ The primary significance analysis uses two Holm families of 36 hypotheses, one f
 | E1 − B2 | ko→fa | +3.78\* | +2.79\* | −0.57 |
 | E2 − B2 | ko→fa | +4.35\* | +2.72\* | −0.53 |
 
-chrF++ gives the same significance pattern in every table above with two exceptions: B2 − B1 in-domain ko→fa is significant for chrF++ (−1.99) but not BLEU, and E2 − B1 WikiMatrix fa→ko is significant for BLEU (+1.61) but not chrF++ (+1.13). The E − B2 rows come from the full 72-hypothesis table ([statistics](results/evaluation/statistics/four_system_primary_statistical_results.csv)). None of the 12 E2 − E1 tests is significant.
+chrF++ gives the same significance pattern with two exceptions: B2 − B1 in-domain ko→fa is significant for chrF++ (−1.99) but not for BLEU, and E2 − B1 WikiMatrix fa→ko is significant for BLEU (+1.61) but not for chrF++ (+1.13). None of the 12 E2 − E1 tests is significant. Full table: [72 hypotheses, two Holm families of 36](results/evaluation/statistics/four_system_primary_statistical_results.csv).
 
-**Speed** (matched benchmark, RTX 5070, FP32, batch 4, 864 timed sentences per system): B1 208 ms/sentence, E2 240, E1 285, B2 381. E2 takes 37.2% less time than the English pivot (about 1.59× the throughput). The sources of the E1/E2 timing difference (adapter overhead, run-to-run variability, concurrent activity) were not isolated, so it is not attributed to filtering.
+### Speed
 
-**Answers to the research questions**
+Matched benchmark on one laptop: RTX 5070, FP32, batch 4, the same 864 sentences per system ([method](docs/matched_speed_benchmark.md)).
 
-- **Direct vs pivot:** B1 scores higher than B2 on the web-mined test sets in both directions; 7 of the 8 comparisons are significant (the exception is in-domain ko→fa BLEU). On FLORES, B2 scores higher: significantly for ko→fa (+1.36 BLEU), not significantly for fa→ko (+0.51), which does not make the two equivalent. The ranking therefore differs between web-mined and human-translated test sets. Why it differs was not tested.
-- **Can direct fine-tuning approach or exceed the pivot?** On in-domain and WikiMatrix text, yes: E1 and E2 score significantly higher than B2 in all 16 comparisons (both directions, BLEU and chrF++). On FLORES, B2 has the higher observed BLEU and chrF++ in every comparison with E1 and E2, but none of these differences survives Holm correction; this is not evidence of equivalence. Over B1, the fine-tuning gains are largest on the test set drawn from the training corpora and small or absent on FLORES, so generalisation beyond the training domain was not shown. E2 takes 37.2% less time than B2.
-- **Does semantic filtering help?** Not established. None of the 12 E2 − E1 tests survives Holm correction. This shows neither a benefit nor equivalence, and E2 (LaBSE ≥ 0.70) and E1 also differ in selected training content, with one seed each.
-- **Threshold effect:** not answered. E3 (≥ 0.80) was not trained.
-- **Most frequent linguistic errors:** not quantified. Reviewer notes give illustrative examples only (meaning shifts, named entities, omissions, register).
-- **Human and LLM judgment (B1 vs B2 only):** native target-language readers preferred B2 for fa→ko (12/19/3, B1/B2/tie) and B1 for ko→fa (18/14/4), on the 70-item primary subset. Both readers confirmed in writing (13 December 2026; statements kept privately) that they made the A/B choices themselves, without AI or machine-translation tools. The Korean reader also confirmed writing the English glosses without such tools; the Persian reader's glosses are not covered by a written statement. References were checked by comparing English glosses: each reference gloss is the source gloss from the opposite direction of the same pair, not an independently elicited translation. 74 items were VALID; the 26 UNCERTAIN classifications remain unresolved. On 17 FLORES pairs per direction, Claude agreed with the human choices on 11/13 (κ = 0.737) and 10/14 (κ = 0.563) eligible items; Jev on 7/13 (κ = 0.124) and 7/14 (κ = 0.155). E1/E2 were not judged by humans or LLMs.
-
-**Experiment records:** all 24 system × direction × test-set runs, with settings, diagnostics, scores, intervals and significance, are in [results/experiment_records](results/experiment_records/README.md).
-
-**About the notebooks:** saved outputs were deliberately cleared from the notebooks in `notebooks/`, because they would expose restricted sentences and predictions. One executed, redacted copy of the baseline notebook keeps 67 saved outputs: [`results/baselines/05_Baseline_Models_executed_redacted.ipynb`](results/baselines/05_Baseline_Models_executed_redacted.ipynb). The executed results are published as aggregate CSVs and figures in [results/evaluation](results/evaluation/README.md).
-
-## 1. Project Overview
-
-This project investigates bidirectional Persian–Korean machine translation using NLLB-200, comparing direct translation, English-pivot translation and quality-aware fine-tuning.
-
-**Why this pair matters.** Persian is spoken in Iran, Afghanistan (as Dari) and Tajikistan (as Tajik); Korean in South and North Korea. The two languages meet in trade (Korean electronics, cars and engineering firms with Iranian partners), in study and work abroad, and in media: Korean television dramas have drawn large audiences in Iran. Yet there are few Persian–Korean translators and little directly aligned text, so many translation systems go through English. Each English step can lose information that one language marks and the other needs, such as Korean politeness levels, Persian formal and informal address, or names and numbers. This project measures whether translating directly between the two languages does better than going through English, and whether a small fine-tune on Persian–Korean data improves the direct route.
-
-**Primary research question:** Can quality-aware direct fine-tuning approach or exceed English-pivot translation quality while retaining the computational advantages of direct translation?
-
-## 2. Research Questions
-
-- How do direct and pivot translation compare in both directions?
-- Does semantic filtering improve training data usefulness and translation quality?
-- How does the filtering threshold affect generalization?
-- Which linguistic errors occur most frequently?
-- What are the computational trade-offs and statistical uncertainties?
-
-## 3. Languages
-
-| Language | OPUS | NLLB | Role |
-|---|---|---|---|
-| Persian | fa | pes_Arab | Source / target |
-| Korean | ko | kor_Hang | Source / target |
-| English | en | eng_Latn | Pivot |
-
-Both Persian and Korean commonly exhibit subject–object–verb order, but differ in writing systems, morphology and grammatical constructions. Korean honorifics and Persian orthographic conventions are relevant to error analysis.
-
-## 4. Language-Pair Selection
-
-| Criterion | Georgian–Vietnamese | Persian–Korean |
-|---|---:|---:|
-| Investigated corpora | 5 | 5 |
-| Raw pairs | 372,126 | 2,849,206 |
-| Estimated pairs with LaBSE similarity ≥0.70 | 86,084 | 2,159,399 |
-
-These are sample-based semantic retention projections, not finalized dataset counts. Persian–Korean was selected for its larger estimated aligned candidate pool and feasibility within the project timeline. The original Scottish Gaelic–Irish implementation is archived separately.
-
-## 5. Dataset Sources
-
-Parallel corpora were acquired through [OPUS](https://opus.nlpl.eu/).
-
-| Corpus | Version | Raw pairs | RC2 role |
-|---|---|---:|---|
-| CCMatrix | v1 | 1,561,939 | Active training corpus |
-| MultiCCAligned | v1.1 | 909,664 | Active training corpus |
-| WikiMatrix | v1 | 26,573 | Active cross-domain evaluation |
-| TED2020 | v1 | 296,108 | Excluded; permission unresolved |
-| KDE4 | v2 | 54,922 | Excluded from RC2 |
-| **Feasibility total** | | **2,849,206** | |
-| **Active RC2 total** | | **2,498,176** | |
-
-The active training corpora contain 2,471,603 raw sentence
-pairs before structural filtering and deduplication.
-
-CCMatrix and WikiMatrix contain mined parallel data.
-MultiCCAligned includes English-aligned non-English pairs.
-TED2020 and KDE4 were inspected during feasibility but
-are not included in the RC2 preparation workflow.
-
-The corrected acquisition script selects only the active
-training and cross-domain evaluation corpora.
-
-Corpus availability does not establish permission for
-training or redistribution. See Section 25.
-
-## 6. Structural Quality Assessment
-
-| Corpus | Duplicates | Empty pairs | Identical pairs |
-|---|---:|---:|---:|
-| CCMatrix | 0 | 0 | 0 |
-| MultiCCAligned | 17,325 | 1 | 1 |
-| TED2020 | 6,763 | 2,922 | 2,924 |
-| KDE4 | 10,095 | 0 | 4,091 |
-| WikiMatrix | 0 | 1 | 1 |
-| **Total** | **34,183** | **2,924** | **7,017** |
-
-Categories can overlap. Checks include line alignment, script consistency, sentence lengths, duplication, normalization, numerical and placeholder consistency, and token lengths. Script consistency is not definitive language identification.
-
-## 7. Semantic Quality Assessment
-
-- Model: `sentence-transformers/LaBSE`
-- Revision: `836121a0533e5664b21c7aacc5d22951f2b8b25b`
-- Cosine similarity; maximum length 256 tokens; seed 42.
-
-Calibration used 997 FLORES-200 development pairs, random negatives, hard negatives and identity controls.
-
-| Calibration metric | Result |
+| System | ms / sentence |
 |---|---:|
-| Positive mean | 0.8546 |
-| Random negative mean | 0.2977 |
-| Hard negative mean | 0.5371 |
-| Combined ROC-AUC | 0.9985 |
-| Selected threshold | 0.70 |
-| Precision | 97.89% |
-| Recall | 97.79% |
-| F1 | 97.84% |
-| False-positive rate | 1.05% |
+| B1 direct | 208 |
+| E2 LoRA + filter | 240 |
+| E1 LoRA | 285 |
+| B2 pivot | 381 |
 
-The threshold maximized F1 among investigated thresholds while maintaining recall above 95%. Domain transfer remains uncertain.
+E2 takes 37.2% less time than the pivot (about 1.59× the throughput). The E1/E2 timing gap was not isolated (adapter overhead, run-to-run variation, background load), so it is not attributed to filtering.
 
-| Corpus | Sample | Mean | Median | Retained ≥0.70 | Estimated jointly eligible |
-|---|---:|---:|---:|---:|---:|
-| CCMatrix | 1,000 | .7690 | .8296 | 73.4% | 1,146,463 |
-| MultiCCAligned | 1,000 | .8109 | .8782 | 83.1% | 755,931 |
-| TED2020 | 500 | .7578 | .7797 | 72.8% | 213,198 |
-| KDE4 | 300 | .6856 | .7313 | 56.0% | 26,546 |
-| WikiMatrix | 500 | .6271 | .6396 | 40.2% | 10,682 |
-| **Total** | **3,300** | | | | **2,152,820** |
+### Human and LLM judgments (B1 vs B2 only)
 
-Joint eligibility combines semantic and structural checks; projections are not exact globally deduplicated counts.
+- **Native readers**, one per target language, compared B1 and B2 on a 70-item primary subset (B1 / B2 / tie):
+  - Persian → Korean, judged by the Korean reader: 12 / 19 / 3, preferring B2.
+  - Korean → Persian, judged by the Persian reader: 18 / 14 / 4, preferring B1.
+- **LLM-judge pilot**, 17 FLORES pairs per direction, agreement with the human choices on eligible items:
 
-| Threshold | Estimated CCMatrix + MultiCCAligned candidates |
-|---|---:|
-| 0.60 | 2,084,556 |
-| 0.65 | 1,991,647 |
-| 0.70 | 1,902,394 |
-| 0.75 | 1,760,688 |
-| 0.80 | 1,551,871 |
+  | Judge | fa→ko | ko→fa |
+  |---|---|---|
+  | Claude | 11/13 (κ = 0.737) | 10/14 (κ = 0.563) |
+  | Jev | 7/13 (κ = 0.124) | 7/14 (κ = 0.155) |
 
-## 8. Deduplication and Leakage Prevention
+- E1 and E2 were not judged by humans or LLMs.
 
-### Historical feasibility assessment
+Details, protocol and caveats: [`results/evaluation`](results/evaluation/README.md).
 
-| Metric | Result |
-|---|---:|
-| Sum of individually normalized unique nonempty pairs | 2,814,963 |
-| Globally normalized unique nonempty pairs | 2,795,052 |
-| Redundant cross-corpus pairs | 19,911 |
-| TED2020 overlap with primary training corpora | 379 |
-| Exact normalized FLORES dev pair overlap | 0 |
+## Findings
 
-These historical results describe the five-corpus
-feasibility assessment, not the final RC2 dataset.
+- **Fine-tuning helps most where the training data came from.**
+  - E1/E2 beat B1 significantly on in-domain text in both directions: +5.5 to +6.0 BLEU for fa→ko, +2.7 to +3.2 for ko→fa.
+  - On FLORES the gains are small: about +0.8 BLEU for ko→fa (significant), and none for fa→ko.
+  - This shows fine-tuning improves the model on text like its training data. It does not show the model generalizes beyond that domain.
+- **Direct fine-tuning beats the pivot on web text.**
+  - E1/E2 beat B2 in all 16 in-domain and WikiMatrix comparisons (both directions, BLEU and chrF++).
+  - On FLORES, B2 scores higher in all 8 comparisons, but none survives correction. That does not mean the systems are equivalent.
+- **Direct vs pivot depends on the test set.**
+  - B1 beats B2 on web-mined text in 7 of 8 comparisons.
+  - On FLORES, B2 is better: significantly for ko→fa (+1.36 BLEU), not significantly for fa→ko (+0.51).
+  - Why the ranking flips was not tested.
+- **The value of semantic filtering is not established.** No E2 − E1 difference is significant. With one seed per system, and E1 and E2 trained on different sentences, the study can show neither a benefit nor equivalence.
+- **Error types were not quantified.** Reviewer notes give illustrative examples only: meaning shifts, named entities, omissions and register. See [the error analysis](docs/person5_error_analysis.md).
 
-### Historical RC2 verification
+## Quick start
 
-The preparation pipeline implements:
+Requirements: Python 3.11+ (the original runs used 3.13), and PyTorch installed for your hardware first. A CUDA GPU is recommended for semantic scoring, training and full inference.
 
-- Normalized exact pair deduplication.
-- Protected WikiMatrix evaluation indexing.
-- Automated exact-match FLORES dev and devtest decontamination.
-- Source- and target-aware group construction.
-- Group-aware training, validation and test splitting.
-- Independent verification of exported dataset membership.
-
-The standard dataset passed all six pairwise split
-comparisons with zero exact sample ID, normalized source,
-normalized target or normalized pair overlap.
-
-Exact FLORES dev and devtest overlap checks against the
-training, validation and in-domain test splits also passed.
-
-Near-duplicate and document-level leakage prevention are
-not integrated into the complete preparation workflow.
-Pretrained-model contamination cannot be ruled out.
-
-## 9. Dataset Preparation
-
-RC3 is the corrected release used for E1/E2 training. The E1 and E2 subsets were corrected and E3 and all three frozen evaluation sets remained unchanged from RC2. See the [RC3 documentation](docs/rc3/README.md) for correction decisions, checks and limitations. The processing statistics and RC2 manifest below describe the historical RC2 preparation run, not an independently reproduced RC3 run.
-
-Configuration:
-[persian_korean_config.json](configs/persian_korean_config.json).
-
-The RC2 pipeline performs archive verification, aligned
-loading, normalization, structural filtering, deduplication,
-protected evaluation filtering, deterministic sampling,
-LaBSE scoring, token-length checks, group-aware splitting,
-matched subset construction, export and reporting.
-
-### Standard-mode preparation results
-
-| Processing stage | Sentence pairs |
-|---|---:|
-| Raw training corpus population | 2,471,603 |
-| Eligible training population | 2,431,136 |
-| Sampled training candidates | 20,000 |
-| Semantically scored candidates | 20,000 |
-| Similarity >= 0.70 | 15,360 |
-| Non-truncated semantic candidates | 19,997 |
-| NLLB length-eligible candidates | 19,900 |
-
-The similarity threshold count describes semantic quality,
-not a sequential exclusion applied to every training condition.
-
-### Verified dataset outputs
-
-| Dataset | Smoke mode | Standard mode |
-|---|---:|---:|
-| Training pool | 399 | 15,928 |
-| Validation | 39 | 1,542 |
-| In-domain test | 39 | 1,551 |
-| WikiMatrix cross-domain test | 50 | 500 |
-| E1 training subset | 50 | 5,000 |
-| E2 training subset | 50 | 5,000 |
-| E3 training subset | 50 | 5,000 |
-
-Training, validation and in-domain test data originate
-from CCMatrix and MultiCCAligned. WikiMatrix is reserved
-for cross-domain evaluation.
-
-Validation, in-domain test and cross-domain test data
-meet the primary semantic threshold of 0.70.
-
-FLORES-200 dev supports calibration and preliminary
-experiments. FLORES devtest is reserved for final
-evaluation, with automated exact-match decontamination
-permitted. Neither FLORES split is training data.
-
-All seven standard-mode CSV files passed independent
-manifest, structure and dataset membership verification.
-
-Reference checksums:
-[standard dataset manifest](docs/dataset/persian_korean/dataset_manifest.json).
-
-## 10. Translation Models
-
-- Model: `facebook/nllb-200-distilled-600M`
-- Revision: `f8d333a098d19b4fd9a8b18f94170487ad3f821d`
-- Parameters: 615,073,792
-- Architecture: multilingual encoder–decoder Transformer.
-
-```text
-Direct: Persian ↔ Korean
-Pivot:  Persian ↔ English ↔ Korean
+```powershell
+git clone https://github.com/tasneemzouhair-coder/P4-machine-translation.git
+cd P4-machine-translation
+python -m pip install -r requirements.txt
+python -m pip check
+python -m unittest discover -s tests
 ```
 
-## 11. Experimental Design
+A clean Windows Python 3.11 install ran 213 tests: all passed, and one symlink test was skipped.
 
-| ID | Approach | Status |
-|---|---|---|
-| B1 | Pretrained NLLB direct | Final baseline predictions completed in both directions on three frozen test sets |
-| B2 | Pretrained NLLB English pivot | Final baseline predictions completed in both directions; intermediate English saved privately |
-| E1 | Fine-tuning without semantic filtering | Trained and evaluated; see [results/evaluation](results/evaluation/README.md) |
-| E2 | Fine-tuning on similarity >= 0.70 | Trained and evaluated; see [results/evaluation](results/evaluation/README.md) |
-| E3 | Fine-tuning on similarity >= 0.80 | Dataset prepared; training not performed |
+**1. Build the dataset.** Downloads the active OPUS corpora, then filters, deduplicates, decontaminates against FLORES and splits by group:
 
-### Historical RC2 training-subset statistics
+```powershell
+python scripts/download_data.py --config configs/persian_korean_config.json
+python scripts/prepare_data.py --config configs/persian_korean_config.json --mode smoke --device cpu --data-root data
+python scripts/prepare_data.py --config configs/persian_korean_config.json --mode standard --device cuda --data-root data
+```
 
-RC3 preserved subset sizes and corpus proportions but changed four E1 and two E2 pairs. The similarity and overlap statistics below describe RC2 and should not be assumed exact for RC3.
+Smoke mode is a quick run that produces 50 pairs per condition; standard mode produces the full 5,000. To check the output, compare it with the reference [standard manifest](docs/dataset/persian_korean/dataset_manifest.json). The experiments used the corrected RC3 release: see the [RC3 handover](docs/rc3/TRAINING_HANDOVER.md).
 
-| Property | E1 | E2 | E3 |
-|---|---:|---:|---:|
-| Sentence pairs | 5,000 | 5,000 | 5,000 |
-| CCMatrix pairs | 3,000 | 3,000 | 3,000 |
-| MultiCCAligned pairs | 2,000 | 2,000 | 2,000 |
-| CCMatrix proportion | 60% | 60% | 60% |
-| MultiCCAligned proportion | 40% | 40% | 40% |
-| Minimum required similarity | None | 0.70 | 0.80 |
-| Mean observed similarity | 0.7800 | 0.8705 | 0.8947 |
-| Median observed similarity | 0.8515 | 0.8839 | 0.8978 |
-
-All conditions share the same underlying training pool
-and finalized evaluation sets.
-
-Bidirectional expansion produces 10,000 directional
-training examples per condition if each sentence pair
-is used once in each direction.
-
-E1 remains structurally filtered, deduplicated and
-token-length eligible; it is unfiltered only with
-respect to a minimum semantic similarity threshold.
-
-The experimental subsets are matched in size and corpus
-composition, but they are not identical or fully nested.
-
-| Condition comparison | Shared sentence pairs |
-|---|---:|
-| E1 and E2 | 1,527 |
-| E1 and E3 | 1,594 |
-| E2 and E3 | 2,069 |
-
-The conditions contain 10,428 distinct sentence pairs
-collectively.
-
-Control model initialization, hyperparameters, training
-budgets, decoding, evaluation sets and random seeds
-where feasible. Different subset membership remains
-a potential source of experimental variation.
-
-Higher training-set LaBSE similarity does not itself
-establish improved translation performance.
-
-### Fine-tuning implementation and run gate
-
-`configs/training.json` contains the pinned base revision and bidirectional LoRA setup. E1 and E2 were trained from the same base using q/v projections, rank 8, alpha 16 and dropout 0.05. The script expands each pair in both directions, logs token lengths and hashes, and evaluates both directions. Standard-mode resume is disabled until its full state and fingerprint can be verified. CPU LoRA smoke runs were also completed; they are not final comparisons. Run a smoke test with:
+**2. Train an adapter.** Settings come from [`configs/training.json`](configs/training.json). A smoke run:
 
 ```powershell
 python scripts/fine_tune_bidirectional.py --experiment E1 --mode smoke --training-size 50 --smoke-pairs 8 --epochs 1 --batch-size 2
 ```
 
-E1 and E2 completed three epochs on RC3 and generated predictions for both directions on the three frozen test sets. The selected checkpoints were E1 epoch 1 and E2 epoch 3, based on the equal-weight validation chrF++ rule confirmed by Person 4. E3 was not trained. See the [training run record](docs/rc3_training_run_results.md) and [training/evaluation handoff](docs/rc3_training_evaluation_handoff.md). The local run used documented conditional academic research decisions; formal source-rights and redistribution clearance remain unresolved. The checked-in configuration retains pending defaults for future runs.
+Standard-mode training also needs the private data manifest and the frozen-input checks described in [the training preflight](docs/standard_training_preflight.md).
 
-## 12. Preliminary Baseline Results
+**3. Translate.** Run the test sets with a trained adapter:
 
-> **Superseded pilot.** This section reports an early 100-pair FLORES **dev** run on CPU. The final test-set results for all four systems are in [Final Results at a Glance](#final-results-at-a-glance).
+```powershell
+python scripts/predict.py --checkpoint PATH_TO_ADAPTER/best --mode standard --experiment E2 --direction both --splits test_in_domain,test_cross_domain,test_flores_devtest --num-beams 4 --batch-size 4 --max-new-tokens 128
+```
 
-100 reproducibly sampled FLORES dev pairs, evaluated in both directions; 400 predictions total. CPU inference, batch size 4, beam size 4, maximum 128 new tokens.
+The script reads `data/processed/<mode>/<split>.csv`. For each split it writes predictions and an integrity report: truncation flags, empty outputs and wrong-script outputs.
 
-| Direction | Strategy | BLEU | chrF++ | Reference similarity | Source similarity | Seconds/sentence |
-|---|---|---:|---:|---:|---:|---:|
-| fa→ko | Direct | 34.1994 | 27.9083 | .8673 | .8949 | 8.1232 |
-| fa→ko | Pivot | 35.9366 | 29.1442 | .8727 | .8906 | 16.0956 |
-| ko→fa | Direct | 14.4839 | 38.8811 | .8652 | .8915 | 8.6955 |
-| ko→fa | Pivot | 15.7430 | 39.6181 | .8695 | .8871 | 15.6781 |
+**4. Score.** Scores one system on one test set, checking input hashes and aligning rows by sample ID:
 
-BLEU uses character tokenization for Korean and international tokenization for Persian; compare within direction only. Times are amortized batched CPU processing times, not interactive latency. Pivot costs 1.98× and 1.80× direct inference respectively. Pivot improves lexical and reference similarity point estimates, while direct has higher source similarity. No paired randomization comparison reached significance.
+```powershell
+python scripts/evaluate.py score --config configs/evaluation_rc3_reproduction.json --references REFERENCE.csv --predictions PREDICTIONS.csv --system E2 --direction fa_ko --split in_domain --reference-sha256 HASH --prediction-sha256 HASH --output score.json
+```
 
-## 13. Preliminary Statistical Evaluation
+Paired comparisons use `evaluate.py compare`. A worked, verified example is in [the evaluation methodology](docs/evaluation_methodology.md).
 
-Paired percentile bootstrap (10,000 iterations, 95% CI), two-sided paired approximate randomization (10,000 iterations), Holm correction across eight comparisons, seed 42. Differences are pivot minus direct.
+**5. Benchmark speed.** Times all routes on the same sampled inputs:
 
-| Direction | Metric | Difference | 95% CI | Raw p | Holm p |
-|---|---|---:|---|---:|---:|
-| fa→ko | BLEU | 1.7372 | [0.0196, 3.4521] | .0549 | .4392 |
-| fa→ko | chrF++ | 1.2359 | [-.2559, 2.7239] | .1104 | .7727 |
-| fa→ko | Reference similarity | .0054 | [-.0047, .0151] | .2949 | 1 |
-| fa→ko | Source similarity | -.0044 | [-.0138, .0048] | .3770 | 1 |
-| ko→fa | BLEU | 1.2591 | [-.5718, 3.0219] | .1798 | 1 |
-| ko→fa | chrF++ | .7371 | [-.7147, 2.1706] | .3164 | 1 |
-| ko→fa | Reference similarity | .0043 | [-.0039, .0126] | .3150 | 1 |
-| ko→fa | Source similarity | -.0044 | [-.0122, .0033] | .2798 | 1 |
+```powershell
+python scripts/matched_speed_benchmark.py --base-model PATH --e1-adapter PATH --e2-adapter PATH --data-root PATH --output-dir PATH
+```
 
-The unadjusted fa→ko BLEU bootstrap interval narrowly excludes zero, but its randomization p-value exceeds .05. These methods use different statistical constructions. Non-significance does not establish equivalence.
+The baseline systems (B1/B2) are run from [`configs/baselines.json`](configs/baselines.json) and [`notebooks/05_Baseline_Models.ipynb`](notebooks/05_Baseline_Models.ipynb). They are documented in [`results/baselines`](results/baselines/README.md).
 
-## 14. Evaluation Methodology
+## Data
 
-- Automatic: BLEU, chrF++, source/reference LaBSE similarity, numerical indicators, output lengths, empty outputs and potential truncation.
-- Linguistic (planned): named entities, numbers, negation, omissions/additions, morphology, word order, honorifics, Persian orthography, pivot drift and bilingual human validation where available.
-- Statistical: paired intervals, significance tests, multiplicity correction and sentence-level win/tie/loss.
-- Computational: throughput, inference time, training duration, GPU memory and hardware/software configuration.
+| Corpus | Raw pairs | Role |
+|---|---:|---|
+| CCMatrix v1 | 1,561,939 | Training, validation, in-domain test |
+| MultiCCAligned v1.1 | 909,664 | Training, validation, in-domain test |
+| WikiMatrix v1 | 26,573 | Cross-domain test only |
+| FLORES-200 | — | Threshold calibration (dev), final evaluation (devtest); never trained on |
+| TED2020, KDE4 | — | Inspected, excluded |
 
-The completed predictions use matching evaluation IDs for all four systems. Final E1/E2 test metrics, paired tests and Holm-corrected results are in [results/evaluation](results/evaluation/README.md); the preliminary dev results above are not final test scores. Historical baseline and fine-tuned predictions used different precision and hardware, which is a quality-comparison limitation. A separate [matched speed benchmark](docs/matched_speed_benchmark.md) was completed on a sample; it is not a quality evaluation.
+**Pipeline:** archive checksums → aligned loading → normalization → structural filtering → exact deduplication → protected evaluation indexing → FLORES exact-match decontamination → LaBSE scoring → token-length checks → group-aware split → matched subsets → independent verification.
 
-## 15. Research Evidence
+- **Split sizes:** 15,928 training pool, 1,542 validation, 1,551 in-domain test, 500 WikiMatrix test. E1, E2 and E3 each get 5,000 pairs at the same 60/40 CCMatrix/MultiCCAligned ratio.
+- **Semantic threshold:** LaBSE ≥ 0.70 was calibrated on 997 FLORES dev pairs against random and hard negatives (ROC-AUC 0.9985, F1 97.8%, false-positive rate 1.05%).
+- **Leakage:** all six pairwise split comparisons show zero exact overlap of sample IDs, sources, targets or pairs. The FLORES dev/devtest exact-overlap checks also passed. Near-duplicates and document-level overlap are not checked.
+- **Release history:** RC3 fixed four E1 and two E2 pairs that overlapped evaluation data. The test sets are unchanged from RC2 ([RC3 record](docs/rc3/README.md)).
 
-### Language-pair feasibility
+The full dataset engineering record is in [`docs/dataset`](docs/dataset/persian_korean/dataset_preparation_summary.md) and [`docs/PROJECT_HISTORY.md`](docs/PROJECT_HISTORY.md).
 
-- [Feasibility report](docs/feasibility/persian_korean/feasibility_report.md)
-- [Machine-readable report](docs/feasibility/persian_korean/feasibility_report.json)
-- [Artifact inventory](docs/feasibility/persian_korean/artifact_inventory.csv)
-- [Repository manifest](docs/feasibility/persian_korean/repository_manifest.json)
-- [Aggregate feasibility results](results/feasibility/persian_korean/)
-- [Nine feasibility figures](figures/feasibility/persian_korean/)
+## Evaluation method
 
-### RC2 dataset preparation
+- **Metrics:** sacreBLEU 2.5.1 (character tokenizer for Korean, international tokenizer for Persian), chrF++ (character order 6, word order 2), and LaBSE cosine similarity to the source and the reference. Empty outputs are kept and scored.
+- **Statistics:**
+  - Paired percentile bootstrap 95% CIs and two-sided paired approximate randomization, 10,000 iterations each, seed 42.
+  - Holm correction within two families of 36 hypotheses, one for BLEU and one for chrF++.
+  - CIs are pointwise. A non-significant result is never read as equivalence.
+- **Robustness:** sensitivity analyses are in [`results/evaluation/sensitivity`](results/evaluation/).
+- **Human evaluation:**
+  - Blind A/B between B1 and B2, with a native reader of the target language for each direction.
+  - References were checked by comparing English glosses. 74 references were classified VALID and 26 UNCERTAIN.
+  - Both readers confirmed in writing that they made their choices without AI or machine-translation tools.
+- **LLM judges:**
+  - Claude and Jev, in three rounds with position swaps, on 17 FLORES pairs per direction.
+  - Claude ran each round in a fresh chat. Whether Jev's provider sessions were independent is not verified.
+  - The results are exploratory agreement measures only ([prompt](docs/claude_judge_prompt.md)).
 
-- [Dataset preparation summary](docs/dataset/persian_korean/dataset_preparation_summary.md)
-- [Standard dataset manifest](docs/dataset/persian_korean/dataset_manifest.json)
-- [Standard execution report](docs/dataset/persian_korean/standard_execution_report.json)
-- [Smoke execution report](docs/dataset/persian_korean/smoke_execution_report.json)
-- [Independent standard verification](docs/dataset/persian_korean/final_verification_report.json)
-- [Independent smoke verification](docs/dataset/persian_korean/independent_smoke_verification.json)
-- [Research usage decision](docs/dataset/persian_korean/research_usage_decision.json)
-- [Research evidence manifest](docs/dataset/persian_korean/research_evidence_manifest.json)
-- [Aggregate dataset statistics](results/dataset/persian_korean/)
-- [Dataset preparation figures](figures/dataset/persian_korean/)
+## Reproducibility
 
-### Fresh-runtime reproduction
+| Check | Result |
+|---|---|
+| Clean install + full test suite (CPU) | 213 passed, 1 skipped |
+| Independent audit of published aggregates | 46 artifacts byte-identical; 48 headline hypotheses, 192 rounding and 336 decision checks passed |
+| FLORES lexical rescoring | All 16 BLEU and chrF++ values reproduced |
+| GPU re-inference of E1/E2 (hashed adapters, FP32, beam 4) | 576 sampled outputs identical to the saved predictions |
+| Smoke dataset across GPU and CPU | 7/7 CSV files byte-identical |
+| Full standard-mode dataset rebuild in a fresh runtime | Not done |
 
-- [Reproduction report](docs/dataset/persian_korean/reproduction/fresh_runtime_reproduction_report.md)
-- [Machine-readable reproduction report](docs/dataset/persian_korean/reproduction/fresh_runtime_reproduction_report.json)
-- [Fresh environment record](docs/dataset/persian_korean/reproduction/fresh_environment_report.json)
-- [Fresh checkout verification](docs/dataset/persian_korean/reproduction/fresh_checkout_report.json)
-- [Independent reproduction verification](docs/dataset/persian_korean/reproduction/fresh_independent_verification.json)
-- [Smoke dataset reference manifest](docs/dataset/persian_korean/reproduction/smoke_dataset_manifest.json)
-- [Reproduction evidence manifest](docs/dataset/persian_korean/reproduction/reproduction_evidence_manifest.json)
-- [Cross-hardware comparison results](results/dataset/persian_korean/reproduction/)
+Run records for all 24 system × direction × test-set conditions, covering settings, diagnostics, scores and significance, are in [`results/experiment_records`](results/experiment_records/README.md). Saved outputs were cleared from the notebooks in `notebooks/` because they contain restricted sentences. The one executed, redacted copy is [`results/baselines/05_Baseline_Models_executed_redacted.ipynb`](results/baselines/05_Baseline_Models_executed_redacted.ipynb).
 
-The original GPU smoke run, GPU standard run and
-fresh CPU smoke reproduction were executed at commit:
+## Limitations
 
-`d5ce02811c88a23aacb6d5458556b35617631c34`
+The main ones:
 
-All seven smoke-mode CSV files were reproduced
-byte-for-byte across the GPU and CPU environments.
+- **Single seed, unequal content.** E1 and E2 differ in which sentences they were trained on as well as in the filter, so filtering effects cannot be isolated.
+- **Domain.** The test sets other than FLORES come from the same LaBSE-filtered web-mined sources as training, and LaBSE is also used as an evaluation metric.
+- **Human evaluation.**
+  - It covers only B1 vs B2, with one reader per direction.
+  - The reference glosses are reciprocal source glosses, not independent translations. Ten gloss pairs are word-for-word identical, and this is unexplained.
+  - The 26 UNCERTAIN references are unresolved.
+- **Provenance.** Weight hashes were not recorded at the time of the original inference, so the GPU re-inference proves current reproducibility, not which weights produced the original run.
+- **Leakage checks are exact-match only.** Contamination of the pretrained model cannot be ruled out.
+- **Licensing.** Formal clearance for the mined web corpora is unresolved, so no sentence-level data or checkpoints are released.
 
-The subsequent downloader correction excludes inactive
-corpora without changing the dataset configuration,
-existing dataset artifacts or original execution evidence.
+All 22 tracked limitations, with their status, are in the [limitations register](results/evaluation/limitations_register.csv).
 
-The corrected implementation passed 89 automated tests
-and a separate CLI verification.
-
-Original research manifests and execution reports are
-preserved as historical evidence. Subsequent verification
-does not retroactively modify their recorded status.
-
-Full fresh-runtime standard-mode reproduction remains
-outstanding.
-
-Only approved aggregate evidence and repository-safe
-notebooks are included in the repository.
-
-## 16. Repository Structure
+## Repository layout
 
 ```text
-P4-machine-translation/
-├── configs/
-│   └── persian_korean_config.json
-├── data/
-├── docs/
-│   ├── feasibility/persian_korean/
-│   ├── dataset/persian_korean/
-│   │   └── reproduction/
-│   ├── data_formats.md
-│   └── dataset_reproduction.md
-├── figures/
-│   ├── feasibility/persian_korean/
-│   └── dataset/persian_korean/
-├── models/
-├── notebooks/
-│   ├── 02_Persian_Korean_Feasibility.ipynb
-│   ├── 03_Dataset_Preparation.ipynb
-│   └── 04_Fresh_Runtime_Reproduction.ipynb
-├── results/
-│   ├── feasibility/persian_korean/
-│   └── dataset/persian_korean/
-│       └── reproduction/
-├── scripts/
-│   ├── dataset/
-│   │   ├── loading.py
-│   │   ├── normalization.py
-│   │   ├── structural_filtering.py
-│   │   ├── deduplication.py
-│   │   ├── semantic_filtering.py
-│   │   ├── leakage_prevention.py
-│   │   ├── splitting.py
-│   │   └── reporting.py
-│   ├── download_data.py
-│   ├── download_flores.py
-│   └── prepare_data.py
-├── tests/
-│   ├── test_dataset_pipeline.py
-│   ├── test_pipeline_rc2.py
-│   └── test_download_data.py
-├── .gitignore
-├── requirements.txt
-└── README.md
+configs/            dataset, training, baseline and evaluation settings
+scripts/            pipeline: download_data, prepare_data, fine_tune_bidirectional,
+                    predict, evaluate, matched_speed_benchmark, audits
+  dataset/          loading, normalization, filtering, dedup, LaBSE, leakage, splitting
+tests/              unit and regression tests (11 modules)
+notebooks/          feasibility, dataset, baselines, fine-tuning, evaluation (outputs cleared)
+results/
+  evaluation/       final scores, statistics, sensitivity, speed, reviewer preferences
+  experiment_records/  one record per system × direction × test set
+  baselines/        B1/B2 run record and redacted executed notebook
+  dataset/, feasibility/  aggregate dataset statistics
+docs/               methodology, RC3 release, training, benchmark, provenance, history
+figures/            dataset, feasibility and fine-tuning figures
+cross_group_test/   offline number/name screening tool used in a cross-team exchange
+contributions/      individual contribution statements
 ```
 
+Raw corpora, processed sentence-level data, predictions and checkpoints are kept out of version control.
 
-The repository contains modular dataset preparation code,
-configuration, automated tests, approved notebooks and
-aggregate research evidence.
+## Data access and licensing
 
-Generated raw archives, processed sentence-level datasets,
-semantic scoring caches, sentence-level predictions,
-model weights and training checkpoints remain outside
-version control.
+The code is released under the [MIT License](LICENSE). Data and models are a different matter:
 
-The private team dataset package is managed separately
-from the repository and remains subject to applicable
-corpus and model usage restrictions.
+- **Allowed uses:** CCMatrix and MultiCCAligned are used under a conditional academic-research decision, because the rights to the underlying web sources are unresolved.
+- **Model terms:** NLLB-200 is licensed for non-commercial research. LaBSE is Apache 2.0.
+- **Not redistributed:** raw corpora, processed datasets, FLORES sentences, predictions and fine-tuned checkpoints. Access to the restricted team package needs the applicable permissions ([access policy](docs/rc3/ACCESS_AND_PERMISSIONS.md)).
+- **Not for production:** the models are research artifacts, not for commercial deployment.
 
-The automated regression suite contains 89 tests:
+See the [research usage decision](docs/dataset/persian_korean/research_usage_decision.json) for the recorded scope.
 
-- 30 original dataset pipeline tests.
-- 28 additional RC2 pipeline tests.
-- 31 downloader-specific tests.
+## Team
 
-The two dataset preparation and reproduction notebooks
-are sanitized copies with saved outputs removed.
-
-Their Python source syntax and notebook structures
-have been verified. End-to-end execution of the
-sanitized notebooks has not been independently tested.
-
-## 17. Notebook Organization
-
-### Dataset engineering notebooks
-
-| Notebook | Purpose | Status |
-|---|---|---|
-| `02_Persian_Korean_Feasibility.ipynb` | Persian-Korean feasibility and preliminary baselines | Available |
-| `03_Dataset_Preparation.ipynb` | RC2 dataset preparation and independent verification | Completed; sanitized and approved |
-| `04_Fresh_Runtime_Reproduction.ipynb` | Fresh CPU reproduction and downloader correction | Completed; sanitized and approved |
-
-### Experimental work
-
-Final B1/B2 baseline runs and E1/E2 training/prediction runs have been completed. Final four-system evaluation and statistical comparisons are in [results/evaluation](results/evaluation/README.md). Human B1 vs B2 preferences are complete. A Claude + Jev LLM-judge pilot covers 17 FLORES pairs per direction (B1 vs B2), and no judge has been applied to E1/E2. Consult [baseline records](results/baselines/README.md) and the [training run record](docs/rc3_training_run_results.md); not all notebooks have been independently executed end-to-end.
-
-### Notebook verification
-
-| Verification | Result |
-|---|---:|
-| Approved dataset notebooks | 2/2 |
-| Preserved source cells | 144/144 |
-| Verified Python code cells | 72/72 |
-| Removed saved outputs | 119 |
-| Remaining saved outputs | 0 |
-| Credential screening findings | 0 |
-| Personal storage dependency findings | 0 |
-| Resolved manual screening findings | 4/4 |
-| Unresolved screening findings | 0 |
-
-The original notebooks are preserved separately.
-
-The repository versions retain the original source cells
-but remove saved execution outputs and execution counts.
-
-Notebook 04 records the original fresh-runtime smoke
-reproduction followed by the downloader correction
-and regression verification.
-
-The sanitized notebooks passed structure and Python
-syntax verification. Their complete end-to-end execution
-has not been independently repeated.
-
-The command-line scripts are the primary dataset
-reproduction interface.
-
-## 18. Reproducing the Dataset
-
-### Step 1 — Repository setup
-
-The code repository is public. Restricted datasets, sentence-level predictions and checkpoints are stored separately and require applicable access and permissions. Do not embed credentials in clone URLs, notebooks or repository files.
-
-```bash
-git clone https://github.com/tasneemzouhair-coder/P4-machine-translation.git
-cd P4-machine-translation
-git rev-parse HEAD
-git status --short
-```
-
-Record the exact reviewed commit used for each run. The preparation instructions below document the RC2 pipeline; use the [RC3 handover](docs/rc3/TRAINING_HANDOVER.md) and verified RC3 package for the corrected training subsets.
-
-### Step 2 — Environment and dependencies
-
-Install PyTorch separately for the intended CPU or CUDA
-environment, then install the pinned project dependencies.
-
-```bash
-python -m pip install -r requirements.txt
-python -m pip check
-python -m unittest discover -s tests -v
-```
-
-The corrected implementation passed 89/89 automated tests.
-
-The verified Colab environment reported an unrelated
-IPython dependency warning concerning `jedi`. Pipeline
-dependencies and regression tests passed independently.
-
-Investigate any new dependency conflicts rather than
-assuming all warnings are harmless.
-
-### Step 3 — Acquire active corpora
-
-```bash
-python scripts/download_data.py --config configs/persian_korean_config.json
-```
-
-The corrected downloader selects only:
-
-- CCMatrix.
-- MultiCCAligned.
-- WikiMatrix.
-
-TED2020 and KDE4 are excluded from RC2 acquisition.
-
-The active archives contain 2,498,176 raw pairs and
-occupy approximately 187.28 MiB in compressed form.
-
-Existing archives are reused only after SHA-256 and
-ZIP integrity verification.
-
-FLORES-200 is acquired automatically by the preparation
-workflow using its pinned archive checksum.
-
-### Step 4 — Execute smoke mode
-
-```bash
-python scripts/prepare_data.py --config configs/persian_korean_config.json --mode smoke --device cpu --data-root data
-```
-
-Smoke mode uses 500 training candidates and 200
-WikiMatrix candidates, producing 50 sentence pairs
-per experimental training condition.
-
-Smoke mode still scans the full active corpus population
-and requires model acquisition and semantic scoring.
-
-### Step 5 — Execute standard mode
-
-After successful smoke verification and appropriate
-usage review, execute the standard configuration on
-a CUDA-enabled environment:
-
-```bash
-python scripts/prepare_data.py --config configs/persian_korean_config.json --mode standard --device cuda --data-root data
-```
-
-Standard mode uses 20,000 training candidates and
-2,000 WikiMatrix candidates, producing 5,000 pairs
-per experimental training condition.
-
-The standard configuration has already been executed
-successfully on a Tesla T4 GPU.
-
-### Step 6 — Verify generated datasets
-
-Inspect the mode-specific output directory:
-
-- `data/processed/smoke/`
-- `data/processed/standard/`
-
-Verify the dataset manifest, all seven CSV files,
-split membership, experimental quotas and the
-successful completion marker.
-
-For example, in a Linux or Colab environment:
-
-```bash
-sha256sum data/processed/smoke/*.csv
-sha256sum data/processed/smoke/dataset_manifest.json
-```
-
-Compare the generated files against the appropriate
-reference manifest:
-
-- [Smoke reference manifest](docs/dataset/persian_korean/reproduction/smoke_dataset_manifest.json)
-- [Standard reference manifest](docs/dataset/persian_korean/dataset_manifest.json)
-
-### Verified execution results
-
-| Execution | Hardware | Wall time | Status |
-|---|---|---:|---|
-| Original smoke preparation | Tesla T4 GPU | 8.05 min | Passed |
-| Original standard preparation | Tesla T4 GPU | 9.97 min | Passed |
-| Fresh-runtime smoke reproduction | CPU | 11.12 min | Passed |
-| Corrected downloader CLI | CPU | 5.04 sec | Passed |
-
-The corrected downloader CLI timing measures reuse
-and verification of existing archives, not fresh
-network acquisition.
-
-The CPU and GPU preparation times describe observed
-runs under different runtime conditions. They are not
-a controlled hardware performance benchmark.
-
-### Reference manifest checksums
-
-Smoke-mode dataset manifest:
-
-`15be68ec96a0616f7ba7c4adb4ed3156aa51683206e5faf85d3809e23e0deb45`
-
-Standard-mode dataset manifest:
-
-`f9d661c9eaa9953682103466150c0cb5d9536156124bbe75dc24163de07270ea`
-
-### Reproduction verification status
-
-| Verification | Status |
+| Area | Owner |
 |---|---|
-| Real-model GPU smoke execution | Passed |
-| Real-model GPU standard execution | Passed |
-| Independent standard dataset verification | Passed |
-| Fresh CPU checkout and dependency verification | Passed |
-| Fresh CPU smoke execution | Passed |
-| Cross-hardware smoke CSV reproduction | 7/7 byte-identical |
-| Corrected downloader regression suite | 89/89 passed |
-| Corrected downloader CLI verification | Passed |
-| Fresh-runtime standard reproduction | Outstanding |
-
-The original dataset executions used commit:
-
-`d5ce02811c88a23aacb6d5458556b35617631c34`
-
-The subsequent downloader correction was verified
-separately without changing the dataset configuration
-or the seven existing smoke-mode CSV files.
-
-Small hardware-dependent semantic score differences
-were observed, but they did not change the reproduced
-smoke-mode dataset files.
-
-Full fresh-runtime standard-mode reproduction was
-deferred because GPU resources were unavailable.
-
-See the detailed [reproduction guide](docs/dataset_reproduction.md)
-and [shared data standards](docs/data_formats.md).
-
-## 19. Reproducibility Requirements
-
-- Fixed seeds, pinned dependencies, exact model revisions and dataset checksums.
-- Shared splits, sample identifiers and prediction formats.
-- Document hardware, hyperparameters and decoding configurations.
-- No personal Google Drive dependencies.
-- Fresh-checkout instructions and transparent reporting of incomplete experiments.
-
-## 20. Team Responsibilities
-
-Individual contribution records are available in [`contributions/`](contributions/README.md). Teammates should verify and update their own entries.
-
-| Member | Responsibility | Branch |
-|---|---|---|
-| Person 1 | Dataset engineering and quality assurance | `feature/dataset` |
-| Person 2 | Baseline models | `feature/baselines` |
-| Person 3 — Raneem | Fine-tuning, predictions, matched speed benchmark and LLM judge runs (Claude, Jev; 17 FLORES pairs) | [Merged training PR](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/25) |
-| Person 4 — Saleh | Evaluation, judging protocol and statistical analysis | Four-system evaluation and statistics complete; three-round judging protocol prepared |
-| Person 5 — Azza | Reviewer coordination, reference checks and linguistic analysis | [Reviewer handoff PR](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/23) remains open |
-
-Raneem and Azza exchanged the fine-tuning and reviewer responsibilities. Historical branch names and original issue assignments may not reflect the current handoff.
-
-## 21. Collaboration Rules
-
-- Use assigned branches and pull requests; preserve teammates' files.
-- Document methodological decisions and use shared dataset versions.
-- Do not independently change finalized splits or use test results for tuning.
-- Never commit credentials, unauthorized sentence-level data or large checkpoints.
-- Verify licensing before training or redistribution; review before merging.
-
-## 22. Project Timeline
-
-| Date | Milestone |
-|---|---|
-| December 7–9 | Feasibility and repository migration |
-| December 9–10 | Dataset preparation and training smoke tests |
-| December 10–11 | Controlled fine-tuning |
-| December 11–12 | Final evaluation and statistics |
-| December 12–13 | Linguistic analysis and presentation preparation |
-| December 14 | Presentation |
-
-Provisional, dependent on resources, licensing and pipeline verification.
-
-## 23. Current Progress
-
-### Language-pair feasibility
-
-- [x] Archive the original Gaelic-Irish implementation.
-- [x] Compare alternative language pairs.
-- [x] Select Persian-Korean.
-- [x] Acquire and inspect five feasibility corpora.
-- [x] Record corpus checksums and archive integrity.
-- [x] Perform structural quality assessment.
-- [x] Calibrate LaBSE semantic similarity thresholds.
-- [x] Conduct representative semantic sampling.
-- [x] Estimate semantic retention across thresholds.
-- [x] Assess preliminary corpus duplication and leakage.
-- [x] Verify NLLB compatibility in both directions.
-- [x] Complete preliminary direct and pivot baselines.
-- [x] Calculate preliminary lexical and semantic metrics.
-- [x] Perform paired statistical comparisons.
-- [x] Generate preliminary error diagnostics.
-- [x] Preserve feasibility reports and figures.
-
-### RC2 dataset engineering
-
-- [x] Implement the modular dataset preparation pipeline.
-- [x] Review corpus and model usage restrictions.
-- [x] Select active training and evaluation corpora.
-- [x] Exclude TED2020 and KDE4 from RC2.
-- [x] Implement matched experimental training subsets.
-- [x] Implement protected evaluation indexing.
-- [x] Implement group-aware dataset splitting.
-- [x] Implement deterministic sampling and export.
-- [x] Implement checkpoint validation and execution safety.
-- [x] Pass synthetic end-to-end integration testing.
-- [x] Complete real-model GPU smoke execution.
-- [x] Complete real-model GPU standard execution.
-- [x] Generate all seven standard dataset CSV files.
-- [x] Verify dataset structure, counts and checksums.
-- [x] Verify exact split isolation.
-- [x] Verify exact FLORES overlap checks.
-- [x] Verify semantic thresholds and training quotas.
-- [x] Generate matched E1, E2 and E3 training subsets.
-- [x] Prepare restricted team dataset package.
-- [x] Prepare aggregate research evidence.
-- [x] Preserve runtime backup and original execution evidence.
-
-### Reproducibility and quality assurance
-
-- [x] Verify a fresh repository checkout.
-- [x] Verify pinned project dependencies.
-- [x] Acquire and verify active corpus archives.
-- [x] Complete fresh-runtime CPU smoke execution.
-- [x] Reproduce all seven smoke CSV files byte-for-byte.
-- [x] Verify cross-hardware smoke dataset reproduction.
-- [x] Correct inactive corpus acquisition behavior.
-- [x] Implement 31 downloader-specific regression tests.
-- [x] Pass the complete 89-test regression suite.
-- [x] Verify corrected downloader CLI behavior.
-- [x] Confirm existing datasets remain unchanged.
-- [x] Sanitize and approve dataset notebooks.
-- [x] Verify aggregate evidence manifests.
-- [x] Resolve automated content screening findings.
-- [x] Complete visual review of dataset figures.
-- [ ] Complete fresh-runtime standard-mode reproduction.
-- [ ] Independently rerun sanitized notebooks end-to-end.
-
-### Repository integration and completed experiments
-
-- [x] Merge RC2 migration and RC3 dataset correction.
-- [x] Complete B1/B2 baseline predictions in both directions on all three test sets; historical execution and reproduction limitations are documented in the [baseline record](results/baselines/README.md).
-- [x] Train E1/E2 on RC3, select checkpoints on validation, and generate private predictions on the frozen test sets.
-- [x] Complete a matched sampled-input speed benchmark; see [method and limitations](docs/matched_speed_benchmark.md).
-- [x] Prepare and merge an offline cross-group screening test; run the received test locally. The [exchange record](results/cross_group_exchange/README.md) includes DSU’s confirmed run context; human review of screening flags remains pending.
-- [x] Complete E1/E2 quality metrics, paired statistical comparisons and Holm correction; aggregate results were reconciled against the evaluation handover. Prediction provenance and fresh-install reproduction remain qualified in the limitations register.
-- [x] Human B1 vs B2 preferences (one native reader per direction) and a 17-pair FLORES LLM-judge pilot (Claude, Jev; three rounds) are documented in [results/evaluation](results/evaluation/README.md). E1/E2 were not judged.
-- [ ] Complete reviewer/reference checks and linguistic error analysis.
-- [ ] Resolve applicable source-rights, sharing and licensing questions; no public sentence-level data or checkpoint release is authorized.
-- [ ] Train E3 if resources permit; it has not been run and is not required to represent E1/E2 as complete.
-- [x] Complete the experiment records ([results/experiment_records](results/experiment_records/README.md)).
-- [ ] Submit the repository URL and presentation on Blackboard.
-
-Private training histories, checkpoints, test predictions and reviewer files are not included in the public repository. Final cross-system aggregate results and their scoped reconciliation are documented in [results/evaluation](results/evaluation/README.md); unresolved provenance limitations remain recorded there.
-
-## 24. Known Limitations
-
-### Dataset quality
-
-- Mined parallel corpora may contain incorrect translations,
-  partial alignments, noise and inconsistent language usage.
-- Feasibility retention estimates are sample-based projections,
-  not exhaustive semantic scoring of the full corpus population.
-- The standard dataset is constructed from 20,000 sampled
-  training candidates rather than the entire eligible population.
-- Script consistency does not establish language identity.
-- Semantic similarity does not establish translation correctness,
-  factual accuracy or grammatical quality.
-- Numerical and placeholder diagnostics are incomplete
-  indicators of translation correctness.
-- Independent bilingual validation remains outstanding.
-
-### Semantic filtering and experimental design
-
-- LaBSE is used for both data filtering and supplementary
-  evaluation, introducing potential metric dependence.
-- FLORES-based threshold calibration may not generalize
-  to noisy web-mined parallel data.
-- E1, E2 and E3 are matched in size and corpus composition,
-  but differ in sentence membership.
-- The experimental conditions are not fully nested.
-- Differences in sentence content, length and difficulty
-  may influence experimental outcomes.
-- Higher training-set similarity does not establish
-  improved downstream translation performance.
-- E1/E2 each used one training seed; E3 has not been trained. E1/E2 gains are concentrated in-domain; no E2−E1 difference survives Holm correction.
-
-### Leakage prevention
-
-- Exact normalized source, target and pair checks do not
-  eliminate semantic near-duplicates or paraphrases.
-- Near-duplicate detection is not integrated into the
-  complete dataset preparation workflow.
-- Document-level overlap verification is not implemented.
-- Independent standard verification does not establish
-  the absence of every possible evaluation overlap.
-- Potential contamination in pretrained models cannot
-  be ruled out.
-
-### Preliminary evaluation
-
-- Preliminary translation experiments use only 100
-  reproducibly sampled FLORES development pairs.
-- B1/B2 and E1/E2 predictions and final aggregate quality and statistical comparisons exist for the three frozen test sets; prediction provenance and independent full reproduction remain limited.
-- Direction-specific BLEU tokenization prevents direct
-  comparison of BLEU values across translation directions.
-- Non-significant statistical results do not establish
-  equivalence between translation strategies.
-- Preliminary CPU timing is not representative of all
-  deployment environments.
-
-### Reproducibility
-
-- Fresh-runtime smoke reproduction passed with all seven
-  CSV files byte-identical across CPU and GPU.
-- Small hardware-dependent semantic score differences
-  were observed.
-- Exact floating-point reproducibility is not claimed.
-- Full fresh-runtime standard-mode dataset reproduction remains outstanding; the original preparation and the later training runs do not constitute an independent full reproduction.
-- Historical baseline and fine-tuned prediction times are not directly comparable across hardware, precision and batch size. The separate matched speed benchmark is a sampled, single-laptop descriptive measurement with documented variability.
-- The corrected downloader was verified separately from
-  the original dataset execution.
-- Sanitized notebooks passed structural and syntax checks,
-  but their complete end-to-end execution was not repeated.
-
-### Licensing and distribution
-
-- Formal legal clearance has not been established.
-- Underlying source rights for mined web corpora remain
-  incompletely resolved.
-- Restricted academic research use does not establish
-  permission for redistribution or commercial use.
-- Public release of processed datasets, sentence-level
-  predictions and model checkpoints is not approved.
-
-These limitations must remain visible in the final
-research report and interpretation of experimental results.
-
-## 25. Licensing and Responsible Research
-
-RC3 is the corrected research release used for E1/E2. The underlying RC2 preparation remains historical evidence; neither release establishes formal source-rights clearance.
-
-The project is scoped to restricted, non-commercial
-academic research. Formal legal clearance has not
-been established.
-
-### Corpus and model usage decisions
-
-| Resource | RC2 role | Usage decision |
-|---|---|---|
-| CCMatrix | Training candidates | Conditional research use; underlying source rights unresolved |
-| MultiCCAligned | Training candidates | Conditional research use; underlying source rights unresolved |
-| WikiMatrix | Cross-domain evaluation | Selected for restricted evaluation; attribution and applicable terms must be respected |
-| TED2020 | Excluded | Permission for intended standalone use unresolved |
-| KDE4 | Excluded | Not required for the RC2 experimental design |
-| FLORES-200 | Calibration and external evaluation | Restricted evaluation use; excluded from training |
-| NLLB-200 distilled 600M | Translation model | Non-commercial research use under applicable model terms |
-| LaBSE | Semantic scoring | Apache 2.0 model license; applicable notices must be retained |
-
-CCMatrix and MultiCCAligned contain mined web data.
-Availability through OPUS does not establish a blanket
-license covering every underlying sentence.
-
-TED2020 is excluded from both training and evaluation
-in RC2 because permission for the intended use remains
-unresolved.
-
-FLORES development data was used for calibration and preliminary evaluation. FLORES devtest is a frozen external evaluation set with automated exact-match decontamination. Historical baseline work included a separate test-set smoke run and viewed some test outputs; do not describe it as completely unobserved.
-
-Neither FLORES split is used for model training.
-
-### Distribution policy
-
-| Artifact | Project distribution policy |
-|---|---|
-| Dataset preparation code | Repository inclusion permitted, subject to applicable code terms |
-| Aggregate research metrics | Approved for repository integration |
-| Aggregate figures and verification reports | Approved for repository integration |
-| Sanitized research notebooks | Approved for repository integration |
-| Raw corpus archives | Do not redistribute |
-| Processed sentence-level datasets | Restricted internal research use only, subject to permissions |
-| Sentence-level predictions | No public release |
-| Semantic scoring caches containing restricted content | No public release |
-| FLORES sentence-level data | No repository redistribution |
-| Fine-tuned model checkpoints | No public release without additional review |
-| Credentials and authentication tokens | Never commit or distribute |
-
-The private team dataset package is maintained separately
-from the repository. Any internal transfer must comply
-with the applicable corpus and model terms.
-
-Private repository access alone does not establish
-permission to redistribute restricted material.
-
-### Responsible research requirements
-
-- Preserve original source attribution and required notices.
-- Verify applicable terms before additional training or sharing.
-- Do not use the research model for commercial deployment.
-- Do not publish restricted sentence-level material.
-- Do not treat automated content screening as legal review.
-- Document unresolved permissions and methodological risks.
-- Preserve original execution evidence and research provenance.
-- Reassess usage permissions before any external release.
-
-The recorded
-[research usage decision](docs/dataset/persian_korean/research_usage_decision.json)
-documents the restricted research scope.
-
-The project does not claim unrestricted dataset ownership,
-formal licensing clearance or authorization for public
-dataset and checkpoint redistribution.
-
-## 26. Development Environment
-
-The project uses Google Colab, Python, PyTorch,
-Hugging Face Transformers and Datasets,
-SentenceTransformers, SacreBLEU, NumPy, Pandas,
-SciPy, scikit-learn, Matplotlib, Git and GitHub.
-
-### Verified execution environments
-
-| Component | Original GPU runtime | Fresh CPU runtime |
-|---|---|---|
-| Python | 3.13.18 | 3.13.18 |
-| PyTorch | 2.14.1+cu130 | 2.14.1+cpu |
-| Device | NVIDIA Tesla T4 | CPU |
-| GPU memory | 14.56 GiB | Not applicable |
-| CUDA | 13.0 | Unavailable |
-| Transformers | 5.24.1 | 5.24.1 |
-| SentenceTransformers | 5.7.0 | 5.7.0 |
-| SacreBLEU | 2.5.1 | 2.5.1 |
-| Random seed | 42 | 42 |
-
-The project requirements file pins 20 unique dependencies. PyTorch is installed separately for the intended hardware environment.
-
-The original GPU runtime completed both smoke-mode
-and standard-mode dataset preparation.
-
-The fresh CPU runtime independently reproduced
-all seven smoke-mode dataset CSV files.
-
-CUDA is recommended for standard semantic scoring
-and model fine-tuning.
-
-Record the actual hardware, software versions,
-numerical precision, memory usage and repository
-commit for every subsequent experiment.
-
-Environment records are available in the
-[reproduction evidence](docs/dataset/persian_korean/reproduction/).
-
-## 27. Archived Implementation
-
-- Branch: `archive/gaelic-irish`
-- Release: `v0.1.0-gaelic-irish`
-
-The archived Scottish Gaelic–Irish implementation retains its original dataset workflow and reproducibility evidence. Its results do not verify the new Persian–Korean pipeline.
+| Dataset engineering and quality assurance | Tasnim Alibraheem |
+| Baseline systems (B1, B2) | Muhammet Çelik |
+| Fine-tuning, inference, speed benchmark, LLM-judge runs | Raneem Alyaseen |
+| Evaluation, statistics and judging protocol | Saleh Almasaadi |
+| Initial LoRA implementation, reviewer coordination, reference checks, linguistic analysis | Azza Almousli |
+
+Individual statements are in [`contributions/`](contributions/README.md).
 
 ---
 
-**COE025 — Natural Language Processing · İstinye University · December 2026**
+Developed for COE025 Natural Language Processing, İstinye University, December 2026. The earlier Scottish Gaelic–Irish implementation is archived on branch `archive/gaelic-irish` (tag `v0.1.0-gaelic-irish`).
