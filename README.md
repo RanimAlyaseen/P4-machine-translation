@@ -7,6 +7,8 @@
 
 > **Current status (13 December 2026):** RC3 dataset correction and the B1/B2 baseline runs are complete. E1/E2 bidirectional LoRA training and their test predictions are complete; E3 has not been trained. A matched sampled-input speed benchmark is complete. Final E1/E2 quality evaluation, statistical comparisons, reviewer/LLM judging, and presentation remain pending verification and completion. See the [RC3 release record](docs/rc3/README.md), [training run record](docs/rc3_training_run_results.md), [baseline record](results/baselines/README.md), and [speed benchmark](docs/matched_speed_benchmark.md). Historical RC2 statistics and the preliminary baseline tables below retain their original scope; they are not the final evaluation.
 
+[Submission readiness audit (13 December 2026)](docs/SUBMISSION_READINESS_2026-12-13.md)
+
 ## 1. Project Overview
 
 This project investigates bidirectional Persian–Korean machine translation using NLLB-200, comparing direct translation, English-pivot translation and quality-aware fine-tuning.
@@ -988,9 +990,7 @@ SciPy, scikit-learn, Matplotlib, Git and GitHub.
 | SacreBLEU | 2.5.1 | 2.5.1 |
 | Random seed | 42 | 42 |
 
-The project requirements file pins 17 unique
-dependencies. PyTorch is installed separately
-according to the intended hardware environment.
+The project requirements file pins 19 unique dependencies. PyTorch is installed separately for the intended hardware environment.
 
 The original GPU runtime completed both smoke-mode
 and standard-mode dataset preparation.

@@ -331,3 +331,8 @@ reproduction_test.log
 # Local notebook execution artifacts
 /notebooks/outputs/
 /notebooks/checkpoints/
+# Additional guard for conventionally labeled private handoff files and folders.
+# This is not a substitute for reviewing every file before committing.
+*_PRIVATE.*
+*_PRIVATE/
+PRIVATE_*
