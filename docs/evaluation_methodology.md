@@ -35,24 +35,43 @@ separate review and authorization.
 
 ## Dependencies
 
-Use a compatible Python environment and the relevant
-dependencies from the repository requirements.txt.
+The evaluation tests and synthetic demonstration were
+verified in a Windows Python 3.13.17 environment.
 
-The evaluation-specific dependencies include:
+Install the verified evaluation-specific packages:
 
-- numpy
-- pandas
-- scipy
-- sacrebleu
-- statsmodels
-- nbformat
+```bash
+python -m pip install numpy==2.4.6 pandas==2.2.3 sacrebleu==2.5.1 scipy==1.18.1 statsmodels==0.15.0 nbformat==5.11.1 ipython==9.19.1
+```
 
-The previously verified Windows evaluation environment
-used Python 3.13, SacreBLEU 2.5.1, pandas 2.2.3,
-NumPy 2.4.6 and statsmodels 0.15.0.
+These versions describe the verified evaluation environment,
+not a replacement for the shared repository requirements.txt.
+
+The shared project requirements may specify different versions.
+In particular, the verified Windows evaluation environment
+used SciPy 1.18.1 rather than the shared SciPy 1.16.3 pin.
+
+Use a separate virtual environment when reproducing this
+evaluation-specific setup.
+
+Check installed dependency consistency with:
+
+```bash
+python -m pip check
+```
+
+An appropriate Jupyter frontend is additionally required
+for interactive notebook execution.
 
 Semantic embedding inference requires additional model
-dependencies and is not executed by the synthetic demo.
+dependencies, including PyTorch and sentence-transformers,
+and is not executed by the synthetic demonstration.
+
+The regression tests and synthetic notebook were verified
+in the existing evaluation environment. A fresh installation
+of this exact dependency command has not been independently
+verified.
+
 
 ## Regression tests
 
