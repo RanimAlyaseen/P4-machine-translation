@@ -8,7 +8,7 @@ L06,Reviewer sender checksum,UNVERIFIED,Obtain independent sender fingerprint if
 L07,Reference English glosses,DERIVED,Filled by linking each item to the opposite-direction reviewer's source gloss; not independently elicited.
 L08,Uncertain reference classifications,PENDING,Independently adjudicate 26 directional concerns.
 L09,Human evaluation scope,LIMITED,B1 versus B2 only; no E1 or E2 human comparison.
-L10,Human-LLM agreement,EXPLORATORY,Claude and Jev judged 17 FLORES pairs per direction (B1 vs B2): Claude kappa 0.745 (fa-ko) and 0.563 (ko-fa); Jev 0.155 and 0.126. Below the 30-50 target; in-domain items excluded pending data clearance.
+L10,Human-LLM agreement,EXPLORATORY,Claude and Jev judged 17 FLORES pairs per direction (B1 vs B2): Claude kappa 0.737 (fa-ko) and 0.563 (ko-fa); Jev 0.124 and 0.155 (same eligible items; system-level labels). Below the 30-50 target; in-domain items excluded pending data clearance.
 L11,E3 experiment,NOT_EVALUATED,Do not report optional E3 hypotheses as completed.
 L12,Training seed robustness,LIMITED,Fine-tuning uses a single seed.
 L13,Filtering attribution,LIMITED,Matched quantity does not imply identical content.

@@ -56,7 +56,7 @@ These counts compare B1 vs B2 only, on a 50-pair sample in both directions (100 
 | fa→ko | 12 | 19 | 3 |
 | ko→fa | 18 | 14 | 4 |
 
-On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human–Claude agreement was 11/13 (κ = 0.745) for fa→ko and 10/14 (κ = 0.563) for ko→fa. Human–Jev agreement was 9/17 (κ = 0.155) and 8/17 (κ = 0.126). These figures are exploratory, given the small sample and the single human rater. E1 and E2 were not included in any human or LLM judging.
+On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human–Claude agreement was 11/13 (84.6%, κ = 0.737) for fa→ko and 10/14 (71.4%, κ = 0.563) for ko→fa. Human–Jev agreement was 7/13 (53.8%, κ = 0.124) and 7/14 (50.0%, κ = 0.155). Both judges are scored on the same eligible items (VALID references, REVIEW excluded, ties kept), with labels decoded to B1/B2/TIE; Saleh independently verified these figures. These figures are exploratory, given the small sample and the single human rater. E1 and E2 were not included in any human or LLM judging.
 
 ## Other contents
 

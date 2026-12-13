@@ -46,7 +46,7 @@ chrF++ follows the same pattern ([headline table](results/evaluation/headline_fi
 - **Does semantic filtering help?** No detectable effect at this scale. E2 (LaBSE ≥ 0.70) and E1 differ in selected content as well as filtering, with one seed each.
 - **Threshold effect:** not answered. E3 (≥ 0.80) was not trained.
 - **Most frequent linguistic errors:** not quantified. Reviewer notes give illustrative examples only (meaning shifts, named entities, omissions, register).
-- **Human and LLM judgment (B1 vs B2 only):** native target-language readers preferred B2 for fa→ko (12/19/3, B1/B2/tie) and B1 for ko→fa (18/14/4). On 17 FLORES pairs per direction, Claude agreed with the human choices on 11/13 (κ = 0.745) and 10/14 (κ = 0.563) eligible items. E1/E2 were not judged by humans or LLMs.
+- **Human and LLM judgment (B1 vs B2 only):** native target-language readers preferred B2 for fa→ko (12/19/3, B1/B2/tie) and B1 for ko→fa (18/14/4). On 17 FLORES pairs per direction, Claude agreed with the human choices on 11/13 (κ = 0.737) and 10/14 (κ = 0.563) eligible items; Jev on 7/13 (κ = 0.124) and 7/14 (κ = 0.155). E1/E2 were not judged by humans or LLMs.
 
 **About the notebooks:** saved outputs were deliberately cleared from all notebooks, because they would expose restricted sentences and predictions. The executed results are published as aggregate CSVs and figures in [results/evaluation](results/evaluation/README.md).
 
