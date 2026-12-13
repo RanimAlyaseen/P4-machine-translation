@@ -5,13 +5,15 @@
 **Presentation:** December 14, 2026  
 **Dataset version:** RC3 corrected release (restricted research use; based on RC2)
 
-> **Current status (13 December 2026):** RC3 dataset correction and the B1/B2 baseline runs are complete. E1/E2 bidirectional LoRA training and their test predictions are complete; E3 has not been trained. A matched sampled-input speed benchmark is complete. The final four-system evaluation (BLEU, chrF++, LaBSE, paired bootstrap/randomization tests with Holm correction, sensitivity analysis) is complete; aggregate results are in [results/evaluation](results/evaluation/README.md). Fine-tuning gives significant in-domain gains over B1 in both directions, but not on FLORES Persian→Korean; on FLORES the English pivot remains the best observed system. B1 vs B2 human preferences come from target-language readers (one per direction), with references checked via English glosses. A 17-pair FLORES LLM-judge pilot (Claude, Jev) gives exploratory human–LLM agreement. No human or LLM judge has been applied to E1/E2. See the [RC3 release record](docs/rc3/README.md), [training run record](docs/rc3_training_run_results.md), [baseline record](results/baselines/README.md), and [speed benchmark](docs/matched_speed_benchmark.md). Historical RC2 statistics and the preliminary baseline tables below retain their original scope; they are not the final evaluation.
+> **Current status (13 December 2026):** RC3 dataset correction and the B1/B2 baseline runs are complete. E1/E2 bidirectional LoRA training and their test predictions are complete; E3 has not been trained. A matched sampled-input speed benchmark is complete. The final four-system evaluation (BLEU, chrF++, LaBSE, paired bootstrap/randomization tests with Holm correction, sensitivity analysis) is complete; aggregate results are in [results/evaluation](results/evaluation/README.md). Fine-tuning gives significant in-domain gains over B1 in both directions, but not on FLORES Persian→Korean; on FLORES the English pivot has the best observed BLEU and chrF++ scores. B1 vs B2 human preferences come from target-language readers (one per direction), with references checked via English glosses. A 17-pair FLORES LLM-judge pilot (Claude, Jev) gives exploratory human–LLM agreement. No human or LLM judge has been applied to E1/E2. See the [RC3 release record](docs/rc3/README.md), [training run record](docs/rc3_training_run_results.md), [baseline record](results/baselines/README.md), and [speed benchmark](docs/matched_speed_benchmark.md). Historical RC2 statistics and the preliminary baseline tables below retain their original scope; they are not the final evaluation.
 
 [Submission readiness audit (13 December 2026)](docs/SUBMISSION_READINESS_2026-12-13.md)
 
 ## Final Results at a Glance
 
 Test sets: in-domain (1,551 pairs, CCMatrix + MultiCCAligned), WikiMatrix (500), FLORES-200 devtest (1,012). NLLB-200 distilled 600M, beam 4. Korean BLEU uses character tokenization and Persian BLEU uses the international tokenizer, so compare scores within a direction only. The in-domain and WikiMatrix test pairs come from LaBSE-filtered web-mined data; FLORES devtest is a fixed professional benchmark that was not selected with that threshold. All values and their confidence intervals are in [results/evaluation](results/evaluation/README.md). On 13 December 2026 Person 4 reconciled every published value against the evaluation handover: 46 artifacts byte-identical, no numerical discrepancies.
+
+The primary significance analysis uses two Holm families of 36 hypotheses, one for BLEU and one for chrF++; confidence intervals are pointwise. Published summaries use two decimal places for BLEU and chrF++, and four for LaBSE.
 
 **BLEU**
 
@@ -51,7 +53,7 @@ chrF++ gives the same significance pattern in every table above with two excepti
 **Answers to the research questions**
 
 - **Direct vs pivot:** B1 scores higher than B2 on the web-mined test sets in both directions; 7 of the 8 comparisons are significant (the exception is in-domain ko→fa BLEU). On FLORES, B2 scores higher: significantly for ko→fa (+1.36 BLEU), not significantly for fa→ko (+0.51), which does not make the two equivalent. The ranking therefore differs between web-mined and human-translated test sets. Why it differs was not tested.
-- **Can direct fine-tuning approach or exceed the pivot?** On in-domain and WikiMatrix text, yes: E1 and E2 score significantly higher than B2 in all 16 comparisons (both directions, BLEU and chrF++). On FLORES, B2 has the higher observed score in every comparison with E1 and E2, but none of these differences survives Holm correction; this is not evidence of equivalence. Over B1, the fine-tuning gains are largest on the test set drawn from the training corpora and small or absent on FLORES, so generalisation beyond the training domain was not shown. E2 takes 37.2% less time than B2.
+- **Can direct fine-tuning approach or exceed the pivot?** On in-domain and WikiMatrix text, yes: E1 and E2 score significantly higher than B2 in all 16 comparisons (both directions, BLEU and chrF++). On FLORES, B2 has the higher observed BLEU and chrF++ in every comparison with E1 and E2, but none of these differences survives Holm correction; this is not evidence of equivalence. Over B1, the fine-tuning gains are largest on the test set drawn from the training corpora and small or absent on FLORES, so generalisation beyond the training domain was not shown. E2 takes 37.2% less time than B2.
 - **Does semantic filtering help?** Not established. None of the 12 E2 − E1 tests survives Holm correction. This shows neither a benefit nor equivalence, and E2 (LaBSE ≥ 0.70) and E1 also differ in selected training content, with one seed each.
 - **Threshold effect:** not answered. E3 (≥ 0.80) was not trained.
 - **Most frequent linguistic errors:** not quantified. Reviewer notes give illustrative examples only (meaning shifts, named entities, omissions, register).
@@ -539,7 +541,7 @@ sanitized notebooks has not been independently tested.
 
 ### Experimental work
 
-Final B1/B2 baseline runs and E1/E2 training/prediction runs have been completed. Final four-system evaluation and statistical comparisons are in [results/evaluation](results/evaluation/README.md). Human B1 vs B2 preferences are complete. A Claude + Jev LLM-judge pilot covers 17 FLORES pairs per direction (B1 vs B2), and no judge has been applied to E1/E2. Consult [baseline records](results/baselines/README.md) and the [training run record](docs/rc3_training_run_results.md); do not assume unfinished notebooks or final results exist.
+Final B1/B2 baseline runs and E1/E2 training/prediction runs have been completed. Final four-system evaluation and statistical comparisons are in [results/evaluation](results/evaluation/README.md). Human B1 vs B2 preferences are complete. A Claude + Jev LLM-judge pilot covers 17 FLORES pairs per direction (B1 vs B2), and no judge has been applied to E1/E2. Consult [baseline records](results/baselines/README.md) and the [training run record](docs/rc3_training_run_results.md); not all notebooks have been independently executed end-to-end.
 
 ### Notebook verification
 
@@ -857,7 +859,7 @@ Provisional, dependent on resources, licensing and pipeline verification.
 - [x] Train E1/E2 on RC3, select checkpoints on validation, and generate private predictions on the frozen test sets.
 - [x] Complete a matched sampled-input speed benchmark; see [method and limitations](docs/matched_speed_benchmark.md).
 - [x] Prepare and merge an offline cross-group screening test; run the received test locally. The [exchange record](results/cross_group_exchange/README.md) includes DSU’s confirmed run context; human review of screening flags remains pending.
-- [ ] Complete and verify E1/E2 quality metrics, paired statistical comparisons and the final Holm correction.
+- [x] Complete E1/E2 quality metrics, paired statistical comparisons and Holm correction; aggregate results were reconciled against the evaluation handover. Prediction provenance and fresh-install reproduction remain qualified in the limitations register.
 - [x] Human B1 vs B2 preferences (one native reader per direction) and a 17-pair FLORES LLM-judge pilot (Claude, Jev; three rounds) are documented in [results/evaluation](results/evaluation/README.md). E1/E2 were not judged.
 - [ ] Complete reviewer/reference checks and linguistic error analysis.
 - [ ] Resolve applicable source-rights, sharing and licensing questions; no public sentence-level data or checkpoint release is authorized.
@@ -865,7 +867,7 @@ Provisional, dependent on resources, licensing and pipeline verification.
 - [x] Complete the experiment records ([results/experiment_records](results/experiment_records/README.md)).
 - [ ] Submit the repository URL and presentation on Blackboard.
 
-Private training histories, checkpoints, test predictions and reviewer files are not included in the public repository. Saleh has reported baseline evaluation progress, but final cross-system results are not claimed here without verified artifacts.
+Private training histories, checkpoints, test predictions and reviewer files are not included in the public repository. Final cross-system aggregate results and their scoped reconciliation are documented in [results/evaluation](results/evaluation/README.md); unresolved provenance limitations remain recorded there.
 
 ## 24. Known Limitations
 
@@ -915,7 +917,7 @@ Private training histories, checkpoints, test predictions and reviewer files are
 
 - Preliminary translation experiments use only 100
   reproducibly sampled FLORES development pairs.
-- B1/B2 and E1/E2 predictions exist for the three frozen test sets; final E1/E2 quality evaluation and statistical comparison remain outstanding.
+- B1/B2 and E1/E2 predictions and final aggregate quality and statistical comparisons exist for the three frozen test sets; prediction provenance and independent full reproduction remain limited.
 - Direction-specific BLEU tokenization prevents direct
   comparison of BLEU values across translation directions.
 - Non-significant statistical results do not establish

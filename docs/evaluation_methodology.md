@@ -6,10 +6,10 @@ This contribution contains the evaluation engine,
 regression tests, planned statistical family membership
 and a standalone synthetic methodology notebook.
 
-Actual evaluation records, experimental results,
-figures, checkpoints, reviewer responses, internal
-audit findings and private provenance fingerprints
-are maintained separately.
+Aggregate evaluation results and figures are published in
+[`results/evaluation`](../results/evaluation/README.md). Checkpoints,
+sentence-level data, reviewer responses and private provenance
+evidence are maintained separately.
 
 ## Implementation
 
@@ -80,6 +80,36 @@ From the repository root:
 ```bash
 python -m unittest discover -s tests -p "test_evaluate.py" -v
 ```
+
+## Reproducing a lexical score with authorized private inputs
+
+The committed engine provides `score` and `compare` subcommands. For
+example, from PowerShell, with the private frozen in-domain reference and
+E1 Persian-to-Korean prediction CSV available locally:
+
+```powershell
+$reference = 'PATH_TO_PRIVATE/test_in_domain.csv'
+$prediction = 'PATH_TO_PRIVATE/E1_fa_ko_in_domain.csv'
+$refHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $reference).Hash
+$predHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $prediction).Hash
+python scripts/evaluate.py score --config configs/evaluation_rc3_reproduction.json --references $reference --predictions $prediction --system E1 --direction fa_ko --split in_domain --reference-sha256 $refHash --prediction-sha256 $predHash --output 'PATH_TO_PRIVATE/new_e1_score.json'
+```
+
+The output must not already exist. The tool checks input fingerprints and
+aligns rows by sample ID. It retains empty model outputs. The output is an
+aggregate JSON, but keep it private until its contents are reviewed. On
+13 December this command reproduced E1 in-domain fa→ko BLEU 40.9102876642
+and chrF++ 34.7150811367 from local private files, consistent with the
+published aggregate. The reference and prediction hashes calculated above
+verify the selected local files have not changed during evaluation; they do
+not by themselves establish historical inference-time provenance.
+
+Repeat with each system, direction and split to score other conditions;
+consult `python scripts/evaluate.py score --help` and `compare --help`.
+The private statistical aggregation and figure production sequence has not
+been fully reproduced from these individual commands. The complete pipeline,
+semantic model inference and final Holm-family assembly should not be claimed
+as independently reproduced solely on the basis of this example.
 
 ## Synthetic notebook
 
