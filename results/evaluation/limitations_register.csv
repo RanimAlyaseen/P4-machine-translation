@@ -1,9 +1,9 @@
 limitation,topic,status,required_action_or_qualification
-L01,Fine-tuned prediction provenance,PENDING,Complete independent provenance reconciliation.
+L01,Fine-tuned prediction provenance,PARTIAL,Local checkpoint files and selection records reconciled; historical inference-time weights were not hashed.
 L02,Inference-time checkpoint hashes,NOT_RECORDED,Do not claim exact inference-time weight verification.
 L03,Timed per-batch sample identifiers,NOT_RECORDED,Disclose incomplete per-batch membership evidence.
-L04,Canonical FLORES reconciliation,PENDING,Compare canonical and delivered input content.
-L05,Inference-code equivalence,TEAMMATE_REPORTED,Independently reconcile the reported code difference.
+L04,Canonical FLORES reconciliation,PARTIAL,Local prediction input matched all 1012 raw release pairs; the evaluator reference input has not been independently identified and compared.
+L05,Inference-code equivalence,SCOPED_CHECK,Report hashes match two recorded revisions; their code diff changes whitespace-only diagnostic reporting rather than generation.
 L06,Reviewer sender checksum,UNVERIFIED,Obtain independent sender fingerprint if available.
 L07,Reference English glosses,DERIVED,Filled by linking each item to the opposite-direction reviewer's source gloss; not independently elicited.
 L08,Uncertain reference classifications,PENDING,Independently adjudicate 26 directional concerns.

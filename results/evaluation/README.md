@@ -61,6 +61,8 @@ On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human�
 
 **Position consistency (round 1 vs swapped round 2, substantive decisions only; REVIEW is not a preference):** Claude 16/17 (94.1%) fa→ko and 13/17 (76.5%) ko→fa, with all 34 items comparable. Jev 8/16 (50.0%) fa→ko and 7/8 (87.5%) ko→fa, with 24 of 34 items comparable.
 
+**Exploratory two-judge consensus:** A post-hoc check of the existing round-3 decisions returns B1, B2 or TIE only if both judges agree; all other cases are REVIEW. On the same human-eligible subset, the judges agreed on 5/13 fa→ko and 6/14 ko→fa items. The unanimous decisions matched the human on 5/5 and 5/6 respectively; the rule abstained on 8 items in each direction. Inter-judge Cohen's κ on system labels was −0.072 and 0.138. These are small, selected samples and a retrospective rule, so they do not establish accuracy or improvement on new data. Two judges cannot give an unambiguous majority when they disagree, and this is not a completed multi-judge majority council. No new inputs were sent to any service for this check.
+
 **LLM protocol as run:** Claude was used through claude.ai in incognito chats, one fresh chat per round (including a fresh round-3 session); items within a round were judged in batches in the same chat rather than one per session. The interface showed the label "Opus 5.5 High"; the backend model version is not available. The [prompt wording](../../docs/claude_judge_prompt.md) was recorded in private experiment notes; the original chat and backend snapshot are unavailable. Jev (`jev-1.13-free` via OpenCode) received one request per item from a runner with simplified, structured instructions rather than the full protocol prompt; independence of provider-side sessions could not be verified.
 
 ## Other contents
@@ -85,4 +87,4 @@ On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human�
 - The three-round LLM judge has not been applied to E1/E2.
 - WikiMatrix sharing clearance is conditional and source rights remain unresolved. For the Jev/OpenCode run, provider-specific terms and institutional authorization were not independently established; do not describe external-use clearance as complete.
 
-See `limitations_register.csv`.
+See `limitations_register.csv` and the [scoped local provenance follow-up](../../docs/local_provenance_followup.md).
