@@ -10,6 +10,10 @@ All 12 comparisons completed. As an example of the screen's output, for Persian 
 
 **Interpretation:** flags are candidates for review, not confirmed translation errors. Character-length ratios across Persian and Korean scripts are particularly difficult to interpret. Do not rank system quality by these counts. A review of a representative sample of flagged and unflagged items remains pending; per-item diagnostics and sentence-level files remain private.
 
+## DSU project context
+
+According to the class-sheet screenshot supplied by our team, DSU’s project evaluates Simplified Chinese–Turkish translation using FLORES+ dev and devtest and team-authored diagnostic sentences. It lists NLLB and M2M100 direct and pivot systems and an OPUS pivot system. This describes their project; the screenshot does not establish which direction, dataset or systems produced the received summary.
+
 ## Summary received for our test
 
 The supplied summary reports 1,012 matched rows for each of two anonymous systems, with 78 and 91 possible number mismatches. It reports **zero name annotations**, so no name-check results are established by this file. The group is identified as DSU by our team; the summary itself does not identify the sender, language direction, dataset or system A/B identities, so its run context remains to be confirmed. The summary alone does not prove the cause or correctness of any flag.

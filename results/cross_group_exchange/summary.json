@@ -387,5 +387,18 @@
     "The received summary states zero annotations; names were not tested in that run.",
     "No human review of flagged or unflagged items is claimed here.",
     "No source text, predictions, sample IDs, or per-item diagnostics are included."
-  ]
+  ],
+  "dsu_project_context": {
+    "source": "Class-sheet screenshot provided by team member",
+    "language_pair": "Simplified Chinese–Turkish",
+    "datasets": "FLORES+ dev and devtest; team-authored diagnostic sentences",
+    "systems_listed": [
+      "NLLB direct",
+      "NLLB pivot",
+      "M2M100 direct",
+      "M2M100 pivot",
+      "OPUS pivot"
+    ],
+    "limitation": "Project context only; does not establish the direction, dataset or systems for the received summary."
+  }
 }
