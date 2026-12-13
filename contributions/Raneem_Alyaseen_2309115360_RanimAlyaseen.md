@@ -1,0 +1,20 @@
+# Raneem Alyaseen — fine-tuning, reproducibility and speed
+
+- **Student ID:** `2309115360`
+- **GitHub:** `RanimAlyaseen`
+
+## Fine-tuning and predictions
+
+After Azza and I exchanged responsibilities, I ran the E1 and E2 bidirectional LoRA fine-tuning experiments on the corrected RC3 datasets with the NLLB-200 distilled 600M base. Each condition used 5,000 sentence pairs expanded into both directions. I applied the shared validation checkpoint rule: the highest equal-weight mean of directional validation chrF++, with the earlier epoch selected on an exact tie. E1 selected epoch 1 and E2 selected epoch 3. These are validation results; final test-quality comparisons remain pending.
+
+I generated private predictions for both systems, both directions and the three frozen test sets. I checked their IDs against the baseline files and documented 11 E1 and three E2 whitespace-only outputs, retaining them in the evaluation. The training and prediction safeguards and the aggregate run record are in [PR #25](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/25) and [the training record](../docs/rc3_training_run_results.md).
+
+## Matched speed and cross-group test
+
+I ran the matched B1/B2/E1/E2 speed benchmark on one RTX 5070 laptop using the same sampled inputs, FP32, batch size and decoding settings, including both pivot legs. It consists of three repeats for 48 pairs per test split and direction. The findings and limitations, including E1 variability and brief concurrent CPU activity, are in the [benchmark record](../docs/matched_speed_benchmark.md). These timings do not establish translation quality or universal deployment speed.
+
+I also prepared the offline, synthetic-example [cross-group screening test](../cross_group_test/README.md), merged in [PR #26](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/26). The tool flags possible number and annotated-name changes; the cross-group exchange itself remains pending.
+
+## Review and documentation
+
+I reviewed the baseline handoff, created private reviewer packets and instructions based on the agreed 50-pair sample, and updated the main README to distinguish completed work from pending results in [PR #27](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/27). Reviewer judgments and final statistical results are not claimed as complete here.

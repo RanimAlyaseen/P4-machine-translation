@@ -3,7 +3,9 @@
 **Course:** COE025 — Natural Language Processing  
 **University:** İstinye University  
 **Presentation:** December 14, 2026  
-**Dataset version:** `2.0.0-rc2` (verified preparation; restricted research use)
+**Dataset version:** RC3 corrected release (restricted research use; based on RC2)
+
+> **Current status (13 December 2026):** RC3 dataset correction and the B1/B2 baseline runs are complete. E1/E2 bidirectional LoRA training and their test predictions are complete; E3 has not been trained. A matched sampled-input speed benchmark is complete. Final E1/E2 quality evaluation, statistical comparisons, reviewer/LLM judging, and presentation remain pending verification and completion. See the [RC3 release record](docs/rc3/README.md), [training run record](docs/rc3_training_run_results.md), [baseline record](results/baselines/README.md), and [speed benchmark](docs/matched_speed_benchmark.md). Historical RC2 statistics and the preliminary baseline tables below retain their original scope; they are not the final evaluation.
 
 ## 1. Project Overview
 
@@ -136,7 +138,7 @@ Joint eligibility combines semantic and structural checks; projections are not e
 These historical results describe the five-corpus
 feasibility assessment, not the final RC2 dataset.
 
-### RC2 verification
+### Historical RC2 verification
 
 The preparation pipeline implements:
 
@@ -159,6 +161,8 @@ not integrated into the complete preparation workflow.
 Pretrained-model contamination cannot be ruled out.
 
 ## 9. Dataset Preparation
+
+RC3 is the corrected release used for E1/E2 training. The E1 and E2 subsets were corrected and E3 and all three frozen evaluation sets remained unchanged from RC2. See the [RC3 documentation](docs/rc3/README.md) for correction decisions, checks and limitations. The processing statistics and RC2 manifest below describe the historical RC2 preparation run, not an independently reproduced RC3 run.
 
 Configuration:
 [persian_korean_config.json](configs/persian_korean_config.json).
@@ -230,13 +234,15 @@ Pivot:  Persian ↔ English ↔ Korean
 
 | ID | Approach | Status |
 |---|---|---|
-| B1 | Pretrained NLLB direct | Preliminary benchmark complete |
-| B2 | Pretrained NLLB English pivot | Preliminary benchmark complete |
-| E1 | Fine-tuning without semantic filtering | 50-pair one-direction feasibility run and 8-pair bidirectional resume smoke complete; standard training pending |
-| E2 | Fine-tuning on similarity >= 0.70 | Dataset prepared; training pending |
-| E3 | Fine-tuning on similarity >= 0.80 | Dataset prepared; training pending |
+| B1 | Pretrained NLLB direct | Final baseline predictions completed in both directions on three frozen test sets |
+| B2 | Pretrained NLLB English pivot | Final baseline predictions completed in both directions; intermediate English saved privately |
+| E1 | Fine-tuning without semantic filtering | RC3 bidirectional training and test predictions complete; final quality evaluation pending |
+| E2 | Fine-tuning on similarity >= 0.70 | RC3 bidirectional training and test predictions complete; final quality evaluation pending |
+| E3 | Fine-tuning on similarity >= 0.80 | Dataset prepared; training not performed |
 
-### Matched standard-mode training subsets
+### Historical RC2 training-subset statistics
+
+RC3 preserved subset sizes and corpus proportions but changed four E1 and two E2 pairs. The similarity and overlap statistics below describe RC2 and should not be assumed exact for RC3.
 
 | Property | E1 | E2 | E3 |
 |---|---:|---:|---:|
@@ -282,26 +288,13 @@ establish improved translation performance.
 
 ### Fine-tuning implementation and run gate
 
-`configs/training.json` contains the pinned base revision,
-bidirectional LoRA setup, checkpoint-selection proposal
-and release approvals. Full-model training exceeds available
-system memory; LoRA is the selected fallback, with q/v
-projections, rank 8, alpha 16 and dropout 0.05. The same
-method is configured for E1 and E2. `scripts/fine_tune_bidirectional.py`
-expands each pair in both directions, logs token lengths and
-hashes, evaluates both directions, and supports epoch-level
-resume. CPU LoRA smoke runs completed for E1 and E2 on 8
-pairs per condition; they are not final comparisons. Run one with:
+`configs/training.json` contains the pinned base revision and bidirectional LoRA setup. E1 and E2 were trained from the same base using q/v projections, rank 8, alpha 16 and dropout 0.05. The script expands each pair in both directions, logs token lengths and hashes, and evaluates both directions. Standard-mode resume is disabled until its full state and fingerprint can be verified. CPU LoRA smoke runs were also completed; they are not final comparisons. Run a smoke test with:
 
 ```powershell
 python scripts/fine_tune_bidirectional.py --experiment E1 --mode smoke --training-size 50 --smoke-pairs 8 --epochs 1 --batch-size 2
 ```
 
-Standard training remains blocked until the corrected RC2
-release, legal clearance and Person 4's checkpoint-selection
-rule are approved in `configs/training.json`. See
-`docs/person4_handoff.md` for the completed smoke evidence
-and missing final inputs.
+E1 and E2 completed three epochs on RC3 and generated predictions for both directions on the three frozen test sets. The selected checkpoints were E1 epoch 1 and E2 epoch 3, based on the equal-weight validation chrF++ rule confirmed by Person 4. E3 was not trained. See the [training run record](docs/rc3_training_run_results.md) and [training/evaluation handoff](docs/rc3_training_evaluation_handoff.md). The local run used documented conditional academic research decisions; formal source-rights and redistribution clearance remain unresolved. The checked-in configuration retains pending defaults for future runs.
 
 ## 12. Preliminary Baseline Results
 
@@ -316,7 +309,7 @@ and missing final inputs.
 
 BLEU uses character tokenization for Korean and international tokenization for Persian; compare within direction only. Times are amortized batched CPU processing times, not interactive latency. Pivot costs 1.98× and 1.80× direct inference respectively. Pivot improves lexical and reference similarity point estimates, while direct has higher source similarity. No paired randomization comparison reached significance.
 
-## 13. Statistical Evaluation
+## 13. Preliminary Statistical Evaluation
 
 Paired percentile bootstrap (10,000 iterations, 95% CI), two-sided paired approximate randomization (10,000 iterations), Holm correction across eight comparisons, seed 42. Differences are pivot minus direct.
 
@@ -340,7 +333,7 @@ The unadjusted fa→ko BLEU bootstrap interval narrowly excludes zero, but its r
 - Statistical: paired intervals, significance tests, multiplicity correction and sentence-level win/tie/loss.
 - Computational: throughput, inference time, training duration, GPU memory and hardware/software configuration.
 
-All final systems must use identical evaluation sets.
+The completed predictions use matching evaluation IDs for all four systems. The final E1/E2 quality metrics, paired tests and final Holm correction remain pending verification; do not treat the preliminary dev results above as final test scores. Historical baseline and fine-tuned predictions used different precision and hardware, which is a quality-comparison limitation. A separate [matched speed benchmark](docs/matched_speed_benchmark.md) was completed on a sample; it is not a quality evaluation.
 
 ## 15. Research Evidence
 
@@ -487,18 +480,9 @@ sanitized notebooks has not been independently tested.
 | `03_Dataset_Preparation.ipynb` | RC2 dataset preparation and independent verification | Completed; sanitized and approved |
 | `04_Fresh_Runtime_Reproduction.ipynb` | Fresh CPU reproduction and downloader correction | Completed; sanitized and approved |
 
-### Remaining experimental notebooks
+### Experimental work
 
-The remaining notebooks will cover:
-
-- Final direct and English-pivot baselines.
-- Quality-aware model fine-tuning.
-- Final evaluation and statistical comparisons.
-- Linguistic analysis and error categorization.
-
-Notebook filenames and numbering for these remaining
-experiments should be coordinated between team members
-to avoid conflicts with the completed dataset notebooks.
+Final B1/B2 baseline runs and E1/E2 training/prediction runs have been completed. Final cross-system evaluation, statistical comparisons, human/LLM judging and linguistic analysis remain to be completed or independently verified. Consult [baseline records](results/baselines/README.md) and the [training run record](docs/rc3_training_run_results.md); do not assume unfinished notebooks or final results exist.
 
 ### Notebook verification
 
@@ -534,21 +518,16 @@ reproduction interface.
 
 ### Step 1 — Repository setup
 
-Private repository access is required. Authenticate using
-an approved Git credential mechanism without embedding
-credentials in clone URLs, notebooks or repository files.
-
-During migration, use the integration branch:
+The code repository is public. Restricted datasets, sentence-level predictions and checkpoints are stored separately and require applicable access and permissions. Do not embed credentials in clone URLs, notebooks or repository files.
 
 ```bash
-git clone --branch feature/persian-korean-migration https://github.com/tasneemzouhair-coder/P4-machine-translation.git
+git clone https://github.com/tasneemzouhair-coder/P4-machine-translation.git
 cd P4-machine-translation
 git rev-parse HEAD
 git status --short
 ```
 
-After migration is merged, use the appropriate reviewed
-main-branch commit. Record the exact commit for every run.
+Record the exact reviewed commit used for each run. The preparation instructions below document the RC2 pipeline; use the [RC3 handover](docs/rc3/TRAINING_HANDOVER.md) and verified RC3 package for the corrected training subsets.
 
 ### Step 2 — Environment and dependencies
 
@@ -716,15 +695,17 @@ and [shared data standards](docs/data_formats.md).
 
 ## 20. Team Responsibilities
 
+Individual contribution records are available in [`contributions/`](contributions/README.md). Teammates should verify and update their own entries.
+
 | Member | Responsibility | Branch |
 |---|---|---|
 | Person 1 | Dataset engineering and quality assurance | `feature/dataset` |
 | Person 2 | Baseline models | `feature/baselines` |
-| Person 3 | Model fine-tuning | `feature/fine-tuning` |
-| Person 4 | Evaluation and statistical analysis | `feature/evaluation` |
-| Person 5 | Literature review and linguistic analysis | `feature/linguistic-analysis` |
+| Person 3 — Raneem | Fine-tuning, predictions and matched speed benchmark | [Merged training PR](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/25) |
+| Person 4 — Saleh | Evaluation, LLM judging and statistical analysis | Evaluation work pending final verification |
+| Person 5 — Azza | Reviewer coordination, reference checks and linguistic analysis | [Reviewer handoff PR](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/23) remains open |
 
-Migration is coordinated on `feature/persian-korean-migration`. Existing branches require review before reuse; responsibilities remain unchanged unless explicitly reassigned.
+Raneem and Azza exchanged the fine-tuning and reviewer responsibilities. Historical branch names and original issue assignments may not reflect the current handoff.
 
 ## 21. Collaboration Rules
 
@@ -812,37 +793,21 @@ Provisional, dependent on resources, licensing and pipeline verification.
 - [ ] Complete fresh-runtime standard-mode reproduction.
 - [ ] Independently rerun sanitized notebooks end-to-end.
 
-### Repository integration
+### Repository integration and completed experiments
 
-- [x] Prepare approved repository-safe research artifacts.
-- [ ] Complete final documentation integration.
-- [ ] Commit and push the final integration changes.
-- [ ] Review and merge the migration pull request.
-- [ ] Synchronize active team branches.
-- [ ] Complete restricted team dataset handover.
+- [x] Merge RC2 migration and RC3 dataset correction.
+- [x] Complete B1/B2 baseline predictions in both directions on all three test sets; historical execution and reproduction limitations are documented in the [baseline record](results/baselines/README.md).
+- [x] Train E1/E2 on RC3, select checkpoints on validation, and generate private predictions on the frozen test sets.
+- [x] Complete a matched sampled-input speed benchmark; see [method and limitations](docs/matched_speed_benchmark.md).
+- [x] Prepare and merge an offline cross-group screening test; actual test exchange remains pending.
+- [ ] Complete and verify E1/E2 quality metrics, paired statistical comparisons and the final Holm correction.
+- [ ] Complete and document the three-round LLM judge and human calibration, or disclose the approved fallback and its limitations.
+- [ ] Complete reviewer/reference checks and linguistic error analysis.
+- [ ] Resolve applicable source-rights, sharing and licensing questions; no public sentence-level data or checkpoint release is authorized.
+- [ ] Train E3 if resources permit; it has not been run and is not required to represent E1/E2 as complete.
+- [ ] Verify the final experiment records, submission and presentation.
 
-### Remaining experimental work
-
-- [ ] Complete final direct and English-pivot baselines.
-- [x] Smoke-test bidirectional fine-tuning, checkpoint reload and epoch-level resume (E1; 8 pairs).
-- [x] Complete E1 one-direction feasibility run (Persian to Korean; 50 pairs).
-- [ ] Complete E2/E3 fine-tuning smoke tests.
-- [ ] Train the E1, E2 and E3 experimental conditions.
-- [ ] Evaluate all systems on shared in-domain data.
-- [ ] Evaluate all systems on shared cross-domain data.
-- [ ] Complete final FLORES devtest evaluation.
-- [ ] Complete final statistical comparisons.
-- [ ] Complete linguistic error analysis.
-- [ ] Conduct independent bilingual validation where feasible.
-- [ ] Complete near-duplicate and document-level verification.
-- [ ] Resolve outstanding usage and licensing permissions.
-- [ ] Prepare final report and presentation.
-
-Dataset preparation and bidirectional E1 smoke behavior have been
-verified. Standard E1/E2/E3 training and final comparative
-evaluation remain outstanding. The smoke checkpoint,
-training history, prediction files, notebook and recovery
-instructions are recorded in the repository.
+Private training histories, checkpoints, test predictions and reviewer files are not included in the public repository. Saleh has reported baseline evaluation progress, but final cross-system results are not claimed here without verified artifacts.
 
 ## 24. Known Limitations
 
@@ -874,7 +839,7 @@ instructions are recorded in the repository.
   may influence experimental outcomes.
 - Higher training-set similarity does not establish
   improved downstream translation performance.
-- Fine-tuning experiments have not yet been completed.
+- E1/E2 each used one training seed; E3 has not been trained, and E1/E2 test-quality comparisons remain pending verification.
 
 ### Leakage prevention
 
@@ -892,8 +857,7 @@ instructions are recorded in the repository.
 
 - Preliminary translation experiments use only 100
   reproducibly sampled FLORES development pairs.
-- Final in-domain, cross-domain and FLORES devtest
-  translation evaluations remain outstanding.
+- B1/B2 and E1/E2 predictions exist for the three frozen test sets; final E1/E2 quality evaluation and statistical comparison remain outstanding.
 - Direction-specific BLEU tokenization prevents direct
   comparison of BLEU values across translation directions.
 - Non-significant statistical results do not establish
@@ -908,10 +872,8 @@ instructions are recorded in the repository.
 - Small hardware-dependent semantic score differences
   were observed.
 - Exact floating-point reproducibility is not claimed.
-- Full fresh-runtime standard-mode reproduction remains
-  outstanding because GPU resources were unavailable.
-- Observed CPU and GPU execution times do not constitute
-  a controlled hardware performance benchmark.
+- Full fresh-runtime standard-mode dataset reproduction remains outstanding; the original preparation and the later training runs do not constitute an independent full reproduction.
+- Historical baseline and fine-tuned prediction times are not directly comparable across hardware, precision and batch size. The separate matched speed benchmark is a sampled, single-laptop descriptive measurement with documented variability.
 - The corrected downloader was verified separately from
   the original dataset execution.
 - Sanitized notebooks passed structural and syntax checks,
@@ -932,8 +894,7 @@ research report and interpretation of experimental results.
 
 ## 25. Licensing and Responsible Research
 
-Dataset version `2.0.0-rc2` remains a provisional
-research release.
+RC3 is the corrected research release used for E1/E2. The underlying RC2 preparation remains historical evidence; neither release establishes formal source-rights clearance.
 
 The project is scoped to restricted, non-commercial
 academic research. Formal legal clearance has not
@@ -960,10 +921,7 @@ TED2020 is excluded from both training and evaluation
 in RC2 because permission for the intended use remains
 unresolved.
 
-FLORES development data is used for calibration and
-preliminary evaluation. FLORES devtest is reserved
-for final external evaluation, with automated exact-match
-decontamination permitted by the research protocol.
+FLORES development data was used for calibration and preliminary evaluation. FLORES devtest is a frozen external evaluation set with automated exact-match decontamination. Historical baseline work included a separate test-set smoke run and viewed some test outputs; do not describe it as completely unobserved.
 
 Neither FLORES split is used for model training.
 

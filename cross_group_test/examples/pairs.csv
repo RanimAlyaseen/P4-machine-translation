@@ -1,0 +1,5 @@
+sample_id,source,prediction
+demo_1,Mina has ۱۲ books.,Mina has 12 books.
+demo_2,The price is 3.5.,The price is 3.7.
+demo_3,Zhang arrived at 5.,장 arrived at 5.
+demo_4,Mina has 2 tickets.,Someone has 2 tickets.
