@@ -1,0 +1,108 @@
+# Evaluation Methodology and Reproducibility
+
+## Publication scope
+
+This contribution contains the evaluation engine,
+regression tests, planned statistical family membership
+and a standalone synthetic methodology notebook.
+
+Actual evaluation records, experimental results,
+figures, checkpoints, reviewer responses, internal
+audit findings and private provenance fingerprints
+are maintained separately.
+
+## Implementation
+
+- `scripts/evaluate.py`: evaluation engine.
+- `tests/test_evaluate.py`: regression tests.
+- `configs/evaluation_synthetic_demo.json`: synthetic settings.
+- `configs/statistical_family_membership.json`: planned hypothesis membership.
+- `notebooks/06_Evaluation_and_Statistics.ipynb`: synthetic demonstration.
+
+## Evaluation methodology
+
+The research compares pretrained direct translation,
+English-pivot translation, unfiltered direct fine-tuning
+and quality-filtered direct fine-tuning.
+
+The methodology includes corpus BLEU, chrF++, semantic
+similarity, paired bootstrap confidence intervals,
+paired approximate randomization, Holm correction,
+sensitivity analysis and matched computational performance.
+
+Human evaluation and external LLM judging require
+separate review and authorization.
+
+## Dependencies
+
+The evaluation tests and synthetic demonstration were
+verified in a Windows Python 3.13.17 environment.
+
+Install the verified evaluation-specific packages:
+
+```bash
+python -m pip install numpy==2.4.6 pandas==2.2.3 sacrebleu==2.5.1 scipy==1.18.1 statsmodels==0.15.0 nbformat==5.11.1 ipython==9.19.1
+```
+
+These versions describe the verified evaluation environment,
+not a replacement for the shared repository requirements.txt.
+
+The shared project requirements may specify different versions.
+In particular, the verified Windows evaluation environment
+used SciPy 1.18.1 rather than the shared SciPy 1.16.3 pin.
+
+Use a separate virtual environment when reproducing this
+evaluation-specific setup.
+
+Check installed dependency consistency with:
+
+```bash
+python -m pip check
+```
+
+An appropriate Jupyter frontend is additionally required
+for interactive notebook execution.
+
+Semantic embedding inference requires additional model
+dependencies, including PyTorch and sentence-transformers,
+and is not executed by the synthetic demonstration.
+
+The regression tests and synthetic notebook were verified
+in the existing evaluation environment. A fresh installation
+of this exact dependency command has not been independently
+verified.
+
+
+## Regression tests
+
+From the repository root:
+
+```bash
+python -m unittest discover -s tests -p "test_evaluate.py" -v
+```
+
+## Synthetic notebook
+
+Execute the notebook cells in order.
+
+All demonstration examples are invented. The synthetic
+demonstration uses 200 resampling iterations, rather
+than the 10,000 iterations specified for the actual
+experimental procedures.
+
+No translation model or semantic embedding model is
+downloaded by the demonstration.
+
+## Research integrity
+
+The statistical family membership describes planned
+comparisons, not current experiment completion status.
+
+Historical planning protocols and authenticated
+experimental records are maintained separately.
+
+This contribution does not establish that all
+provenance, licensing and human evaluation requirements
+have been resolved.
+
+Nonsignificant differences do not establish equivalence.

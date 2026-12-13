@@ -1,0 +1,47 @@
+{
+  "seed": 42,
+  "systems": {
+    "B1": "Pretrained direct",
+    "B2": "English pivot",
+    "E1": "Unfiltered fine-tuning",
+    "E2": "LaBSE >= 0.70 fine-tuning",
+    "E3": "LaBSE >= 0.80 fine-tuning"
+  },
+  "directions": {
+    "fa_ko": "Persian to Korean",
+    "ko_fa": "Korean to Persian"
+  },
+  "bleu": {
+    "fa_ko": "char",
+    "ko_fa": "intl"
+  },
+  "chrf": {
+    "char_order": 6,
+    "word_order": 2,
+    "beta": 2
+  },
+  "labse": {
+    "model": "sentence-transformers/LaBSE",
+    "revision": "836121a0533e5664b21c7aacc5d22951f2b8b25b",
+    "max_seq_length": 256,
+    "normalize_embeddings": true,
+    "batch_size": 32
+  },
+  "statistics": {
+    "bootstrap_iterations": 200,
+    "randomization_iterations": 200,
+    "confidence_level": 0.95,
+    "alpha": 0.05,
+    "correction": "holm",
+    "alternative": "two-sided"
+  },
+  "dataset_version": "synthetic_demo_v1",
+  "dataset_mode": "synthetic_only",
+  "splits": {
+    "in_domain": 4,
+    "cross_domain": 4,
+    "flores_devtest": 4
+  },
+  "cross_domain_corpus": "synthetic",
+  "publication_scope": "Methodology demonstration only. No actual evaluation results."
+}
