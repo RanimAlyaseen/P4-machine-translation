@@ -216,7 +216,7 @@ def main():
                     all_predictions.append((row, prediction or "", elapsed / max(1, len(batch))))
                     if prediction is not None:
                         report["completed_ids"].append(row["sample_id"])
-                    if prediction == "":
+                    if prediction is not None and not prediction.strip():
                         report["empty_output_ids"].append(row["sample_id"])
 
             out_path = output_root / f"{args.experiment}_{direction}_{split.replace('test_', '')}.csv"
