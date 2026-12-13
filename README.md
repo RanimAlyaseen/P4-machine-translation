@@ -695,6 +695,8 @@ and [shared data standards](docs/data_formats.md).
 
 ## 20. Team Responsibilities
 
+Individual contribution records are available in [`contributions/`](contributions/README.md). Teammates should verify and update their own entries.
+
 | Member | Responsibility | Branch |
 |---|---|---|
 | Person 1 | Dataset engineering and quality assurance | `feature/dataset` |
