@@ -65,6 +65,19 @@ On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human�
 
 **LLM protocol as run:** Claude was used through claude.ai in incognito chats, one fresh chat per round (including a fresh round-3 session); items within a round were judged in batches in the same chat rather than one per session. The interface showed the label "Opus 5.5 High"; the backend model version is not available. The [prompt wording](../../docs/claude_judge_prompt.md) was recorded in private experiment notes; the original chat and backend snapshot are unavailable. Jev (`jev-1.13-free` via OpenCode) received one request per item from a runner with simplified, structured instructions rather than the full protocol prompt; independence of provider-side sessions could not be verified.
 
+### Local judge on all 50 pairs
+
+Claude and Jev could only see the 17 FLORES pairs, because the in-domain pairs may not leave the team's machines. To calibrate on every human-labelled pair, Qwen2.5-7B-Instruct (Ollama `qwen2.5:7b-instruct`) was run on the local loopback service only, on all 100 directional items (25 in-domain, 8 WikiMatrix and 17 FLORES pairs per direction), in the same three rounds: original order, swapped order, and original order with the reference. One request per item; temperature 0, seed 42, at most 16 output tokens; output other than A, B, TIE or REVIEW was scored as REVIEW (5 of 300 responses). No human choices or system mapping were shown to it. This run was added on 14 December 2026, after the main analysis, and is exploratory.
+
+| Round 3 vs reader, eligible items | fa→ko | ko→fa |
+|---|---|---|
+| All 50 pairs | 8/34 (κ = 0.073) | 6/36 (κ = 0.046) |
+| In-domain | 3/17 | 0/17 |
+| WikiMatrix | 0/4 | 1/5 |
+| FLORES | 5/13 | 5/14 |
+
+It chose TIE or REVIEW for 72% (fa→ko) and 88% (ko→fa) of round-3 items, and kept the same substantive choice after the candidate swap on 8/19 and 8/14 comparable items. Agreement near chance and low position consistency mean this judge fails calibration; it is reported for completeness and is not used to judge any system. Re-running the 34 FLORES items reproduced an earlier local run on 100 of 102 decisions. Aggregates: [`local_judge/qwen25_all100_aggregate.json`](local_judge/qwen25_all100_aggregate.json); item-level decisions stay private because they carry review IDs.
+
 ## Other contents
 
 | Folder or file | Contents |

@@ -1,0 +1,274 @@
+{
+  "model": "qwen2.5:7b-instruct",
+  "options": {
+    "temperature": 0,
+    "seed": 42,
+    "num_predict": 16,
+    "num_ctx": 2048
+  },
+  "items": 100,
+  "format_failures_by_round": {
+    "1": 2,
+    "2": 2,
+    "3": 1
+  },
+  "determinism_check_vs_earlier_flores_run": {
+    "compared": 102,
+    "identical": 100
+  },
+  "directions": {
+    "fa_ko": {
+      "all_50_pairs": {
+        "pairs": 50,
+        "eligible": 34,
+        "qwen_round3_vs_human_eligible": {
+          "n": 34,
+          "agreed": 8,
+          "agreement": 0.2353,
+          "kappa": 0.0734
+        },
+        "qwen_round3_vs_human_all_items": {
+          "n": 50,
+          "agreed": 11,
+          "agreement": 0.22,
+          "kappa": 0.0488
+        },
+        "swap_consistency": {
+          "comparable": 19,
+          "consistent": 8
+        },
+        "qwen_round3_choices": {
+          "B1": 8,
+          "B2": 6,
+          "TIE": 18,
+          "REVIEW": 18
+        },
+        "human_choices_eligible": {
+          "B1": 12,
+          "B2": 19,
+          "TIE": 3
+        },
+        "qwen_review_rate_round3": 0.36
+      },
+      "in_domain": {
+        "pairs": 25,
+        "eligible": 17,
+        "qwen_round3_vs_human_eligible": {
+          "n": 17,
+          "agreed": 3,
+          "agreement": 0.1765,
+          "kappa": 0.0246
+        },
+        "qwen_round3_vs_human_all_items": {
+          "n": 25,
+          "agreed": 4,
+          "agreement": 0.16,
+          "kappa": 0.0094
+        },
+        "swap_consistency": {
+          "comparable": 11,
+          "consistent": 5
+        },
+        "qwen_round3_choices": {
+          "B1": 5,
+          "B2": 2,
+          "TIE": 7,
+          "REVIEW": 11
+        },
+        "human_choices_eligible": {
+          "B1": 6,
+          "B2": 9,
+          "TIE": 2
+        },
+        "qwen_review_rate_round3": 0.44
+      },
+      "cross_domain": {
+        "pairs": 8,
+        "eligible": 4,
+        "qwen_round3_vs_human_eligible": {
+          "n": 4,
+          "agreed": 0,
+          "agreement": 0.0,
+          "kappa": 0.0
+        },
+        "qwen_round3_vs_human_all_items": {
+          "n": 8,
+          "agreed": 0,
+          "agreement": 0.0,
+          "kappa": -0.2549
+        },
+        "swap_consistency": {
+          "comparable": 2,
+          "consistent": 2
+        },
+        "qwen_round3_choices": {
+          "TIE": 4,
+          "REVIEW": 3,
+          "B2": 1
+        },
+        "human_choices_eligible": {
+          "B1": 2,
+          "B2": 2
+        },
+        "qwen_review_rate_round3": 0.375
+      },
+      "flores_devtest": {
+        "pairs": 17,
+        "eligible": 13,
+        "qwen_round3_vs_human_eligible": {
+          "n": 13,
+          "agreed": 5,
+          "agreement": 0.3846,
+          "kappa": 0.1875
+        },
+        "qwen_round3_vs_human_all_items": {
+          "n": 17,
+          "agreed": 7,
+          "agreement": 0.4118,
+          "kappa": 0.2672
+        },
+        "swap_consistency": {
+          "comparable": 6,
+          "consistent": 1
+        },
+        "qwen_round3_choices": {
+          "B1": 3,
+          "REVIEW": 4,
+          "TIE": 7,
+          "B2": 3
+        },
+        "human_choices_eligible": {
+          "B2": 8,
+          "B1": 4,
+          "TIE": 1
+        },
+        "qwen_review_rate_round3": 0.2353
+      }
+    },
+    "ko_fa": {
+      "all_50_pairs": {
+        "pairs": 50,
+        "eligible": 36,
+        "qwen_round3_vs_human_eligible": {
+          "n": 36,
+          "agreed": 6,
+          "agreement": 0.1667,
+          "kappa": 0.0459
+        },
+        "qwen_round3_vs_human_all_items": {
+          "n": 50,
+          "agreed": 9,
+          "agreement": 0.18,
+          "kappa": 0.0425
+        },
+        "swap_consistency": {
+          "comparable": 14,
+          "consistent": 8
+        },
+        "qwen_round3_choices": {
+          "TIE": 24,
+          "REVIEW": 20,
+          "B1": 1,
+          "B2": 5
+        },
+        "human_choices_eligible": {
+          "B2": 14,
+          "B1": 18,
+          "TIE": 4
+        },
+        "qwen_review_rate_round3": 0.4
+      },
+      "in_domain": {
+        "pairs": 25,
+        "eligible": 17,
+        "qwen_round3_vs_human_eligible": {
+          "n": 17,
+          "agreed": 0,
+          "agreement": 0.0,
+          "kappa": -0.0586
+        },
+        "qwen_round3_vs_human_all_items": {
+          "n": 25,
+          "agreed": 2,
+          "agreement": 0.08,
+          "kappa": -0.0323
+        },
+        "swap_consistency": {
+          "comparable": 8,
+          "consistent": 6
+        },
+        "qwen_round3_choices": {
+          "TIE": 9,
+          "REVIEW": 16
+        },
+        "human_choices_eligible": {
+          "B2": 8,
+          "B1": 7,
+          "TIE": 2
+        },
+        "qwen_review_rate_round3": 0.64
+      },
+      "cross_domain": {
+        "pairs": 8,
+        "eligible": 5,
+        "qwen_round3_vs_human_eligible": {
+          "n": 5,
+          "agreed": 1,
+          "agreement": 0.2,
+          "kappa": 0.0
+        },
+        "qwen_round3_vs_human_all_items": {
+          "n": 8,
+          "agreed": 2,
+          "agreement": 0.25,
+          "kappa": 0.1111
+        },
+        "swap_consistency": {
+          "comparable": 2,
+          "consistent": 0
+        },
+        "qwen_round3_choices": {
+          "TIE": 4,
+          "REVIEW": 2,
+          "B1": 1,
+          "B2": 1
+        },
+        "human_choices_eligible": {
+          "B1": 5
+        },
+        "qwen_review_rate_round3": 0.25
+      },
+      "flores_devtest": {
+        "pairs": 17,
+        "eligible": 14,
+        "qwen_round3_vs_human_eligible": {
+          "n": 14,
+          "agreed": 5,
+          "agreement": 0.3571,
+          "kappa": 0.1923
+        },
+        "qwen_round3_vs_human_all_items": {
+          "n": 17,
+          "agreed": 5,
+          "agreement": 0.2941,
+          "kappa": 0.1392
+        },
+        "swap_consistency": {
+          "comparable": 4,
+          "consistent": 2
+        },
+        "qwen_round3_choices": {
+          "TIE": 11,
+          "B2": 4,
+          "REVIEW": 2
+        },
+        "human_choices_eligible": {
+          "B1": 6,
+          "B2": 6,
+          "TIE": 2
+        },
+        "qwen_review_rate_round3": 0.1176
+      }
+    }
+  }
+}
