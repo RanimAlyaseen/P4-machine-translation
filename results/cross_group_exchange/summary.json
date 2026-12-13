@@ -1,5 +1,5 @@
 {
-  "status": "Tool exchange evidence is partial pending confirmation of the sender and context of the received result; human review of flagged and unflagged examples is pending.",
+  "status": "DSU identified by our team; the received result’s run context and human review of flagged and unflagged examples remain to be confirmed.",
   "our_run_of_received_test": {
     "tool_label": "DSU Cross-Group Check: Translation Completeness & Length/Copy Screen",
     "received_archive_sha256": "be7afadff4281160e6bab162bb8ae630ed4b94b52136f81e7a19c4de50c0f20d",
@@ -357,7 +357,7 @@
     ]
   },
   "received_summary_of_our_test": {
-    "provenance_status": "Received via teammate; group, language direction, system names and exact run context not independently confirmed.",
+    "provenance_status": "Received via teammate; group identified as DSU by our team. The file does not independently identify its sender, language direction, system names or exact run context.",
     "summary": {
       "matched_inputs": true,
       "system_a": {

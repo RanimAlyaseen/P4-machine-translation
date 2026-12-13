@@ -1,6 +1,6 @@
 # Cross-group test exchange — working record
 
-On 13 December 2026, Azza supplied an archive labeled **DSU Cross-Group Check** and a separate aggregate `summary.json` matching the format of our [number and name screening tool](../../cross_group_test/README.md). We ran the supplied DSU tool locally on our Persian↔Korean project. The archived tool itself is not republished here; permission to redistribute another group's code has not been established.
+On 13 December 2026, Azza supplied an archive from the **DSU group**, labeled **DSU Cross-Group Check** and a separate aggregate `summary.json` matching the format of our [number and name screening tool](../../cross_group_test/README.md). We ran the supplied DSU tool locally on our Persian↔Korean project. The archived tool itself is not republished here; permission to redistribute another group's code has not been established.
 
 ## Our run of the received test
 
@@ -12,6 +12,6 @@ All 12 comparisons completed. As an example of the screen's output, for Persian 
 
 ## Summary received for our test
 
-The supplied summary reports 1,012 matched rows for each of two anonymous systems, with 78 and 91 possible number mismatches. It reports **zero name annotations**, so no name-check results are established by this file. The sender's group, language direction, dataset and system A/B identities are not recorded in the summary and remain to be confirmed. The summary alone does not prove the cause or correctness of any flag.
+The supplied summary reports 1,012 matched rows for each of two anonymous systems, with 78 and 91 possible number mismatches. It reports **zero name annotations**, so no name-check results are established by this file. The group is identified as DSU by our team; the summary itself does not identify the sender, language direction, dataset or system A/B identities, so its run context remains to be confirmed. The summary alone does not prove the cause or correctness of any flag.
 
-The exchange is documented as **in progress** until the other group confirms its run context and the team records the exchange. The professor determines bonus eligibility and marks. Do not publish sentence-level examples, IDs or another group's code without applicable permission.
+The exchange is documented as **in progress** until DSU confirms the received summary’s run context and the team records the exchange. The professor determines bonus eligibility and marks. Do not publish sentence-level examples, IDs or another group's code without applicable permission.
