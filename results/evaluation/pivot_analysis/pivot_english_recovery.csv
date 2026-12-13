@@ -1,0 +1,3 @@
+direction,n,pivot_english_chrf_pp,pivot_english_bleu,sentence_chrf_pp_p25,sentence_chrf_pp_median,sentence_chrf_pp_p75,bleu_signature,chrf_signature
+fa_ko,1012,58.71726274103547,34.52288490896239,49.03405147971217,58.5272644772128,67.4647947490608,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.5.1,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1
+ko_fa,1012,52.42327511585647,26.17217126389419,43.203248608661056,52.23363121605499,61.39315360791197,nrefs:1|case:mixed|eff:no|tok:13a|smooth:exp|version:2.5.1,nrefs:1|case:mixed|eff:yes|nc:6|nw:2|space:no|version:2.5.1

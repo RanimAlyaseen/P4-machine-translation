@@ -129,7 +129,7 @@ Details, protocol and caveats: [`results/evaluation`](results/evaluation/README.
 - **Direct vs pivot depends on the test set.**
   - B1 beats B2 on web-mined text in 7 of 8 comparisons.
   - On FLORES, B2 is better: significantly for ko→fa (+1.36 BLEU), not significantly for fa→ko (+0.51).
-  - Why the ranking flips was not tested.
+  - A post-hoc, exploratory test points to FLORES's English origin: the pivot's FLORES advantage is concentrated in the third of sentences where its English intermediate is closest to the FLORES English original (+2.8 BLEU fa→ko, +2.4 ko→fa), and is absent or negative in the worst-recovered third. This is consistent with, but does not prove, the explanation ([analysis](results/evaluation/pivot_analysis/README.md)).
 - **The value of semantic filtering is not established.** No E2 − E1 difference is significant. With one seed per system, and E1 and E2 trained on different sentences, the study can show neither a benefit nor equivalence.
 - **Error types were not quantified.** Reviewer notes give illustrative examples only: meaning shifts, named entities, omissions and register. See [the error analysis](docs/person5_error_analysis.md).
 
