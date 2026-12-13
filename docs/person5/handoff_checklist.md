@@ -12,10 +12,10 @@ Use `NOT STARTED`, `IN PROGRESS`, `BLOCKED`, `READY FOR REVIEW`, or `VERIFIED`. 
 | Human/LLM sharing permissions | BLOCKED | Confirm by dataset, output type and channel |
 | Reviewer availability and consent | BLOCKED | Not confirmed. Confirm through the approved channel; record only anonymous role, consent and broad relevant proficiency if offered |
 | English glosses and reference status | NOT STARTED | All gloss/reference response fields are blank in the supplied packets |
-| Human A/B responses | NOT STARTED | Do not distribute until permission, reviewer availability and consent are confirmed |
+| Human A/B responses | DONE | B1 vs B2, 50 pairs per direction; native Korean and native Persian readers judged in their own language. Aggregates in [results/evaluation](../../results/evaluation/README.md) |
 | B1/B2 automatic diagnostics | IN PROGRESS | Separate selected generation-limit candidates from sampled comparisons |
-| E1/E2 linguistic comparison | BLOCKED | Public run record says training/predictions are complete and Saleh has them; private access, permission and ID alignment remain pending |
-| AI judging / kappa | BLOCKED | Saleh owns; permissions, human decisions and method finalization pending |
+| E1/E2 linguistic comparison | NOT DONE | E1/E2 were not included in human or LLM judging; reported as a limitation |
+| AI judging / kappa | DONE (exploratory) | Saleh's three-round protocol, run by Raneem with Claude and Jev on 17 FLORES pairs per direction; kappa in [results/evaluation](../../results/evaluation/README.md) |
 | Presentation and release | IN PROGRESS | Evidence-bounded outline and claims/limitations checklist prepared in [presentation_notes.md](presentation_notes.md). Final metrics, reviewer results, approved examples and team sign-off remain pending. |
 
 ## Ready-to-execute checklist

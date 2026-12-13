@@ -2,7 +2,7 @@
 
 - **Student ID:** `2309115421`
 - **GitHub:** `azzaalmousli`
-- **Status:** Updated 13 December 2026 from repository records and Azza's current task updates. Reviewer-dependent work is still in progress; this entry does not claim human evaluation is complete.
+- **Status:** Updated 13 December 2026 from repository records and Azza's current task updates. The reviewer round is complete; see Remaining work for what is still open.
 
 ## Completed and documented
 
@@ -13,8 +13,8 @@
 
 ## Remaining work
 
-- Confirm that Persian–English and Korean–English reviewers are available and consent to participate, then deliver only each person's language packet through an approved private route. The supplied response fields are blank, so no reviewer judgments have been collected yet.
-- After the review, compare independent English glosses, retain uncertain reference cases with reasons, transfer responses into Saleh's original forms, and send the forms and reference concerns privately to Saleh. Keep the hidden system mapping out of reviewer materials.
+- Coordinated the reviewers: Persian–English and Korean–English readers wrote the English glosses, and native Persian and native Korean readers made the blinded A/B choices in their own language. The completed forms were returned privately to Saleh.
+- Filled the 100 reference-gloss fields by linking each item to the opposite-direction reviewer's source gloss, and prepared clarification sheets for the 26 references marked uncertain.
 - Complete the sample-based linguistic error analysis only after authorized access to the necessary outputs and reviewer evidence. Finalize presentation findings after Saleh signs off the automated evaluation and the human-review results are available.
 
 The [Person 5 handoff documentation](../docs/person5/README.md) and [checklist](../docs/person5/handoff_checklist.md) track the current work. The contribution record should be updated again when the reviewer and analysis tasks are complete.

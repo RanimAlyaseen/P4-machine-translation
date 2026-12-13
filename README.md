@@ -802,7 +802,7 @@ Provisional, dependent on resources, licensing and pipeline verification.
 - [x] Complete a matched sampled-input speed benchmark; see [method and limitations](docs/matched_speed_benchmark.md).
 - [x] Prepare and merge an offline cross-group screening test; run the received test locally. The [exchange record](results/cross_group_exchange/README.md) includes DSU’s confirmed run context; human review of screening flags remains pending.
 - [ ] Complete and verify E1/E2 quality metrics, paired statistical comparisons and the final Holm correction.
-- [ ] Complete and document the three-round LLM judge and human calibration, or disclose the approved fallback and its limitations.
+- [x] Human B1 vs B2 preferences (one native reader per direction) and a 17-pair FLORES LLM-judge pilot (Claude, Jev; three rounds) are documented in [results/evaluation](results/evaluation/README.md). E1/E2 were not judged.
 - [ ] Complete reviewer/reference checks and linguistic error analysis.
 - [ ] Resolve applicable source-rights, sharing and licensing questions; no public sentence-level data or checkpoint release is authorized.
 - [ ] Train E3 if resources permit; it has not been run and is not required to represent E1/E2 as complete.

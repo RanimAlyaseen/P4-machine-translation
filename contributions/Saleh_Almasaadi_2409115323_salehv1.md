@@ -80,8 +80,8 @@ This contribution concerns evaluation implementation, analysis, verification and
 
 ## Remaining limitations
 
-- Final human evaluation and human-AI agreement analysis remain pending.
-- External LLM judging requires explicit authorization.
+- Human B1 vs B2 preferences are complete. Human–LLM agreement is exploratory: Raneem ran this protocol with Claude and Jev on 17 FLORES pairs per direction (see [results/evaluation](../results/evaluation/README.md)).
+- In-domain items were not sent to external LLMs because their redistribution rights are unconfirmed.
 - Optional E3 experiments are not included in the completed mandatory evaluation.
 - Some checkpoint, inference and dataset provenance checks remain unresolved.
 - Dataset licensing and publication permissions require confirmation.

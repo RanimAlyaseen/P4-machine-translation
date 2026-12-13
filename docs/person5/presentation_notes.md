@@ -39,7 +39,7 @@ The supplied blinded forms contain 50 pairs and 100 directional items. The packe
 
 ### 7. Limitations and next steps (about 30 seconds)
 
-One seed per trained condition, a small number of validation epochs, finite test domains, unresolved source-rights/sharing clearance and pending human calibration limit the conclusions. Next: complete final per-direction/per-domain metrics with Saleh, resolve review permissions and reviewer availability, finish the blind review and reference checks, then add only supported aggregate findings and cleared examples.
+One seed per trained condition, a small number of validation epochs, finite test domains, unresolved source-rights/sharing clearance, one human reader per direction and a 17-pair LLM-judge pilot limit the conclusions. Final metrics, human preferences and judge agreement are in [results/evaluation](../../results/evaluation/README.md).
 
 ## Public claims supported now
 
