@@ -1,7 +1,7 @@
 # Raneem Alyaseen — fine-tuning, reproducibility and speed
 
-**Student ID:** `2309115360`
-**GitHub:** `RanimAlyaseen`
+- **Student ID:** `2309115360`
+- **GitHub:** `RanimAlyaseen`
 
 ## Fine-tuning and predictions
 

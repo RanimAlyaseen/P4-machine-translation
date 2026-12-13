@@ -1,7 +1,7 @@
 # Muhammet Çelik — baseline models
 
-**Student ID:** `2509011060`
-**GitHub:** `MuhammetGoksenin`
+- **Student ID:** `2509011060`
+- **GitHub:** `MuhammetGoksenin`
 **Status:** Draft assembled from repository evidence; please review.
 
 ## Documented work
