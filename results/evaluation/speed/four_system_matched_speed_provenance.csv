@@ -1,0 +1,6 @@
+artifact_type,artifact_label,status
+evaluation_input,in_domain,HASH_MATCH
+evaluation_input,cross_domain,HASH_MATCH
+evaluation_input,flores_devtest,HASH_MISMATCH_UNRESOLVED
+adapter,E1,REPORTED_HASH_MATCH
+adapter,E2,REPORTED_HASH_MATCH

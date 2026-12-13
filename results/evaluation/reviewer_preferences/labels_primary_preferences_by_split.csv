@@ -1,0 +1,7 @@
+direction,split,B1,B2,TIE,REVIEW,TOTAL
+fa_ko,in_domain,6,9,2,0,17
+fa_ko,cross_domain,2,2,0,0,4
+fa_ko,flores_devtest,4,8,1,0,13
+ko_fa,in_domain,7,8,2,0,17
+ko_fa,cross_domain,5,0,0,0,5
+ko_fa,flores_devtest,6,6,2,0,14

@@ -1,0 +1,7 @@
+comparison,lexical_comparisons,positive_lexical_effects,negative_lexical_effects,zero_lexical_effects,holm_significant_positive,holm_significant_negative,holm_nonsignificant,positive_semantic_effects,negative_semantic_effects
+B2-B1,12,4,8,0,2,7,3,2,10
+E1-B1,12,10,2,0,6,0,6,12,0
+E2-B1,12,11,1,0,7,0,5,12,0
+E2-E1,12,8,4,0,0,0,12,11,1
+E1-B2,12,8,4,0,8,0,4,10,2
+E2-B2,12,8,4,0,8,0,4,10,2

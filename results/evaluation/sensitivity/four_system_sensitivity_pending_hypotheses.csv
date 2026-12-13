@@ -1,0 +1,9 @@
+hypothesis_id,family,comparison,direction,split,metric,status
+optional_chrf_pp__E3-E1__fa_ko__in_domain,optional_chrf_pp,E3-E1,fa_ko,in_domain,chrF++,PENDING_SYSTEM_RESULTS
+optional_chrf_pp__E3-E1__ko_fa__in_domain,optional_chrf_pp,E3-E1,ko_fa,in_domain,chrF++,PENDING_SYSTEM_RESULTS
+optional_chrf_pp__E3-E2__fa_ko__in_domain,optional_chrf_pp,E3-E2,fa_ko,in_domain,chrF++,PENDING_SYSTEM_RESULTS
+optional_chrf_pp__E3-E2__ko_fa__in_domain,optional_chrf_pp,E3-E2,ko_fa,in_domain,chrF++,PENDING_SYSTEM_RESULTS
+optional_bleu__E3-E1__fa_ko__in_domain,optional_bleu,E3-E1,fa_ko,in_domain,BLEU,PENDING_SYSTEM_RESULTS
+optional_bleu__E3-E1__ko_fa__in_domain,optional_bleu,E3-E1,ko_fa,in_domain,BLEU,PENDING_SYSTEM_RESULTS
+optional_bleu__E3-E2__fa_ko__in_domain,optional_bleu,E3-E2,fa_ko,in_domain,BLEU,PENDING_SYSTEM_RESULTS
+optional_bleu__E3-E2__ko_fa__in_domain,optional_bleu,E3-E2,ko_fa,in_domain,BLEU,PENDING_SYSTEM_RESULTS

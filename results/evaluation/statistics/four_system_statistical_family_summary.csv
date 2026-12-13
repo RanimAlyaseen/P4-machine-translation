@@ -1,0 +1,3 @@
+metric,hypotheses,raw_significant,holm_significant,holm_nonsignificant
+bleu,36,24,19,17
+chrf_pp,36,23,19,17

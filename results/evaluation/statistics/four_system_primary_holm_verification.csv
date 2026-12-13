@@ -1,0 +1,3 @@
+metric,family_size,raw_significant,holm_significant,maximum_adjustment_error
+bleu,36,24,19,0.0
+chrf_pp,36,23,19,0.0

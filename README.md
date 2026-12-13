@@ -5,7 +5,7 @@
 **Presentation:** December 14, 2026  
 **Dataset version:** RC3 corrected release (restricted research use; based on RC2)
 
-> **Current status (13 December 2026):** RC3 dataset correction and the B1/B2 baseline runs are complete. E1/E2 bidirectional LoRA training and their test predictions are complete; E3 has not been trained. A matched sampled-input speed benchmark is complete. Final E1/E2 quality evaluation, statistical comparisons, reviewer/LLM judging, and presentation remain pending verification and completion. See the [RC3 release record](docs/rc3/README.md), [training run record](docs/rc3_training_run_results.md), [baseline record](results/baselines/README.md), and [speed benchmark](docs/matched_speed_benchmark.md). Historical RC2 statistics and the preliminary baseline tables below retain their original scope; they are not the final evaluation.
+> **Current status (13 December 2026):** RC3 dataset correction and the B1/B2 baseline runs are complete. E1/E2 bidirectional LoRA training and their test predictions are complete; E3 has not been trained. A matched sampled-input speed benchmark is complete. The final four-system evaluation (BLEU, chrF++, LaBSE, paired bootstrap/randomization tests with Holm correction, sensitivity analysis) is complete; aggregate results are in [results/evaluation](results/evaluation/README.md). Fine-tuning gives significant in-domain gains over B1 in both directions, but not on FLORES Persian→Korean; on FLORES the English pivot remains the best observed system. B1 vs B2 human preferences come from target-language readers (one per direction), with references checked via English glosses. A 17-pair FLORES LLM-judge pilot (Claude, Jev) gives exploratory human–LLM agreement. No human or LLM judge has been applied to E1/E2. See the [RC3 release record](docs/rc3/README.md), [training run record](docs/rc3_training_run_results.md), [baseline record](results/baselines/README.md), and [speed benchmark](docs/matched_speed_benchmark.md). Historical RC2 statistics and the preliminary baseline tables below retain their original scope; they are not the final evaluation.
 
 [Submission readiness audit (13 December 2026)](docs/SUBMISSION_READINESS_2026-12-13.md)
 
@@ -238,8 +238,8 @@ Pivot:  Persian ↔ English ↔ Korean
 |---|---|---|
 | B1 | Pretrained NLLB direct | Final baseline predictions completed in both directions on three frozen test sets |
 | B2 | Pretrained NLLB English pivot | Final baseline predictions completed in both directions; intermediate English saved privately |
-| E1 | Fine-tuning without semantic filtering | RC3 bidirectional training and test predictions complete; final quality evaluation pending |
-| E2 | Fine-tuning on similarity >= 0.70 | RC3 bidirectional training and test predictions complete; final quality evaluation pending |
+| E1 | Fine-tuning without semantic filtering | Trained and evaluated; see [results/evaluation](results/evaluation/README.md) |
+| E2 | Fine-tuning on similarity >= 0.70 | Trained and evaluated; see [results/evaluation](results/evaluation/README.md) |
 | E3 | Fine-tuning on similarity >= 0.80 | Dataset prepared; training not performed |
 
 ### Historical RC2 training-subset statistics
@@ -335,7 +335,7 @@ The unadjusted fa→ko BLEU bootstrap interval narrowly excludes zero, but its r
 - Statistical: paired intervals, significance tests, multiplicity correction and sentence-level win/tie/loss.
 - Computational: throughput, inference time, training duration, GPU memory and hardware/software configuration.
 
-The completed predictions use matching evaluation IDs for all four systems. The final E1/E2 quality metrics, paired tests and final Holm correction remain pending verification; do not treat the preliminary dev results above as final test scores. Historical baseline and fine-tuned predictions used different precision and hardware, which is a quality-comparison limitation. A separate [matched speed benchmark](docs/matched_speed_benchmark.md) was completed on a sample; it is not a quality evaluation.
+The completed predictions use matching evaluation IDs for all four systems. Final E1/E2 test metrics, paired tests and Holm-corrected results are in [results/evaluation](results/evaluation/README.md); the preliminary dev results above are not final test scores. Historical baseline and fine-tuned predictions used different precision and hardware, which is a quality-comparison limitation. A separate [matched speed benchmark](docs/matched_speed_benchmark.md) was completed on a sample; it is not a quality evaluation.
 
 ## 15. Research Evidence
 
@@ -477,14 +477,13 @@ sanitized notebooks has not been independently tested.
 
 | Notebook | Purpose | Status |
 |---|---|---|
-| `01_Georgian_Vietnamese_Feasibility.ipynb` | Comparative language-pair feasibility | Historical investigation; integration pending |
 | `02_Persian_Korean_Feasibility.ipynb` | Persian-Korean feasibility and preliminary baselines | Available |
 | `03_Dataset_Preparation.ipynb` | RC2 dataset preparation and independent verification | Completed; sanitized and approved |
 | `04_Fresh_Runtime_Reproduction.ipynb` | Fresh CPU reproduction and downloader correction | Completed; sanitized and approved |
 
 ### Experimental work
 
-Final B1/B2 baseline runs and E1/E2 training/prediction runs have been completed. Final cross-system evaluation, statistical comparisons, human/LLM judging and linguistic analysis remain to be completed or independently verified. Consult [baseline records](results/baselines/README.md) and the [training run record](docs/rc3_training_run_results.md); do not assume unfinished notebooks or final results exist.
+Final B1/B2 baseline runs and E1/E2 training/prediction runs have been completed. Final four-system evaluation and statistical comparisons are in [results/evaluation](results/evaluation/README.md). Human B1 vs B2 preferences are complete. A Claude + Jev LLM-judge pilot covers 17 FLORES pairs per direction (B1 vs B2), and no judge has been applied to E1/E2. Consult [baseline records](results/baselines/README.md) and the [training run record](docs/rc3_training_run_results.md); do not assume unfinished notebooks or final results exist.
 
 ### Notebook verification
 
@@ -703,8 +702,8 @@ Individual contribution records are available in [`contributions/`](contribution
 |---|---|---|
 | Person 1 | Dataset engineering and quality assurance | `feature/dataset` |
 | Person 2 | Baseline models | `feature/baselines` |
-| Person 3 — Raneem | Fine-tuning, predictions and matched speed benchmark | [Merged training PR](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/25) |
-| Person 4 — Saleh | Evaluation, LLM judging and statistical analysis | Evaluation work pending final verification |
+| Person 3 — Raneem | Fine-tuning, predictions, matched speed benchmark and LLM judge runs (Claude, Jev; 17 FLORES pairs) | [Merged training PR](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/25) |
+| Person 4 — Saleh | Evaluation, judging protocol and statistical analysis | Four-system evaluation and statistics complete; three-round judging protocol prepared |
 | Person 5 — Azza | Reviewer coordination, reference checks and linguistic analysis | [Reviewer handoff PR](https://github.com/tasneemzouhair-coder/P4-machine-translation/pull/23) remains open |
 
 Raneem and Azza exchanged the fine-tuning and reviewer responsibilities. Historical branch names and original issue assignments may not reflect the current handoff.
@@ -841,7 +840,7 @@ Private training histories, checkpoints, test predictions and reviewer files are
   may influence experimental outcomes.
 - Higher training-set similarity does not establish
   improved downstream translation performance.
-- E1/E2 each used one training seed; E3 has not been trained, and E1/E2 test-quality comparisons remain pending verification.
+- E1/E2 each used one training seed; E3 has not been trained. E1/E2 gains are concentrated in-domain; no E2−E1 difference survives Holm correction.
 
 ### Leakage prevention
 
