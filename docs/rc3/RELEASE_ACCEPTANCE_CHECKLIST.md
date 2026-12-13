@@ -44,7 +44,7 @@
 - [ ] Training preflight.
 - [ ] Fine-tuning execution.
 - [ ] Model evaluation.
-- [ ] Human calibration and linguistic evaluation.
+- [x] Human calibration (B1 vs B2, one native reader per direction; exploratory human–LLM agreement on 17 FLORES pairs). Systematic linguistic error analysis remains limited.
 
 The unresolved requirements must not be represented
 as completed merely because the technical dataset

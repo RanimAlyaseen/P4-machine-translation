@@ -1,5 +1,7 @@
 # Person 4 handoff — current fine-tuning state
 
+> **Status update (13 December 2026):** this is a historical handoff. E1/E2 training, predictions and the final four-system evaluation are complete; see [results/evaluation](../results/evaluation/README.md).
+
 ## Completed local smoke evidence
 
 - **Bidirectional LoRA smoke:** E1 and E2 each trained 8 pairs expanded to 16 directional examples for 1 epoch on CPU, using the same method and config. Both started independently from `facebook/nllb-200-distilled-600M` revision `f8d333a098d19b4fd9a8b18f94170487ad3f821d`.

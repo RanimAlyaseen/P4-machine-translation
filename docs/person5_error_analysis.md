@@ -1,6 +1,6 @@
 # Person 5: initial baseline error analysis
 
-This is a starting diagnostic screen for the submitted NLLB-200 B1 direct and B2 English-pivot predictions. Human evaluation and linguistic error categories remain outstanding. E1/E2 training/predictions are complete according to the public RC3 run record, but Person 5 has not received authorized private outputs or checked their IDs for analysis. See issue #20. The private source sentences, references, predictions, candidate IDs and reviewer mapping are not included.
+This is a starting diagnostic screen for the submitted NLLB-200 B1 direct and B2 English-pivot predictions. Update: human B1 vs B2 preferences are now complete (see [results/evaluation](../results/evaluation/README.md)); systematic linguistic error categories remain outstanding. E1/E2 training/predictions are complete according to the public RC3 run record, but Person 5 has not received authorized private outputs or checked their IDs for analysis. See issue #20. The private source sentences, references, predictions, candidate IDs and reviewer mapping are not included.
 
 ## Scope and result
 
