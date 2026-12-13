@@ -56,6 +56,8 @@ chrF++ follows the same pattern ([headline table](results/evaluation/headline_fi
 
 This project investigates bidirectional Persian–Korean machine translation using NLLB-200, comparing direct translation, English-pivot translation and quality-aware fine-tuning.
 
+**Why this pair matters.** Persian is spoken in Iran, Afghanistan (as Dari) and Tajikistan (as Tajik); Korean in South and North Korea. The two languages meet in trade (Korean electronics, cars and engineering firms with Iranian partners), in study and work abroad, and in media: Korean television dramas have drawn large audiences in Iran. Yet there are few Persian–Korean translators and little directly aligned text, so many translation systems go through English. Each English step can lose information that one language marks and the other needs, such as Korean politeness levels, Persian formal and informal address, or names and numbers. This project measures whether translating directly between the two languages does better than going through English, and whether a small fine-tune on Persian–Korean data improves the direct route.
+
 **Primary research question:** Can quality-aware direct fine-tuning approach or exceed English-pivot translation quality while retaining the computational advantages of direct translation?
 
 ## 2. Research Questions
