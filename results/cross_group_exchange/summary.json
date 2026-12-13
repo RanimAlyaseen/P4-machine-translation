@@ -1,0 +1,420 @@
+{
+  "status": "DSU confirmed the received result’s run context; human review of flagged and unflagged examples remains pending.",
+  "our_run_of_received_test": {
+    "tool_label": "DSU Cross-Group Check: Translation Completeness & Length/Copy Screen",
+    "received_archive_sha256": "be7afadff4281160e6bab162bb8ae630ed4b94b52136f81e7a19c4de50c0f20d",
+    "script_sha256": "fb0a8b532731822e0b4c48ea069a425772fdbb6b9a3e41190f61c3439aac6804",
+    "run_scope": "B1 vs B2 and E1 vs E2 on frozen test sets in each direction",
+    "comparisons": [
+      {
+        "comparison": "B1_vs_B2__fa_ko__in_domain",
+        "system_a": "B1",
+        "system_b": "B2",
+        "direction": "fa_ko",
+        "split": "in_domain",
+        "summary": {
+          "system_a": {
+            "total_items": 1551,
+            "flagged_items": 21,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 18,
+            "too_long_ratio": 3
+          },
+          "system_b": {
+            "total_items": 1551,
+            "flagged_items": 26,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 22,
+            "too_long_ratio": 4
+          },
+          "comparison": {
+            "identical_predictions": 145,
+            "large_length_divergence_items": 40
+          }
+        }
+      },
+      {
+        "comparison": "E1_vs_E2__fa_ko__in_domain",
+        "system_a": "E1",
+        "system_b": "E2",
+        "direction": "fa_ko",
+        "split": "in_domain",
+        "summary": {
+          "system_a": {
+            "total_items": 1551,
+            "flagged_items": 15,
+            "empty_prediction": 5,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 6,
+            "too_long_ratio": 4
+          },
+          "system_b": {
+            "total_items": 1551,
+            "flagged_items": 7,
+            "empty_prediction": 2,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 3,
+            "too_long_ratio": 2
+          },
+          "comparison": {
+            "identical_predictions": 849,
+            "large_length_divergence_items": 16
+          }
+        }
+      },
+      {
+        "comparison": "B1_vs_B2__ko_fa__in_domain",
+        "system_a": "B1",
+        "system_b": "B2",
+        "direction": "ko_fa",
+        "split": "in_domain",
+        "summary": {
+          "system_a": {
+            "total_items": 1551,
+            "flagged_items": 17,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 1,
+            "too_long_ratio": 16
+          },
+          "system_b": {
+            "total_items": 1551,
+            "flagged_items": 21,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 21
+          },
+          "comparison": {
+            "identical_predictions": 99,
+            "large_length_divergence_items": 219
+          }
+        }
+      },
+      {
+        "comparison": "E1_vs_E2__ko_fa__in_domain",
+        "system_a": "E1",
+        "system_b": "E2",
+        "direction": "ko_fa",
+        "split": "in_domain",
+        "summary": {
+          "system_a": {
+            "total_items": 1551,
+            "flagged_items": 15,
+            "empty_prediction": 3,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 12
+          },
+          "system_b": {
+            "total_items": 1551,
+            "flagged_items": 10,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 10
+          },
+          "comparison": {
+            "identical_predictions": 893,
+            "large_length_divergence_items": 34
+          }
+        }
+      },
+      {
+        "comparison": "B1_vs_B2__fa_ko__cross_domain",
+        "system_a": "B1",
+        "system_b": "B2",
+        "direction": "fa_ko",
+        "split": "cross_domain",
+        "summary": {
+          "system_a": {
+            "total_items": 500,
+            "flagged_items": 1,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 1,
+            "too_long_ratio": 0
+          },
+          "system_b": {
+            "total_items": 500,
+            "flagged_items": 4,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 4,
+            "too_long_ratio": 0
+          },
+          "comparison": {
+            "identical_predictions": 40,
+            "large_length_divergence_items": 8
+          }
+        }
+      },
+      {
+        "comparison": "E1_vs_E2__fa_ko__cross_domain",
+        "system_a": "E1",
+        "system_b": "E2",
+        "direction": "fa_ko",
+        "split": "cross_domain",
+        "summary": {
+          "system_a": {
+            "total_items": 500,
+            "flagged_items": 1,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 1,
+            "too_long_ratio": 0
+          },
+          "system_b": {
+            "total_items": 500,
+            "flagged_items": 1,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 1,
+            "too_long_ratio": 0
+          },
+          "comparison": {
+            "identical_predictions": 273,
+            "large_length_divergence_items": 2
+          }
+        }
+      },
+      {
+        "comparison": "B1_vs_B2__ko_fa__cross_domain",
+        "system_a": "B1",
+        "system_b": "B2",
+        "direction": "ko_fa",
+        "split": "cross_domain",
+        "summary": {
+          "system_a": {
+            "total_items": 500,
+            "flagged_items": 5,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 5
+          },
+          "system_b": {
+            "total_items": 500,
+            "flagged_items": 2,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 2
+          },
+          "comparison": {
+            "identical_predictions": 18,
+            "large_length_divergence_items": 48
+          }
+        }
+      },
+      {
+        "comparison": "E1_vs_E2__ko_fa__cross_domain",
+        "system_a": "E1",
+        "system_b": "E2",
+        "direction": "ko_fa",
+        "split": "cross_domain",
+        "summary": {
+          "system_a": {
+            "total_items": 500,
+            "flagged_items": 3,
+            "empty_prediction": 1,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 2
+          },
+          "system_b": {
+            "total_items": 500,
+            "flagged_items": 3,
+            "empty_prediction": 1,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 2
+          },
+          "comparison": {
+            "identical_predictions": 279,
+            "large_length_divergence_items": 8
+          }
+        }
+      },
+      {
+        "comparison": "B1_vs_B2__fa_ko__flores_devtest",
+        "system_a": "B1",
+        "system_b": "B2",
+        "direction": "fa_ko",
+        "split": "flores_devtest",
+        "summary": {
+          "system_a": {
+            "total_items": 1012,
+            "flagged_items": 2,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 2,
+            "too_long_ratio": 0
+          },
+          "system_b": {
+            "total_items": 1012,
+            "flagged_items": 7,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 7,
+            "too_long_ratio": 0
+          },
+          "comparison": {
+            "identical_predictions": 7,
+            "large_length_divergence_items": 7
+          }
+        }
+      },
+      {
+        "comparison": "E1_vs_E2__fa_ko__flores_devtest",
+        "system_a": "E1",
+        "system_b": "E2",
+        "direction": "fa_ko",
+        "split": "flores_devtest",
+        "summary": {
+          "system_a": {
+            "total_items": 1012,
+            "flagged_items": 5,
+            "empty_prediction": 2,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 3,
+            "too_long_ratio": 0
+          },
+          "system_b": {
+            "total_items": 1012,
+            "flagged_items": 3,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 3,
+            "too_long_ratio": 0
+          },
+          "comparison": {
+            "identical_predictions": 335,
+            "large_length_divergence_items": 3
+          }
+        }
+      },
+      {
+        "comparison": "B1_vs_B2__ko_fa__flores_devtest",
+        "system_a": "B1",
+        "system_b": "B2",
+        "direction": "ko_fa",
+        "split": "flores_devtest",
+        "summary": {
+          "system_a": {
+            "total_items": 1012,
+            "flagged_items": 2,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 2
+          },
+          "system_b": {
+            "total_items": 1012,
+            "flagged_items": 1,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 1
+          },
+          "comparison": {
+            "identical_predictions": 4,
+            "large_length_divergence_items": 69
+          }
+        }
+      },
+      {
+        "comparison": "E1_vs_E2__ko_fa__flores_devtest",
+        "system_a": "E1",
+        "system_b": "E2",
+        "direction": "ko_fa",
+        "split": "flores_devtest",
+        "summary": {
+          "system_a": {
+            "total_items": 1012,
+            "flagged_items": 2,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 2
+          },
+          "system_b": {
+            "total_items": 1012,
+            "flagged_items": 4,
+            "empty_prediction": 0,
+            "unchanged_source_copy": 0,
+            "too_short_ratio": 0,
+            "too_long_ratio": 4
+          },
+          "comparison": {
+            "identical_predictions": 341,
+            "large_length_divergence_items": 18
+          }
+        }
+      }
+    ]
+  },
+  "received_summary_of_our_test": {
+    "provenance_status": "Received via teammate; DSU subsequently confirmed direction, dataset and systems. These details are not encoded in the original summary itself.",
+    "summary": {
+      "matched_inputs": true,
+      "system_a": {
+        "rows_checked": 1012,
+        "rows_flagged": 78,
+        "flag_counts": {
+          "NUMBER_MISMATCH": 78
+        },
+        "annotations_provided": 0,
+        "important": "Flags indicate possible issues requiring human review, not proven errors."
+      },
+      "system_b": {
+        "rows_checked": 1012,
+        "rows_flagged": 91,
+        "flag_counts": {
+          "NUMBER_MISMATCH": 91
+        },
+        "annotations_provided": 0,
+        "important": "Flags indicate possible issues requiring human review, not proven errors."
+      },
+      "important": "Flag counts are screening signals, not translation quality scores."
+    },
+    "run_context_confirmed_by_dsu": {
+      "direction": "Chinese → Turkish (zh → tr)",
+      "dataset": "FLORES+ devtest",
+      "sentence_count": 1012,
+      "system_a": {
+        "dsu_label": "B1",
+        "model": "m2m100_direct",
+        "beam_size": 4
+      },
+      "system_b": {
+        "dsu_label": "B2",
+        "model": "nllb_direct",
+        "beam_size": 4
+      },
+      "label_note": "DSU B1/B2 labels identify DSU models and differ from our project labels."
+    }
+  },
+  "limitations": [
+    "Flags are screening signals, not proven errors or quality scores.",
+    "Character length ratios across different scripts can produce false flags.",
+    "The received summary states zero annotations; names were not tested in that run.",
+    "No human review of flagged or unflagged items is claimed here.",
+    "No source text, predictions, sample IDs, or per-item diagnostics are included."
+  ],
+  "dsu_project_context": {
+    "source": "Class-sheet screenshot provided by team member",
+    "language_pair": "Simplified Chinese–Turkish",
+    "datasets": "FLORES+ dev and devtest; team-authored diagnostic sentences",
+    "systems_listed": [
+      "NLLB direct",
+      "NLLB pivot",
+      "M2M100 direct",
+      "M2M100 pivot",
+      "OPUS pivot"
+    ],
+    "limitation": "Project information from class-sheet screenshot; received summary run context separately confirmed by DSU."
+  }
+}
