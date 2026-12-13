@@ -1046,7 +1046,7 @@ SciPy, scikit-learn, Matplotlib, Git and GitHub.
 | SacreBLEU | 2.5.1 | 2.5.1 |
 | Random seed | 42 | 42 |
 
-The project requirements file pins 19 unique dependencies. PyTorch is installed separately for the intended hardware environment.
+The project requirements file pins 20 unique dependencies. PyTorch is installed separately for the intended hardware environment.
 
 The original GPU runtime completed both smoke-mode
 and standard-mode dataset preparation.
