@@ -12,10 +12,10 @@ All 12 comparisons completed. As an example of the screen's output, for Persian 
 
 ## DSU project context
 
-According to the class-sheet screenshot supplied by our team, DSU’s project evaluates Simplified Chinese–Turkish translation using FLORES+ dev and devtest and team-authored diagnostic sentences. It lists NLLB and M2M100 direct and pivot systems and an OPUS pivot system. This describes their project; the screenshot does not establish which direction, dataset or systems produced the received summary.
+According to the class-sheet screenshot supplied by our team, DSU’s project evaluates Simplified Chinese–Turkish translation using FLORES+ dev and devtest and team-authored diagnostic sentences. It lists NLLB and M2M100 direct and pivot systems and an OPUS pivot system. DSU subsequently confirmed the specific run described below.
 
 ## Summary received for our test
 
-The supplied summary reports 1,012 matched rows for each of two anonymous systems, with 78 and 91 possible number mismatches. It reports **zero name annotations**, so no name-check results are established by this file. The group is identified as DSU by our team; the summary itself does not identify the sender, language direction, dataset or system A/B identities, so its run context remains to be confirmed. The summary alone does not prove the cause or correctness of any flag.
+DSU confirmed that they ran our test on their **Chinese → Turkish** outputs for the **1,012 FLORES+ devtest sentences**. Their system A (their B1) was **M2M100 direct, beam 4**; their system B (their B2) was **NLLB direct, beam 4**. These B1/B2 labels refer to DSU’s systems, not our Persian–Korean systems. The received summary reports 78 and 91 possible number mismatches for A and B respectively. It reports **zero name annotations**, so no name-check results are established by this file. Run context comes from DSU’s confirmation; the JSON itself does not record it. The summary alone does not prove the cause or correctness of any flag.
 
-The exchange is documented as **in progress** until DSU confirms the received summary’s run context and the team records the exchange. The professor determines bonus eligibility and marks. Do not publish sentence-level examples, IDs or another group's code without applicable permission.
+DSU confirmed the received summary’s run context. Human review of flagged and unflagged examples remains pending. The professor determines bonus eligibility and marks. Do not publish sentence-level examples, IDs or another group's code without applicable permission.
