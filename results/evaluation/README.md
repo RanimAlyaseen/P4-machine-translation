@@ -57,6 +57,8 @@ These counts compare B1 vs B2 only, on a 50-pair sample in both directions (100 
 | fa→ko | 12 | 19 | 3 |
 | ko→fa | 18 | 14 | 4 |
 
+A two-sided exact sign test on the decisive items (ties excluded, p = 0.5 under no preference) gives p = 0.28 for fa→ko (19 B2 vs 12 B1) and p = 0.60 for ko→fa (18 B1 vs 14 B2). Neither reader's preference is statistically significant; the directions lean opposite ways, but with 31–32 decisive items and one reader each, this is a lean rather than evidence of a real preference. The test was added on 14 December 2026, after the main analysis, and uses only the counts above.
+
 On the 17 FLORES pairs also judged by LLMs (round 3, with reference), the human–Claude agreement was 11/13 (84.6%, κ = 0.737) for fa→ko and 10/14 (71.4%, κ = 0.563) for ko→fa. Human–Jev agreement was 7/13 (53.8%, κ = 0.124) and 7/14 (50.0%, κ = 0.155). Both judges are scored on the same eligible items (VALID references, REVIEW excluded, ties kept), with labels decoded to B1/B2/TIE; Saleh independently verified these figures. These figures are exploratory, given the small sample and the single human rater. E1 and E2 were not included in any human or LLM judging.
 
 **Position consistency (round 1 vs swapped round 2, substantive decisions only; REVIEW is not a preference):** Claude 16/17 (94.1%) fa→ko and 13/17 (76.5%) ko→fa, with all 34 items comparable. Jev 8/16 (50.0%) fa→ko and 7/8 (87.5%) ko→fa, with 24 of 34 items comparable.

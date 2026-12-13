@@ -106,6 +106,7 @@ E2 takes 37.2% less time than the pivot (about 1.59× the throughput). The E1/E2
 - **Native readers**, one per target language, compared B1 and B2 on a 70-item primary subset (B1 / B2 / tie):
   - Persian → Korean, judged by the Korean reader: 12 / 19 / 3, preferring B2.
   - Korean → Persian, judged by the Persian reader: 18 / 14 / 4, preferring B1.
+  - Neither preference is significant (exact sign test, ties excluded: p = 0.28 and p = 0.60).
 - **LLM-judge pilot**, 17 FLORES pairs per direction, agreement with the human choices on eligible items:
 
   | Judge | fa→ko | ko→fa |
