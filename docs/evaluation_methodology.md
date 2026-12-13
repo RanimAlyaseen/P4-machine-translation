@@ -114,10 +114,38 @@ not by themselves establish historical inference-time provenance.
 
 Repeat with each system, direction and split to score other conditions;
 consult `python scripts/evaluate.py score --help` and `compare --help`.
-The private statistical aggregation and figure production sequence has not
-been fully reproduced from these individual commands. The complete pipeline,
-semantic model inference and final Holm-family assembly should not be claimed
-as independently reproduced solely on the basis of this example.
+## Rebuilding the lexical results tables
+
+`scripts/assemble_evaluation.py` rebuilds the lexical tables in one run from
+the frozen references and the 24 saved prediction files, using only the
+functions in `scripts/evaluate.py` and the settings in
+`configs/evaluation_rc3_reproduction.json`:
+
+```powershell
+python scripts/assemble_evaluation.py --config configs/evaluation_rc3_reproduction.json --references-dir PATH_TO_PRIVATE/processed/standard --predictions-dir PATH_TO_PRIVATE/predictions --output-dir PATH_TO_PRIVATE/new_run --compare-to results/evaluation
+```
+
+It writes `quality/four_system_automatic_metrics.csv`,
+`statistics/four_system_primary_statistical_results.csv` (both Holm families
+of 36, with strict membership validation),
+`statistics/four_system_statistical_family_summary.csv` and an input hash
+manifest. With `--compare-to` it diffs every shared cell against the
+published tables and exits with status 1 on any difference. The output
+folder must not already exist and should stay outside the repository.
+
+On 14 December 2026 the script was run in a clean Python 3.11 environment
+with the pinned numpy 2.4.6, pandas 2.2.3, scipy 1.16.3 and sacrebleu 2.5.1.
+All 24 metric rows, all 72 hypothesis rows and the family summary matched
+the published files: 2,312 values compared, 0 differences (tolerance 1e-9).
+The inputs were the restricted RC3 test files, the B1/B2 prediction package
+and the saved E1/E2 predictions; their hashes are kept in the private run
+record.
+
+This script was written after the evaluation, to make the published tables
+regenerable; it is not the original private code used to assemble them. It
+does not cover LaBSE semantic metrics, the sensitivity analysis, the speed
+tables, the reviewer-preference tables or the figures, which remain as
+published. `tests/test_assemble_evaluation.py` checks it on invented data.
 
 ## Synthetic notebook
 

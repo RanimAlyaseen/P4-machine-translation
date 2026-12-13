@@ -179,7 +179,7 @@ The script reads `data/processed/<mode>/<split>.csv`. For each split it writes p
 python scripts/evaluate.py score --config configs/evaluation_rc3_reproduction.json --references REFERENCE.csv --predictions PREDICTIONS.csv --system E2 --direction fa_ko --split in_domain --reference-sha256 HASH --prediction-sha256 HASH --output score.json
 ```
 
-Paired comparisons use `evaluate.py compare`. A worked, verified example is in [the evaluation methodology](docs/evaluation_methodology.md).
+Paired comparisons use `evaluate.py compare`. A worked, verified example is in [the evaluation methodology](docs/evaluation_methodology.md). To rebuild the full metric and significance tables in one run and diff them against the published ones, use `scripts/assemble_evaluation.py` ([usage](docs/evaluation_methodology.md#rebuilding-the-lexical-results-tables)).
 
 **5. Benchmark speed.** Times all routes on the same sampled inputs:
 
@@ -231,6 +231,7 @@ The full dataset engineering record is in [`docs/dataset`](docs/dataset/persian_
 |---|---|
 | Clean install + full test suite (CPU) | 213 passed, 1 skipped |
 | Independent audit of published aggregates | 46 artifacts byte-identical; 48 headline hypotheses, 192 rounding and 336 decision checks passed |
+| Lexical results tables rebuilt from saved predictions ([`assemble_evaluation.py`](docs/evaluation_methodology.md#rebuilding-the-lexical-results-tables)) | 24 metric rows and all 72 hypotheses identical (2,312 values, 0 differences) |
 | FLORES lexical rescoring | All 16 BLEU and chrF++ values reproduced |
 | GPU re-inference of E1/E2 (hashed adapters, FP32, beam 4) | 576 sampled outputs identical to the saved predictions |
 | Smoke dataset across GPU and CPU | 7/7 CSV files byte-identical |
@@ -252,7 +253,7 @@ The main ones:
 - **Leakage checks are exact-match only.** Contamination of the pretrained model cannot be ruled out.
 - **Licensing.** Formal clearance for the mined web corpora is unresolved, so no sentence-level data or checkpoints are released.
 
-All 22 tracked limitations, with their status, are in the [limitations register](results/evaluation/limitations_register.csv).
+All 23 tracked limitations, with their status, are in the [limitations register](results/evaluation/limitations_register.csv).
 
 ## Repository layout
 

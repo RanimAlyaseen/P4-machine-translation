@@ -21,3 +21,4 @@ L19,Primary hypothesis family amendment,DOCUMENTED,Do not describe the full anal
 L20,Historical recovery checksum,QUALIFIED,One nested archive authenticated by parent manifest; independent original receipt unavailable.
 L21,Private notebook default results path,CONFIGURATION_REQUIRED,Historical private notebook requires correct aggregate directory configuration.
 L22,Reader no-AI confirmations,PARTIAL,Both readers confirmed in writing that the A/B choices were made without AI or MT tools; only the Korean reader's statement covers the English glosses. 10 of 50 gloss pairs are word-for-word identical and remain unexplained.
+L23,Evaluation assembly code,PARTIAL,Lexical metric and primary statistics tables are regenerable with scripts/assemble_evaluation.py (written after the evaluation; reproduced all 2312 published values exactly). Original assembly code for semantic sensitivity speed reviewer tables and figures is not published.
