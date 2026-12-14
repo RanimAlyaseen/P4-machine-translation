@@ -8,7 +8,23 @@ The DSU tool screens for empty translations, unchanged source copies, extreme ch
 
 All 12 comparisons completed. As an example of the screen's output, for Persian → Korean in-domain, it flagged 21 B1 items and 26 B2 items. It also counted the known 11 E1 and 3 E2 whitespace-only outputs across the full sets. Full aggregate counts by comparison are in [summary.json](summary.json).
 
-**Interpretation:** flags are candidates for review, not confirmed translation errors. Character-length ratios across Persian and Korean scripts are particularly difficult to interpret. Do not rank system quality by these counts. A review of a representative sample of flagged and unflagged items remains pending; per-item diagnostics and sentence-level files remain private.
+**Interpretation:** flags are candidates for review, not confirmed translation errors. Character-length ratios across Persian and Korean scripts are particularly difficult to interpret. Do not rank system quality by these counts. The FLORES flags were later reviewed by an LLM judge (below); a human review of flagged and unflagged items remains pending; per-item diagnostics and sentence-level files remain private.
+
+## LLM review of the FLORES flags
+
+On 14 December 2026 we reviewed every flag the DSU screen raised on the FLORES-200 devtest outputs (26 flags across B1, B2, E1 and E2, both directions) with an LLM judge (Claude, Opus 5.5), comparing each flagged output with its source and reference. Only FLORES was reviewed, because in-domain and WikiMatrix sentences may not be sent to external services; the other 152 flags remain unreviewed.
+
+| System | Flags | Real errors | False alarms | Error types |
+|---|---:|---:|---:|---|
+| B1 direct | 4 | 4 | 0 | 2 omissions, 2 repetition loops |
+| B2 pivot | 8 | 7 | 1 | 7 omissions (dropped clauses or sentences) |
+| E1 LoRA | 7 | 6 | 1 | 3 truncated, 2 empty, 1 repetition loop |
+| E2 LoRA + filter | 7 | 6 | 1 | 3 truncated, 3 repetition loops |
+| **Total** | **26** | **23** | **3** | |
+
+The three false alarms are complete translations that are long for their source; one of them (E2) mistranslates a news-agency name, an error the length screen was not designed to catch. The truncated and empty E1/E2 outputs are the known whitespace-padded outputs. One FLORES item produced a repetition loop in B1, E1 and E2.
+
+**Limits:** a single unblinded LLM pass with system names visible, on 26 selected items; it is not a human check and gives no error rate for unflagged outputs. Item-level verdicts are kept privately.
 
 ## DSU project context
 
